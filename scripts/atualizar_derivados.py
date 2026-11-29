@@ -79,6 +79,9 @@ ETAPAS = [
      ["public/data/simulador/parametros_v1.json"], ["pacote_squad2", "intensidade_squad2"], ["tests/test_simulador.py"]),
     ("previsao", [PY, "scripts/build_previsao_base.py"], ".",
      ["public/data/previsao/previsao_v1.json"], ["pacote_squad2", "intensidade_squad2"], ["tests/test_previsao.py"]),
+    # previsão de demanda 2 (projetos vigentes): curvas por operação sobre a base de produção, comparada à previsão 1
+    ("previsao2", [PY, "scripts/build_previsao2_base.py"], ".",
+     ["data/previsao2/previsao2.json"], ["base_producao", "previsao"], ["tests/test_previsao2.py"]),
     # o catálogo da aba Base de dados lê a data e o volume dos pacotes acima: roda por último
     # O Comex se refaz do bruto já versionado em comex/bruto/: não precisa de rede. Baixar de novo é `comex/coleta.py`,
     # fora desta cadeia, porque depende da API do MDIC estar no ar.

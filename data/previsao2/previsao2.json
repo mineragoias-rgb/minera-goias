@@ -1,0 +1,8542 @@
+{
+ "meta": {
+  "versao": "1",
+  "built_on": "2026-11-29",
+  "gerado_por": "scripts/build_previsao2_base.py",
+  "etapa": "projetos vigentes",
+  "ano_base": 2025,
+  "horizonte": [
+   2026,
+   2040
+  ],
+  "cenarios": [
+   "baixo",
+   "referencia",
+   "alto"
+  ],
+  "fontes_dados": [
+   "Squad 1/Bases consolidadas/documentacao/base_producao/base_producao_empresa_ano.csv",
+   "previsao2/premissas_vigentes.json"
+  ],
+  "nota": "Energia elétrica que a mineração de Goiás puxa da rede (CCEE), com a metalurgia integrada à mina e sem as fábricas de cimento. Não inclui autoprodução (a CMOC gera parte da própria eletricidade) nem projetos novos ou expansões (etapa 2)."
+ },
+ "premissas": {
+  "cenarios": {
+   "baixo": {
+    "eficiencia_anual": 0.014,
+    "agro_anual": 0.007,
+    "construcao_anual": 0.015,
+    "demais": 0.95
+   },
+   "referencia": {
+    "eficiencia_anual": 0.009,
+    "agro_anual": 0.0145,
+    "construcao_anual": 0.025,
+    "demais": 1.0
+   },
+   "alto": {
+    "eficiencia_anual": 0.004,
+    "agro_anual": 0.022,
+    "construcao_anual": 0.035,
+    "demais": 1.05
+   }
+  },
+  "fontes_premissas": {
+   "eficiencia_anual": "Squad 2/modello_reale/parameters/scenarios.csv (ganho_eficiencia_anual 0,4% / 0,9% / 1,4%, natureza ilustrativa): o mesmo parâmetro da previsão 1, com o cenário de demanda baixa recebendo o maior ganho.",
+   "agro_anual": "MAPA, Projeções do Agronegócio 2023/24–2033/34: área plantada no Brasil +15,5% em 10 safras (≈ 1,45% a.a.); faixa de ±0,75 p.p. Elasticidade 1 entre área plantada e calcário/dolomito (sem série para estimar em Goiás).",
+   "construcao_anual": "IMB, Boletim de projeções macroeconômicas (3º tri/2024 e 2025): PIB de Goiás 2,5% a 3% a.a. em 2025–2027; IBGE: 3,3% em 2024. Referência 2,5% a.a., faixa 1,5% a 3,5%. Elasticidade 1.",
+   "demais": "Minerais sem mercado comprador claro (ouro de pequenos produtores, bauxita, ferro, manganês, titânio, gemas): platô no nível de 2025, ±5% nos cenários."
+  },
+  "regras": {
+   "indice": "Cada curva é um índice da produção em relação a 2025 (2025 = 1), na base do mineral na base de produção (beneficiada; contido no nióbio). Entre dois anos-âncora o índice é interpolado em linha reta; depois do último, fica constante. Índice 0 = operação encerrada.",
+   "lavra_sem_cimento": "Empresa cimenteira (razão social com CIMENT ou CEMENT) tem a carga da CCEE da fábrica de cimento: entra só a lavra, pelo coeficiente médio do calcário (empresas de lavra, sem os valores fora de escala).",
+   "metalurgia": "Ferroníquel (Barro Alto e Codemin) e liga de nióbio (Catalão/Ouvidor) entram com a metalurgia integrada à mina e aparecem marcados.",
+   "fixo_variavel": "Com carga na CCEE em 2024 e 2025 e produção que mudou mais de 20% entre os dois anos, a energia é separada em parte fixa e parte variável (E = a + b × produção, reta pelos dois anos); se a reta der a ou b negativo, a energia segue a produção (coeficiente constante).",
+   "coeficiente_reserva": "Sem coeficiente da operação em 2025: o da operação em 2024; senão a média do mineral em 2025; senão a média do mineral em 2024; senão a operação fica sem energia e é contada à parte."
+  },
+  "grupos": {
+   "agro": [
+    "Calcário",
+    "Dolomito e Magnesita",
+    "Vermiculita e Perlita"
+   ],
+   "construcao": [
+    "Rochas (Britadas) e Cascalho",
+    "Areia",
+    "Argilas",
+    "Saibro",
+    "Rochas Ornamentais",
+    "Areias Industriais"
+   ],
+   "construcao_cimento": "calcário e argila das empresas cimenteiras"
+  }
+ },
+ "nivel_a": [
+  {
+   "id": "VIG_NIQUEL_BARRO_ALTO",
+   "nome": "Barro Alto e Codemin — níquel (ferroníquel)",
+   "empresa": "ANGLO AMERICAN NIQUEL BRASIL LTDA",
+   "cnpj_raiz": "42184226",
+   "minerais": [
+    "Níquel"
+   ],
+   "mineral": "Níquel",
+   "metalurgia": true,
+   "curva": "platô",
+   "justificativa": "Produção estável em 2024–2025 (39,4 mil t e 37–39 mil t de Ni) e CFEM de 2026 no mesmo ritmo de 2025. Barro Alto tem vida útil até 2041 (PERM) ou ~18 anos a partir de 2025 (Industrial Info): passa de 2040. No cenário baixo, Codemin (Niquelândia), com reservas em esgotamento segundo o PERM, deixa de operar em 2031 (−20% da produção, peso assumido). A venda para a MMG, travada na UE, não muda a curva.",
+   "fontes": [
+    {
+     "id": "ANGLO_NIQUEL_2025",
+     "nome": "Anglo American — venda do níquel do Brasil para a MMG (18/02/2025)",
+     "url": "https://www.angloamerican.com/media/press-releases/2025/18-02-2025a"
+    },
+    {
+     "id": "PERM_GO_4_2",
+     "nome": "PERM Goiás 2022–2042, Caderno 4, Relatório 2 — Projeções da produção mineral (UEG/SIC, ago/2023)",
+     "url": "https://files.cercomp.ufg.br/weby/up/1364/o/Relat%C3%B3rio_4.2_-_Proje%C3%A7%C3%B5es_da_produ%C3%A7%C3%A3o_mineral_e_avalia%C3%A7%C3%A3o_das.pdf"
+    },
+    {
+     "id": "IIR_NIQUEL",
+     "nome": "Industrial Info Resources — Barro Alto e Codemin, vida útil combinada",
+     "url": "https://www.industrialinfo.com/news/article/anglo-american-to-sell-brazilian-nickel-business-to-mmg-singapore-resources--339194"
+    },
+    {
+     "id": "MMG_UE_2026",
+     "nome": "Reuters via Mining Weekly — venda para a MMG travada na UE (16/09/2026)",
+     "url": "https://www.miningweekly.com/article/mmg-banks-on-supply-deals-to-get-anglo-nickel-deal-through-2026-09-16"
+    },
+    {
+     "id": "CFEM_2026",
+     "nome": "ANM — CFEM de Goiás, jan–out/2026 (recolhimento mensal por empresa)",
+     "url": "Squad 1/Dados brutos/ANM - CFEM/CFEM_Arrecadacao_2022_2026_GO.csv"
+    }
+   ],
+   "base_2025": {
+    "base": "beneficiada",
+    "producao_t": 156885.63,
+    "energia_mwh": 1788502.6,
+    "coeficiente_mwh_t": 11.400041,
+    "origem": "observada_ccee"
+   },
+   "base_publicada": null,
+   "energia_modelo": "proporcional",
+   "energia_fixa_mwh": null,
+   "energia_variavel_mwh_t": 11.400041,
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1788502.6
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1763463.6
+     },
+     {
+      "ano": 2027,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1738775.1
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1714432.2
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1690430.2
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1666764.1
+     },
+     {
+      "ano": 2031,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1314743.6
+     },
+     {
+      "ano": 2032,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1296337.2
+     },
+     {
+      "ano": 2033,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1278188.4
+     },
+     {
+      "ano": 2034,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1260293.8
+     },
+     {
+      "ano": 2035,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1242649.7
+     },
+     {
+      "ano": 2036,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1225252.6
+     },
+     {
+      "ano": 2037,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1208099.0
+     },
+     {
+      "ano": 2038,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1191185.7
+     },
+     {
+      "ano": 2039,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1174509.1
+     },
+     {
+      "ano": 2040,
+      "indice": 0.8,
+      "producao_t": 125508.504,
+      "energia_mwh": 1158065.9
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1788502.6
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1772406.1
+     },
+     {
+      "ano": 2027,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1756454.4
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1740646.3
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1724980.5
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1709455.7
+     },
+     {
+      "ano": 2031,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1694070.6
+     },
+     {
+      "ano": 2032,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1678824.0
+     },
+     {
+      "ano": 2033,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1663714.5
+     },
+     {
+      "ano": 2034,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1648741.1
+     },
+     {
+      "ano": 2035,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1633902.4
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1619197.3
+     },
+     {
+      "ano": 2037,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1604624.5
+     },
+     {
+      "ano": 2038,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1590182.9
+     },
+     {
+      "ano": 2039,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1575871.3
+     },
+     {
+      "ano": 2040,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1561688.4
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1788502.6
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1781348.6
+     },
+     {
+      "ano": 2027,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1774223.2
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1767126.3
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1760057.8
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1753017.6
+     },
+     {
+      "ano": 2031,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1746005.5
+     },
+     {
+      "ano": 2032,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1739021.5
+     },
+     {
+      "ano": 2033,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1732065.4
+     },
+     {
+      "ano": 2034,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1725137.1
+     },
+     {
+      "ano": 2035,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1718236.6
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1711363.6
+     },
+     {
+      "ano": 2037,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1704518.2
+     },
+     {
+      "ano": 2038,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1697700.1
+     },
+     {
+      "ano": 2039,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1690909.3
+     },
+     {
+      "ano": 2040,
+      "indice": 1.0,
+      "producao_t": 156885.63,
+      "energia_mwh": 1684145.7
+     }
+    ]
+   }
+  },
+  {
+   "id": "VIG_CHAPADA",
+   "nome": "Chapada — cobre e ouro (concentrado)",
+   "empresa": "MINERACAO MARACA INDUSTRIA E COMERCIO S/A",
+   "cnpj_raiz": "86902053",
+   "minerais": [
+    "Cobre"
+   ],
+   "mineral": "Cobre",
+   "metalurgia": false,
+   "curva": "guidance, depois platô",
+   "justificativa": "Guidance de 2026 de 45–50 mil t de cobre sobre 43.974 t em 2025 (índices 1,023 / 1,080 / 1,137) e platô até 2040: a vida útil da mina e das pilhas vai até 2050. A usina já opera na capacidade (24 Mt/ano), então a energia acompanha o minério tratado, que fica constante; o cobre varia com o teor. A carga inclui o ouro do concentrado (57–62 mil oz em 2026). A expansão de Saúva é projeto (etapa 2).",
+   "fontes": [
+    {
+     "id": "LUNDIN_AIF_2025",
+     "nome": "Lundin Mining — Annual Information Form 2025 (31/03/2026), seção Chapada",
+     "url": "https://www.lundinmining.com/_resources/corporate-filings/AIF-2025.pdf"
+    }
+   ],
+   "base_2025": {
+    "base": "beneficiada",
+    "producao_t": 202502.52,
+    "energia_mwh": 356534.5,
+    "coeficiente_mwh_t": 1.760642,
+    "origem": "observada_ccee_rateada"
+   },
+   "base_publicada": null,
+   "energia_modelo": "segue_minerio",
+   "energia_fixa_mwh": null,
+   "energia_variavel_mwh_t": null,
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 202502.52,
+      "energia_mwh": 356534.5
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 351543.0
+     },
+     {
+      "ano": 2027,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 346621.4
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 341768.7
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 336984.0
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 332266.2
+     },
+     {
+      "ano": 2031,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 327614.5
+     },
+     {
+      "ano": 2032,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 323027.8
+     },
+     {
+      "ano": 2033,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 318505.5
+     },
+     {
+      "ano": 2034,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 314046.4
+     },
+     {
+      "ano": 2035,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 309649.7
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 305314.6
+     },
+     {
+      "ano": 2037,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 301040.2
+     },
+     {
+      "ano": 2038,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 296825.7
+     },
+     {
+      "ano": 2039,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 292670.1
+     },
+     {
+      "ano": 2040,
+      "indice": 1.0233,
+      "producao_t": 207220.829,
+      "energia_mwh": 288572.7
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 202502.52,
+      "energia_mwh": 356534.5
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 353325.7
+     },
+     {
+      "ano": 2027,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 350145.8
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 346994.4
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 343871.5
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 340776.7
+     },
+     {
+      "ano": 2031,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 337709.7
+     },
+     {
+      "ano": 2032,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 334670.3
+     },
+     {
+      "ano": 2033,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 331658.2
+     },
+     {
+      "ano": 2034,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 328673.3
+     },
+     {
+      "ano": 2035,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 325715.3
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 322783.8
+     },
+     {
+      "ano": 2037,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 319878.8
+     },
+     {
+      "ano": 2038,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 316999.9
+     },
+     {
+      "ano": 2039,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 314146.9
+     },
+     {
+      "ano": 2040,
+      "indice": 1.0802,
+      "producao_t": 218743.222,
+      "energia_mwh": 311319.5
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 202502.52,
+      "energia_mwh": 356534.5
+     },
+     {
+      "ano": 2026,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 355108.4
+     },
+     {
+      "ano": 2027,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 353687.9
+     },
+     {
+      "ano": 2028,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 352273.2
+     },
+     {
+      "ano": 2029,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 350864.1
+     },
+     {
+      "ano": 2030,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 349460.6
+     },
+     {
+      "ano": 2031,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 348062.8
+     },
+     {
+      "ano": 2032,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 346670.5
+     },
+     {
+      "ano": 2033,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 345283.9
+     },
+     {
+      "ano": 2034,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 343902.7
+     },
+     {
+      "ano": 2035,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 342527.1
+     },
+     {
+      "ano": 2036,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 341157.0
+     },
+     {
+      "ano": 2037,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 339792.4
+     },
+     {
+      "ano": 2038,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 338433.2
+     },
+     {
+      "ano": 2039,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 337079.5
+     },
+     {
+      "ano": 2040,
+      "indice": 1.1371,
+      "producao_t": 230265.615,
+      "energia_mwh": 335731.1
+     }
+    ]
+   }
+  },
+  {
+   "id": "VIG_CMOC_FOSFATO",
+   "nome": "CMOC — fosfato (Ouvidor/Catalão)",
+   "empresa": "CMOC BRASIL MINERACAO, INDUSTRIA E PARTICIPACOES LTDA.",
+   "cnpj_raiz": "26108898",
+   "minerais": [
+    "Fosfato"
+   ],
+   "mineral": "Fosfato",
+   "metalurgia": false,
+   "curva": "guidance, depois platô",
+   "justificativa": "Guidance de 2026 de fertilizante fosfatado de 1,05–1,25 Mt sobre 1,2135 Mt em 2025 (índices 0,865 / 0,948 / 1,030), aplicado ao concentrado; depois, platô. A CMOC não publica vida útil de Ouvidor nas fontes encontradas.",
+   "fontes": [
+    {
+     "id": "CMOC_2025",
+     "nome": "CMOC — resultados de 2025 e guidance de 2026 (via SMM e Quartr)",
+     "url": "https://news.metal.com/newscontent/103830601/CMOC:-2025-Net-Profit-up-503-YoY,-Copper-Production-at-741,100-mt"
+    }
+   ],
+   "base_2025": {
+    "base": "beneficiada",
+    "producao_t": 1611254.38,
+    "energia_mwh": 179421.8,
+    "coeficiente_mwh_t": 0.111355,
+    "origem": "observada_ccee_separada"
+   },
+   "base_publicada": null,
+   "energia_modelo": "proporcional",
+   "energia_fixa_mwh": null,
+   "energia_variavel_mwh_t": 0.111355,
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 1611254.38,
+      "energia_mwh": 179421.8
+     },
+     {
+      "ano": 2026,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 153080.1
+     },
+     {
+      "ano": 2027,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 150937.0
+     },
+     {
+      "ano": 2028,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 148823.9
+     },
+     {
+      "ano": 2029,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 146740.4
+     },
+     {
+      "ano": 2030,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 144686.0
+     },
+     {
+      "ano": 2031,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 142660.4
+     },
+     {
+      "ano": 2032,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 140663.1
+     },
+     {
+      "ano": 2033,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 138693.9
+     },
+     {
+      "ano": 2034,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 136752.1
+     },
+     {
+      "ano": 2035,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 134837.6
+     },
+     {
+      "ano": 2036,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 132949.9
+     },
+     {
+      "ano": 2037,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 131088.6
+     },
+     {
+      "ano": 2038,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 129253.3
+     },
+     {
+      "ano": 2039,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 127443.8
+     },
+     {
+      "ano": 2040,
+      "indice": 0.8653,
+      "producao_t": 1394218.415,
+      "energia_mwh": 125659.6
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 1611254.38,
+      "energia_mwh": 179421.8
+     },
+     {
+      "ano": 2026,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 168507.7
+     },
+     {
+      "ano": 2027,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 166991.1
+     },
+     {
+      "ano": 2028,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 165488.2
+     },
+     {
+      "ano": 2029,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 163998.8
+     },
+     {
+      "ano": 2030,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 162522.8
+     },
+     {
+      "ano": 2031,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 161060.1
+     },
+     {
+      "ano": 2032,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 159610.6
+     },
+     {
+      "ano": 2033,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 158174.1
+     },
+     {
+      "ano": 2034,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 156750.5
+     },
+     {
+      "ano": 2035,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 155339.8
+     },
+     {
+      "ano": 2036,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 153941.7
+     },
+     {
+      "ano": 2037,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 152556.2
+     },
+     {
+      "ano": 2038,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 151183.2
+     },
+     {
+      "ano": 2039,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 149822.6
+     },
+     {
+      "ano": 2040,
+      "indice": 0.9477,
+      "producao_t": 1526985.776,
+      "energia_mwh": 148474.2
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 1611254.38,
+      "energia_mwh": 179421.8
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 184083.1
+     },
+     {
+      "ano": 2027,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 183346.8
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 182613.4
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 181882.9
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 181155.4
+     },
+     {
+      "ano": 2031,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 180430.8
+     },
+     {
+      "ano": 2032,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 179709.1
+     },
+     {
+      "ano": 2033,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 178990.2
+     },
+     {
+      "ano": 2034,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 178274.3
+     },
+     {
+      "ano": 2035,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 177561.2
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 176850.9
+     },
+     {
+      "ano": 2037,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 176143.5
+     },
+     {
+      "ano": 2038,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 175438.9
+     },
+     {
+      "ano": 2039,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 174737.2
+     },
+     {
+      "ano": 2040,
+      "indice": 1.0301,
+      "producao_t": 1659753.137,
+      "energia_mwh": 174038.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "VIG_CMOC_NIOBIO",
+   "nome": "CMOC — nióbio (Catalão/Ouvidor, liga FeNb)",
+   "empresa": "CMOC BRASIL MINERACAO, INDUSTRIA E PARTICIPACOES LTDA.",
+   "cnpj_raiz": "26108898",
+   "minerais": [
+    "Nióbio"
+   ],
+   "mineral": "Nióbio",
+   "metalurgia": true,
+   "curva": "guidance, depois platô",
+   "justificativa": "Guidance de 2026 de 10–11 mil t de nióbio sobre 10.348 t em 2025 (índices 0,966 / 1,015 / 1,063); depois, platô. No cenário baixo, a produção cai à metade até 2040 a partir de 2035, a data de vida útil que o PERM cita (Anglo American, 2014; desde então a CMOC não a reafirmou).",
+   "fontes": [
+    {
+     "id": "CMOC_2025",
+     "nome": "CMOC — resultados de 2025 e guidance de 2026 (via SMM e Quartr)",
+     "url": "https://news.metal.com/newscontent/103830601/CMOC:-2025-Net-Profit-up-503-YoY,-Copper-Production-at-741,100-mt"
+    },
+    {
+     "id": "PERM_GO_4_2",
+     "nome": "PERM Goiás 2022–2042, Caderno 4, Relatório 2 — Projeções da produção mineral (UEG/SIC, ago/2023)",
+     "url": "https://files.cercomp.ufg.br/weby/up/1364/o/Relat%C3%B3rio_4.2_-_Proje%C3%A7%C3%B5es_da_produ%C3%A7%C3%A3o_mineral_e_avalia%C3%A7%C3%A3o_das.pdf"
+    }
+   ],
+   "base_2025": {
+    "base": "conteudo_mineral",
+    "producao_t": 44523.013,
+    "energia_mwh": 113594.6,
+    "coeficiente_mwh_t": 2.551368,
+    "origem": "observada_ccee_separada"
+   },
+   "base_publicada": null,
+   "energia_modelo": "proporcional",
+   "energia_fixa_mwh": null,
+   "energia_variavel_mwh_t": 2.551368,
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 44523.013,
+      "energia_mwh": 113594.6
+     },
+     {
+      "ano": 2026,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 108240.9
+     },
+     {
+      "ano": 2027,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 106725.6
+     },
+     {
+      "ano": 2028,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 105231.4
+     },
+     {
+      "ano": 2029,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 103758.2
+     },
+     {
+      "ano": 2030,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 102305.5
+     },
+     {
+      "ano": 2031,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 100873.3
+     },
+     {
+      "ano": 2032,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 99461.0
+     },
+     {
+      "ano": 2033,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 98068.6
+     },
+     {
+      "ano": 2034,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 96695.6
+     },
+     {
+      "ano": 2035,
+      "indice": 0.9664,
+      "producao_t": 43027.04,
+      "energia_mwh": 95341.9
+     },
+     {
+      "ano": 2036,
+      "indice": 0.8731,
+      "producao_t": 38873.933,
+      "energia_mwh": 84933.2
+     },
+     {
+      "ano": 2037,
+      "indice": 0.7798,
+      "producao_t": 34720.826,
+      "energia_mwh": 74797.3
+     },
+     {
+      "ano": 2038,
+      "indice": 0.6866,
+      "producao_t": 30567.72,
+      "energia_mwh": 64928.6
+     },
+     {
+      "ano": 2039,
+      "indice": 0.5933,
+      "producao_t": 26414.613,
+      "energia_mwh": 55321.5
+     },
+     {
+      "ano": 2040,
+      "indice": 0.5,
+      "producao_t": 22261.506,
+      "energia_mwh": 45970.7
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 44523.013,
+      "energia_mwh": 113594.6
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 114227.1
+     },
+     {
+      "ano": 2027,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 113199.0
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 112180.2
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 111170.6
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 110170.1
+     },
+     {
+      "ano": 2031,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 109178.5
+     },
+     {
+      "ano": 2032,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 108195.9
+     },
+     {
+      "ano": 2033,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 107222.2
+     },
+     {
+      "ano": 2034,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 106257.2
+     },
+     {
+      "ano": 2035,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 105300.9
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 104353.1
+     },
+     {
+      "ano": 2037,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 103414.0
+     },
+     {
+      "ano": 2038,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 102483.2
+     },
+     {
+      "ano": 2039,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 101560.9
+     },
+     {
+      "ano": 2040,
+      "indice": 1.0147,
+      "producao_t": 45177.501,
+      "energia_mwh": 100646.8
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 44523.013,
+      "energia_mwh": 113594.6
+     },
+     {
+      "ano": 2026,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 120268.1
+     },
+     {
+      "ano": 2027,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 119787.0
+     },
+     {
+      "ano": 2028,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 119307.8
+     },
+     {
+      "ano": 2029,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 118830.6
+     },
+     {
+      "ano": 2030,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 118355.3
+     },
+     {
+      "ano": 2031,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 117881.9
+     },
+     {
+      "ano": 2032,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 117410.3
+     },
+     {
+      "ano": 2033,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 116940.7
+     },
+     {
+      "ano": 2034,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 116472.9
+     },
+     {
+      "ano": 2035,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 116007.0
+     },
+     {
+      "ano": 2036,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 115543.0
+     },
+     {
+      "ano": 2037,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 115080.8
+     },
+     {
+      "ano": 2038,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 114620.5
+     },
+     {
+      "ano": 2039,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 114162.0
+     },
+     {
+      "ano": 2040,
+      "indice": 1.063,
+      "producao_t": 47327.963,
+      "energia_mwh": 113705.4
+     }
+    ]
+   }
+  },
+  {
+   "id": "VIG_MOSAIC_CATALAO",
+   "nome": "Mosaic — Complexo Mineração de Catalão (fosfato)",
+   "empresa": "MOSAIC FERTILIZANTES P&K LTDA.",
+   "cnpj_raiz": "33931486",
+   "minerais": [
+    "Fosfato"
+   ],
+   "mineral": "Fosfato",
+   "metalurgia": false,
+   "curva": "platô até o fim da reserva",
+   "justificativa": "Produção de 0,9 Mt de concentrado em 2024 e 2025 e capacidade de 1,0 Mt (10-K). Reserva de 60,8 Mt de minério a 10,4% P2O5 ≈ 15 anos ao ritmo de 2025 (~4,0 Mt de minério por ano): dura até ~2040. Referência: platô; alto: capacidade cheia a partir de 2027; baixo: a reserva acaba antes e a produção cai à metade entre 2036 e 2040.",
+   "fontes": [
+    {
+     "id": "MOSAIC_10K_2025",
+     "nome": "The Mosaic Company — Form 10-K 2025, Item 2 (Catalão)",
+     "url": "https://s1.q4cdn.com/823038994/files/doc_downloads/2026/04/MOS-2025-12-31-10K-Updated.pdf"
+    }
+   ],
+   "base_2025": {
+    "base": "beneficiada",
+    "producao_t": 900000.0,
+    "energia_mwh": 133484.8,
+    "coeficiente_mwh_t": 0.148316,
+    "origem": "observada_ccee"
+   },
+   "base_publicada": null,
+   "energia_modelo": "proporcional",
+   "energia_fixa_mwh": null,
+   "energia_variavel_mwh_t": 0.148316,
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 133484.8
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 131616.0
+     },
+     {
+      "ano": 2027,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 129773.4
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 127956.6
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 126165.2
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 124398.9
+     },
+     {
+      "ano": 2031,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 122657.3
+     },
+     {
+      "ano": 2032,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 120940.1
+     },
+     {
+      "ano": 2033,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 119246.9
+     },
+     {
+      "ano": 2034,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 117577.5
+     },
+     {
+      "ano": 2035,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 115931.4
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 114308.3
+     },
+     {
+      "ano": 2037,
+      "indice": 0.875,
+      "producao_t": 787500.0,
+      "energia_mwh": 98619.5
+     },
+     {
+      "ano": 2038,
+      "indice": 0.75,
+      "producao_t": 675000.0,
+      "energia_mwh": 83347.6
+     },
+     {
+      "ano": 2039,
+      "indice": 0.625,
+      "producao_t": 562500.0,
+      "energia_mwh": 68483.9
+     },
+     {
+      "ano": 2040,
+      "indice": 0.5,
+      "producao_t": 450000.0,
+      "energia_mwh": 54020.1
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 133484.8
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 132283.4
+     },
+     {
+      "ano": 2027,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 131092.9
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 129913.0
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 128743.8
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 127585.1
+     },
+     {
+      "ano": 2031,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 126436.9
+     },
+     {
+      "ano": 2032,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 125298.9
+     },
+     {
+      "ano": 2033,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 124171.2
+     },
+     {
+      "ano": 2034,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 123053.7
+     },
+     {
+      "ano": 2035,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 121946.2
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 120848.7
+     },
+     {
+      "ano": 2037,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 119761.1
+     },
+     {
+      "ano": 2038,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 118683.2
+     },
+     {
+      "ano": 2039,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 117615.1
+     },
+     {
+      "ano": 2040,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 116556.5
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 133484.8
+     },
+     {
+      "ano": 2026,
+      "indice": 1.0,
+      "producao_t": 900000.0,
+      "energia_mwh": 132950.9
+     },
+     {
+      "ano": 2027,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 147130.8
+     },
+     {
+      "ano": 2028,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 146542.3
+     },
+     {
+      "ano": 2029,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 145956.1
+     },
+     {
+      "ano": 2030,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 145372.3
+     },
+     {
+      "ano": 2031,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 144790.8
+     },
+     {
+      "ano": 2032,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 144211.6
+     },
+     {
+      "ano": 2033,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 143634.8
+     },
+     {
+      "ano": 2034,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 143060.3
+     },
+     {
+      "ano": 2035,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 142488.0
+     },
+     {
+      "ano": 2036,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 141918.1
+     },
+     {
+      "ano": 2037,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 141350.4
+     },
+     {
+      "ano": 2038,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 140785.0
+     },
+     {
+      "ano": 2039,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 140221.9
+     },
+     {
+      "ano": 2040,
+      "indice": 1.1111,
+      "producao_t": 999990.0,
+      "energia_mwh": 139661.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "VIG_SERRA_GRANDE",
+   "nome": "Mineração Serra Grande (Aura) — ouro, Crixás",
+   "empresa": "MINERACAO SERRA GRANDE S A",
+   "cnpj_raiz": "42445403",
+   "minerais": [
+    "Ouro",
+    "Prata"
+   ],
+   "mineral": "Ouro",
+   "metalurgia": false,
+   "curva": "recuperação (turnaround), depois platô",
+   "justificativa": "Base 2025 = 2,025 t (65 mil oz). 2026: 29.087 oz-eq em 9M e 13.321 no 3º tri (Aura) → ~42 mil oz no ano (índice 0,65). Referência: o turnaround da Aura (infraestrutura subterrânea, método bottom-up) traz a mina de volta ao nível de 2025 em 2028, e a reposição de reservas mantém a operação até 2040 (a mina opera desde 1989; o PERM previa 2030). Baixo: fica no nível de 2026 e fecha em 2032. Alto: 80 mil oz (nível de 2024) a partir de 2028.",
+   "fontes": [
+    {
+     "id": "AURA_Q3_2026",
+     "nome": "Aura Minerals — Q3 2026 and 9M 2026 results (SEC 6-K)",
+     "url": "https://www.sec.gov/Archives/edgar/data/0001468642/000117184326007192/exh_991.htm"
+    },
+    {
+     "id": "PERM_GO_4_2",
+     "nome": "PERM Goiás 2022–2042, Caderno 4, Relatório 2 — Projeções da produção mineral (UEG/SIC, ago/2023)",
+     "url": "https://files.cercomp.ufg.br/weby/up/1364/o/Relat%C3%B3rio_4.2_-_Proje%C3%A7%C3%B5es_da_produ%C3%A7%C3%A3o_mineral_e_avalia%C3%A7%C3%A3o_das.pdf"
+    }
+   ],
+   "base_2025": {
+    "base": "beneficiada",
+    "producao_t": 2.025,
+    "energia_mwh": 114442.0,
+    "coeficiente_mwh_t": 56514.567901,
+    "origem": "observada_ccee"
+   },
+   "base_publicada": null,
+   "energia_modelo": "fixo_variavel",
+   "energia_fixa_mwh": 94903.0,
+   "energia_variavel_mwh_t": 9648.868176,
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 114442.0
+     },
+     {
+      "ano": 2026,
+      "indice": 0.65,
+      "producao_t": 1.316,
+      "energia_mwh": 106096.9
+     },
+     {
+      "ano": 2027,
+      "indice": 0.65,
+      "producao_t": 1.316,
+      "energia_mwh": 104611.6
+     },
+     {
+      "ano": 2028,
+      "indice": 0.65,
+      "producao_t": 1.316,
+      "energia_mwh": 103147.0
+     },
+     {
+      "ano": 2029,
+      "indice": 0.65,
+      "producao_t": 1.316,
+      "energia_mwh": 101702.9
+     },
+     {
+      "ano": 2030,
+      "indice": 0.65,
+      "producao_t": 1.316,
+      "energia_mwh": 100279.1
+     },
+     {
+      "ano": 2031,
+      "indice": 0.65,
+      "producao_t": 1.316,
+      "energia_mwh": 98875.2
+     },
+     {
+      "ano": 2032,
+      "indice": 0.65,
+      "producao_t": 1.316,
+      "energia_mwh": 97490.9
+     },
+     {
+      "ano": 2033,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 114442.0
+     },
+     {
+      "ano": 2026,
+      "indice": 0.65,
+      "producao_t": 1.316,
+      "energia_mwh": 106634.9
+     },
+     {
+      "ano": 2027,
+      "indice": 0.85,
+      "producao_t": 1.721,
+      "energia_mwh": 109513.0
+     },
+     {
+      "ano": 2028,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 111379.8
+     },
+     {
+      "ano": 2029,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 110377.4
+     },
+     {
+      "ano": 2030,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 109384.0
+     },
+     {
+      "ano": 2031,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 108399.5
+     },
+     {
+      "ano": 2032,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 107423.9
+     },
+     {
+      "ano": 2033,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 106457.1
+     },
+     {
+      "ano": 2034,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 105499.0
+     },
+     {
+      "ano": 2035,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 104549.5
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 103608.6
+     },
+     {
+      "ano": 2037,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 102676.1
+     },
+     {
+      "ano": 2038,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 101752.0
+     },
+     {
+      "ano": 2039,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 100836.2
+     },
+     {
+      "ano": 2040,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 99928.7
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 2.025,
+      "energia_mwh": 114442.0
+     },
+     {
+      "ano": 2026,
+      "indice": 0.65,
+      "producao_t": 1.316,
+      "energia_mwh": 107173.0
+     },
+     {
+      "ano": 2027,
+      "indice": 0.95,
+      "producao_t": 1.924,
+      "energia_mwh": 112559.1
+     },
+     {
+      "ano": 2028,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 117514.4
+     },
+     {
+      "ano": 2029,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 117044.4
+     },
+     {
+      "ano": 2030,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 116576.2
+     },
+     {
+      "ano": 2031,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 116109.9
+     },
+     {
+      "ano": 2032,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 115645.5
+     },
+     {
+      "ano": 2033,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 115182.9
+     },
+     {
+      "ano": 2034,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 114722.1
+     },
+     {
+      "ano": 2035,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 114263.2
+     },
+     {
+      "ano": 2036,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 113806.2
+     },
+     {
+      "ano": 2037,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 113351.0
+     },
+     {
+      "ano": 2038,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 112897.6
+     },
+     {
+      "ano": 2039,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 112446.0
+     },
+     {
+      "ano": 2040,
+      "indice": 1.23,
+      "producao_t": 2.491,
+      "energia_mwh": 111996.2
+     }
+    ]
+   }
+  },
+  {
+   "id": "VIG_MARA_ROSA",
+   "nome": "Mara Rosa (Hochschild) — ouro",
+   "empresa": "AMARILLO MINERACAO DO BRASIL LTDA",
+   "cnpj_raiz": "42799486",
+   "minerais": [
+    "Ouro"
+   ],
+   "mineral": "Ouro",
+   "metalurgia": false,
+   "curva": "ramp-up, platô e exaustão",
+   "justificativa": "2025: 39.960 oz (ano de ramp-up). Guidance de 2026 de 67–80 mil oz; regime de 80–90 mil oz por 10 anos. Reserva de 917 mil oz a 0,97 g/t: ~94 mil oz contidas por ano dão ~10 anos a partir de 2026. Referência: 85 mil oz de 2027 a 2035, metade em 2036, fim em 2037. Baixo: 80 mil oz até 2034. Alto: 90 mil oz até 2040, com os recursos (1,09 Moz medidos e indicados + 0,22 Moz inferidos) estendendo a vida útil. Índices sobre as 39.960 oz de 2025.",
+   "fontes": [
+    {
+     "id": "HOCHSCHILD_RESERVAS_2025",
+     "nome": "Hochschild Mining — Reserves & resources (31/12/2025)",
+     "url": "https://www.hochschildmining.com/where-we-operate/reserves-resources/"
+    },
+    {
+     "id": "HOCHSCHILD_GUIDANCE_2026",
+     "nome": "Hochschild — guidance 2026 e vida útil de Mara Rosa (AJ Bell; Quartr, Mining Forum Americas 2026)",
+     "url": "https://quartr.com/events/hochschild-mining-plc-hoc-mining-forum-americas-2026_oSWnFn9j"
+    }
+   ],
+   "base_2025": {
+    "base": "beneficiada",
+    "producao_t": 1.341,
+    "energia_mwh": 82715.0,
+    "coeficiente_mwh_t": 61681.58091,
+    "origem": "observada_ccee"
+   },
+   "base_publicada": {
+    "unidade": "oz de ouro",
+    "valor_2025": 39960
+   },
+   "energia_modelo": "fixo_variavel",
+   "energia_fixa_mwh": 25714.0,
+   "energia_variavel_mwh_t": 42506.373626,
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 1.341,
+      "energia_mwh": 82715.0
+     },
+     {
+      "ano": 2026,
+      "indice": 1.6767,
+      "producao_t": 2.248,
+      "energia_mwh": 119589.6
+     },
+     {
+      "ano": 2027,
+      "indice": 2.002,
+      "producao_t": 2.685,
+      "energia_mwh": 135942.2
+     },
+     {
+      "ano": 2028,
+      "indice": 2.002,
+      "producao_t": 2.685,
+      "energia_mwh": 134039.0
+     },
+     {
+      "ano": 2029,
+      "indice": 2.002,
+      "producao_t": 2.685,
+      "energia_mwh": 132162.5
+     },
+     {
+      "ano": 2030,
+      "indice": 2.002,
+      "producao_t": 2.685,
+      "energia_mwh": 130312.2
+     },
+     {
+      "ano": 2031,
+      "indice": 2.002,
+      "producao_t": 2.685,
+      "energia_mwh": 128487.8
+     },
+     {
+      "ano": 2032,
+      "indice": 2.002,
+      "producao_t": 2.685,
+      "energia_mwh": 126689.0
+     },
+     {
+      "ano": 2033,
+      "indice": 2.002,
+      "producao_t": 2.685,
+      "energia_mwh": 124915.4
+     },
+     {
+      "ano": 2034,
+      "indice": 2.002,
+      "producao_t": 2.685,
+      "energia_mwh": 123166.5
+     },
+     {
+      "ano": 2035,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 1.341,
+      "energia_mwh": 82715.0
+     },
+     {
+      "ano": 2026,
+      "indice": 1.8393,
+      "producao_t": 2.467,
+      "energia_mwh": 129381.0
+     },
+     {
+      "ano": 2027,
+      "indice": 2.1271,
+      "producao_t": 2.852,
+      "energia_mwh": 144327.5
+     },
+     {
+      "ano": 2028,
+      "indice": 2.1271,
+      "producao_t": 2.852,
+      "energia_mwh": 143028.5
+     },
+     {
+      "ano": 2029,
+      "indice": 2.1271,
+      "producao_t": 2.852,
+      "energia_mwh": 141741.3
+     },
+     {
+      "ano": 2030,
+      "indice": 2.1271,
+      "producao_t": 2.852,
+      "energia_mwh": 140465.6
+     },
+     {
+      "ano": 2031,
+      "indice": 2.1271,
+      "producao_t": 2.852,
+      "energia_mwh": 139201.4
+     },
+     {
+      "ano": 2032,
+      "indice": 2.1271,
+      "producao_t": 2.852,
+      "energia_mwh": 137948.6
+     },
+     {
+      "ano": 2033,
+      "indice": 2.1271,
+      "producao_t": 2.852,
+      "energia_mwh": 136707.1
+     },
+     {
+      "ano": 2034,
+      "indice": 2.1271,
+      "producao_t": 2.852,
+      "energia_mwh": 135476.7
+     },
+     {
+      "ano": 2035,
+      "indice": 2.1271,
+      "producao_t": 2.852,
+      "energia_mwh": 134257.4
+     },
+     {
+      "ano": 2036,
+      "indice": 1.0636,
+      "producao_t": 1.426,
+      "energia_mwh": 78167.0
+     },
+     {
+      "ano": 2037,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 1.341,
+      "energia_mwh": 82715.0
+     },
+     {
+      "ano": 2026,
+      "indice": 2.002,
+      "producao_t": 2.685,
+      "energia_mwh": 139270.7
+     },
+     {
+      "ano": 2027,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 152867.1
+     },
+     {
+      "ano": 2028,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 152255.6
+     },
+     {
+      "ano": 2029,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 151646.6
+     },
+     {
+      "ano": 2030,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 151040.0
+     },
+     {
+      "ano": 2031,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 150435.9
+     },
+     {
+      "ano": 2032,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 149834.1
+     },
+     {
+      "ano": 2033,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 149234.8
+     },
+     {
+      "ano": 2034,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 148637.8
+     },
+     {
+      "ano": 2035,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 148043.3
+     },
+     {
+      "ano": 2036,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 147451.1
+     },
+     {
+      "ano": 2037,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 146861.3
+     },
+     {
+      "ano": 2038,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 146273.9
+     },
+     {
+      "ano": 2039,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 145688.8
+     },
+     {
+      "ano": 2040,
+      "indice": 2.2523,
+      "producao_t": 3.02,
+      "energia_mwh": 145106.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "VIG_SAMA_AMIANTO",
+   "nome": "SAMA — amianto crisotila, Cana Brava (Minaçu)",
+   "empresa": "SAMA S.A. - MINERACOES ASSOCIADAS EM RECUPERACAO JUDICIAL",
+   "cnpj_raiz": "15104599",
+   "minerais": [
+    "Amianto"
+   ],
+   "mineral": "Amianto",
+   "metalurgia": false,
+   "curva": "encerramento por decisão judicial",
+   "justificativa": "Decisão vigente: o STF anulou a lei goiana que autorizava a extração para exportação (ADI 6.200, sessão encerrada em 18/09/2026) e rejeitou a modulação dos efeitos (nem 2 nem 5 anos atingiram 8 votos). A CFEM de 2026 segue até junho; a curva considera operação até setembro de 2026 (0,75 do ano) e zero a partir de 2027, nos três cenários.",
+   "fontes": [
+    {
+     "id": "STF_ADI_6200",
+     "nome": "STF — ADI 6.200: lei de Goiás que autorizava extrair amianto para exportação anulada (sessão encerrada em 18/09/2026)",
+     "url": "https://noticias.stf.jus.br/postsnoticias/stf-anula-lei-de-goias-que-autorizava-extracao-de-amianto-crisotila-para-exportacao/"
+    },
+    {
+     "id": "CFEM_2026",
+     "nome": "ANM — CFEM de Goiás, jan–out/2026 (recolhimento mensal por empresa)",
+     "url": "Squad 1/Dados brutos/ANM - CFEM/CFEM_Arrecadacao_2022_2026_GO.csv"
+    }
+   ],
+   "base_2025": {
+    "base": "beneficiada",
+    "producao_t": 179184.3,
+    "energia_mwh": 55716.0,
+    "coeficiente_mwh_t": 0.310942,
+    "origem": "observada_ccee"
+   },
+   "base_publicada": null,
+   "energia_modelo": "proporcional",
+   "energia_fixa_mwh": null,
+   "energia_variavel_mwh_t": 0.310942,
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 179184.3,
+      "energia_mwh": 55716.0
+     },
+     {
+      "ano": 2026,
+      "indice": 0.75,
+      "producao_t": 134388.225,
+      "energia_mwh": 41202.0
+     },
+     {
+      "ano": 2027,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 179184.3,
+      "energia_mwh": 55716.0
+     },
+     {
+      "ano": 2026,
+      "indice": 0.75,
+      "producao_t": 134388.225,
+      "energia_mwh": 41410.9
+     },
+     {
+      "ano": 2027,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 179184.3,
+      "energia_mwh": 55716.0
+     },
+     {
+      "ano": 2026,
+      "indice": 0.75,
+      "producao_t": 134388.225,
+      "energia_mwh": 41619.9
+     },
+     {
+      "ano": 2027,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "indice": 0.0,
+      "producao_t": 0.0,
+      "energia_mwh": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "id": "VIG_SERRA_VERDE",
+   "nome": "Serra Verde (USA Rare Earth) — terras-raras, Pela Ema (Minaçu)",
+   "empresa": "SERRA VERDE PESQUISA E MINERACAO LTDA",
+   "cnpj_raiz": "08842895",
+   "minerais": [
+    "Monazita e Terras-Raras"
+   ],
+   "mineral": "Monazita e Terras-Raras",
+   "metalurgia": false,
+   "curva": "ramp-up até a capacidade da fase I",
+   "justificativa": "2025: ~326 t de TREO (−46,8% frente a 2024, ANM). Meta de 6.400–6.500 t/ano até o fim de 2027, com financiamento e compra garantidos pelos EUA e a combinação com a USA Rare Earth concluída. A CFEM de 2026 segue baixa (2026 ≈ 400 t). Referência: 3.000 t em 2027 e 6.450 t a partir de 2028. Baixo: 4.000 t a partir de 2029. Alto: 6.450 t já em 2027. A fase II (dobrar a produção) é expansão: etapa 2.",
+   "fontes": [
+    {
+     "id": "SERRA_VERDE_2026",
+     "nome": "Serra Verde / USA Rare Earth — meta de 6.400–6.500 t/ano de óxidos até 2027 (Mining Technology; Bloomberg, 23/04/2026); combinação concluída (Metal Tech News, 09/09/2026)",
+     "url": "https://www.mining-technology.com/news/usa-rare-earth-to-acquire-serra-verde/"
+    },
+    {
+     "id": "ANM_SUMARIO_TR_2026",
+     "nome": "ANM — Sumário Mineral Brasileiro 2026, Terras-raras",
+     "url": "https://www.gov.br/anm/pt-br/assuntos/economia-mineral/publicacoes/sumario-mineral/sumario-mineral-brasileiro-2026/terras-raras-versao-final.pdf"
+    },
+    {
+     "id": "CFEM_2026",
+     "nome": "ANM — CFEM de Goiás, jan–out/2026 (recolhimento mensal por empresa)",
+     "url": "Squad 1/Dados brutos/ANM - CFEM/CFEM_Arrecadacao_2022_2026_GO.csv"
+    }
+   ],
+   "base_2025": {
+    "base": "beneficiada",
+    "producao_t": 325.77,
+    "energia_mwh": 6818.5,
+    "coeficiente_mwh_t": 20.930411,
+    "origem": "observada_ccee"
+   },
+   "base_publicada": {
+    "unidade": "t de óxidos de terras-raras (TREO)",
+    "valor_2025": 325.8
+   },
+   "energia_modelo": "fixo_variavel",
+   "energia_fixa_mwh": 3679.2,
+   "energia_variavel_mwh_t": 9.636643,
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 325.77,
+      "energia_mwh": 6818.5
+     },
+     {
+      "ano": 2026,
+      "indice": 1.2277,
+      "producao_t": 399.948,
+      "energia_mwh": 7427.9
+     },
+     {
+      "ano": 2027,
+      "indice": 4.6041,
+      "producao_t": 1499.878,
+      "energia_mwh": 17628.8
+     },
+     {
+      "ano": 2028,
+      "indice": 8.4408,
+      "producao_t": 2749.759,
+      "energia_mwh": 28927.8
+     },
+     {
+      "ano": 2029,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 39907.0
+     },
+     {
+      "ano": 2030,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 39348.3
+     },
+     {
+      "ano": 2031,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 38797.5
+     },
+     {
+      "ano": 2032,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 38254.3
+     },
+     {
+      "ano": 2033,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 37718.7
+     },
+     {
+      "ano": 2034,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 37190.7
+     },
+     {
+      "ano": 2035,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 36670.0
+     },
+     {
+      "ano": 2036,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 36156.6
+     },
+     {
+      "ano": 2037,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 35650.4
+     },
+     {
+      "ano": 2038,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 35151.3
+     },
+     {
+      "ano": 2039,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 34659.2
+     },
+     {
+      "ano": 2040,
+      "indice": 12.2775,
+      "producao_t": 3999.641,
+      "energia_mwh": 34174.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 325.77,
+      "energia_mwh": 6818.5
+     },
+     {
+      "ano": 2026,
+      "indice": 1.2277,
+      "producao_t": 399.948,
+      "energia_mwh": 7465.5
+     },
+     {
+      "ano": 2027,
+      "indice": 9.2081,
+      "producao_t": 2999.723,
+      "energia_mwh": 32002.5
+     },
+     {
+      "ano": 2028,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 64068.3
+     },
+     {
+      "ano": 2029,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 63491.7
+     },
+     {
+      "ano": 2030,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 62920.2
+     },
+     {
+      "ano": 2031,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 62353.9
+     },
+     {
+      "ano": 2032,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 61792.8
+     },
+     {
+      "ano": 2033,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 61236.6
+     },
+     {
+      "ano": 2034,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 60685.5
+     },
+     {
+      "ano": 2035,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 60139.3
+     },
+     {
+      "ano": 2036,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 59598.1
+     },
+     {
+      "ano": 2037,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 59061.7
+     },
+     {
+      "ano": 2038,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 58530.1
+     },
+     {
+      "ano": 2039,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 58003.4
+     },
+     {
+      "ano": 2040,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 57481.3
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "indice": 1.0,
+      "producao_t": 325.77,
+      "energia_mwh": 6818.5
+     },
+     {
+      "ano": 2026,
+      "indice": 1.2277,
+      "producao_t": 399.948,
+      "energia_mwh": 7503.2
+     },
+     {
+      "ano": 2027,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 65304.1
+     },
+     {
+      "ano": 2028,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 65042.9
+     },
+     {
+      "ano": 2029,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 64782.8
+     },
+     {
+      "ano": 2030,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 64523.6
+     },
+     {
+      "ano": 2031,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 64265.5
+     },
+     {
+      "ano": 2032,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 64008.5
+     },
+     {
+      "ano": 2033,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 63752.4
+     },
+     {
+      "ano": 2034,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 63497.4
+     },
+     {
+      "ano": 2035,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 63243.4
+     },
+     {
+      "ano": 2036,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 62990.5
+     },
+     {
+      "ano": 2037,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 62738.5
+     },
+     {
+      "ano": 2038,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 62487.5
+     },
+     {
+      "ano": 2039,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 62237.6
+     },
+     {
+      "ano": 2040,
+      "indice": 19.7974,
+      "producao_t": 6449.399,
+      "energia_mwh": 61988.6
+     }
+    ]
+   }
+  }
+ ],
+ "nivel_b": [
+  {
+   "grupo": "agro",
+   "mineral": "Calcário",
+   "base": "beneficiada",
+   "empresas": 39,
+   "producao_2025_t": 10770415.655,
+   "energia_2025_mwh": 67100.5,
+   "energia_observada_2025_mwh": 49004.0,
+   "producao_sem_coeficiente_t": 0.0,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "estimada_media_mineral": 21,
+    "observada_ccee": 16,
+    "observada_ccee_rateada": 2
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 10770415.655,
+      "energia_mwh": 67100.5
+     },
+     {
+      "ano": 2026,
+      "producao_t": 10845808.565,
+      "energia_mwh": 66624.2
+     },
+     {
+      "ano": 2027,
+      "producao_t": 10921729.225,
+      "energia_mwh": 66151.3
+     },
+     {
+      "ano": 2028,
+      "producao_t": 10998181.329,
+      "energia_mwh": 65681.8
+     },
+     {
+      "ano": 2029,
+      "producao_t": 11075168.598,
+      "energia_mwh": 65215.6
+     },
+     {
+      "ano": 2030,
+      "producao_t": 11152694.779,
+      "energia_mwh": 64752.7
+     },
+     {
+      "ano": 2031,
+      "producao_t": 11230763.642,
+      "energia_mwh": 64293.1
+     },
+     {
+      "ano": 2032,
+      "producao_t": 11309378.988,
+      "energia_mwh": 63836.7
+     },
+     {
+      "ano": 2033,
+      "producao_t": 11388544.64,
+      "energia_mwh": 63383.6
+     },
+     {
+      "ano": 2034,
+      "producao_t": 11468264.453,
+      "energia_mwh": 62933.7
+     },
+     {
+      "ano": 2035,
+      "producao_t": 11548542.304,
+      "energia_mwh": 62487.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 11629382.1,
+      "energia_mwh": 62043.5
+     },
+     {
+      "ano": 2037,
+      "producao_t": 11710787.775,
+      "energia_mwh": 61603.1
+     },
+     {
+      "ano": 2038,
+      "producao_t": 11792763.289,
+      "energia_mwh": 61165.8
+     },
+     {
+      "ano": 2039,
+      "producao_t": 11875312.632,
+      "energia_mwh": 60731.7
+     },
+     {
+      "ano": 2040,
+      "producao_t": 11958439.821,
+      "energia_mwh": 60300.6
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 10770415.655,
+      "energia_mwh": 67100.5
+     },
+     {
+      "ano": 2026,
+      "producao_t": 10926586.682,
+      "energia_mwh": 67460.8
+     },
+     {
+      "ano": 2027,
+      "producao_t": 11085022.189,
+      "energia_mwh": 67823.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 11245755.011,
+      "energia_mwh": 68187.2
+     },
+     {
+      "ano": 2029,
+      "producao_t": 11408818.458,
+      "energia_mwh": 68553.3
+     },
+     {
+      "ano": 2030,
+      "producao_t": 11574246.326,
+      "energia_mwh": 68921.4
+     },
+     {
+      "ano": 2031,
+      "producao_t": 11742072.898,
+      "energia_mwh": 69291.5
+     },
+     {
+      "ano": 2032,
+      "producao_t": 11912332.955,
+      "energia_mwh": 69663.6
+     },
+     {
+      "ano": 2033,
+      "producao_t": 12085061.783,
+      "energia_mwh": 70037.6
+     },
+     {
+      "ano": 2034,
+      "producao_t": 12260295.178,
+      "energia_mwh": 70413.7
+     },
+     {
+      "ano": 2035,
+      "producao_t": 12438069.458,
+      "energia_mwh": 70791.8
+     },
+     {
+      "ano": 2036,
+      "producao_t": 12618421.466,
+      "energia_mwh": 71171.9
+     },
+     {
+      "ano": 2037,
+      "producao_t": 12801388.577,
+      "energia_mwh": 71554.1
+     },
+     {
+      "ano": 2038,
+      "producao_t": 12987008.711,
+      "energia_mwh": 71938.3
+     },
+     {
+      "ano": 2039,
+      "producao_t": 13175320.338,
+      "energia_mwh": 72324.5
+     },
+     {
+      "ano": 2040,
+      "producao_t": 13366362.482,
+      "energia_mwh": 72712.9
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 10770415.655,
+      "energia_mwh": 67100.5
+     },
+     {
+      "ano": 2026,
+      "producao_t": 11007364.799,
+      "energia_mwh": 68302.4
+     },
+     {
+      "ano": 2027,
+      "producao_t": 11249526.825,
+      "energia_mwh": 69525.8
+     },
+     {
+      "ano": 2028,
+      "producao_t": 11497016.415,
+      "energia_mwh": 70771.2
+     },
+     {
+      "ano": 2029,
+      "producao_t": 11749950.776,
+      "energia_mwh": 72038.8
+     },
+     {
+      "ano": 2030,
+      "producao_t": 12008449.693,
+      "energia_mwh": 73329.2
+     },
+     {
+      "ano": 2031,
+      "producao_t": 12272635.587,
+      "energia_mwh": 74642.7
+     },
+     {
+      "ano": 2032,
+      "producao_t": 12542633.57,
+      "energia_mwh": 75979.7
+     },
+     {
+      "ano": 2033,
+      "producao_t": 12818571.508,
+      "energia_mwh": 77340.6
+     },
+     {
+      "ano": 2034,
+      "producao_t": 13100580.081,
+      "energia_mwh": 78725.9
+     },
+     {
+      "ano": 2035,
+      "producao_t": 13388792.843,
+      "energia_mwh": 80136.1
+     },
+     {
+      "ano": 2036,
+      "producao_t": 13683346.286,
+      "energia_mwh": 81571.5
+     },
+     {
+      "ano": 2037,
+      "producao_t": 13984379.904,
+      "energia_mwh": 83032.6
+     },
+     {
+      "ano": 2038,
+      "producao_t": 14292036.262,
+      "energia_mwh": 84519.9
+     },
+     {
+      "ano": 2039,
+      "producao_t": 14606461.059,
+      "energia_mwh": 86033.8
+     },
+     {
+      "ano": 2040,
+      "producao_t": 14927803.203,
+      "energia_mwh": 87574.8
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "construcao",
+   "mineral": "Rochas (Britadas) e Cascalho",
+   "base": "beneficiada",
+   "empresas": 60,
+   "producao_2025_t": 14556324.47,
+   "energia_2025_mwh": 30175.2,
+   "energia_observada_2025_mwh": 11298.6,
+   "producao_sem_coeficiente_t": 0.0,
+   "carga_cimento_excluida_mwh": -0.1,
+   "origens": {
+    "lavra_coeficiente_medio_do_mineral": 1,
+    "estimada_media_mineral": 48,
+    "observada_ccee": 9,
+    "media_do_mineral_2025": 1,
+    "observada_ccee_rateada": 1
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 14556324.47,
+      "energia_mwh": 30175.2
+     },
+     {
+      "ano": 2026,
+      "producao_t": 14774669.337,
+      "energia_mwh": 30199.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 14996289.377,
+      "energia_mwh": 30222.9
+     },
+     {
+      "ano": 2028,
+      "producao_t": 15221233.718,
+      "energia_mwh": 30246.8
+     },
+     {
+      "ano": 2029,
+      "producao_t": 15449552.224,
+      "energia_mwh": 30270.7
+     },
+     {
+      "ano": 2030,
+      "producao_t": 15681295.507,
+      "energia_mwh": 30294.6
+     },
+     {
+      "ano": 2031,
+      "producao_t": 15916514.939,
+      "energia_mwh": 30318.5
+     },
+     {
+      "ano": 2032,
+      "producao_t": 16155262.664,
+      "energia_mwh": 30342.5
+     },
+     {
+      "ano": 2033,
+      "producao_t": 16397591.604,
+      "energia_mwh": 30366.4
+     },
+     {
+      "ano": 2034,
+      "producao_t": 16643555.478,
+      "energia_mwh": 30390.4
+     },
+     {
+      "ano": 2035,
+      "producao_t": 16893208.81,
+      "energia_mwh": 30414.4
+     },
+     {
+      "ano": 2036,
+      "producao_t": 17146606.942,
+      "energia_mwh": 30438.5
+     },
+     {
+      "ano": 2037,
+      "producao_t": 17403806.046,
+      "energia_mwh": 30462.5
+     },
+     {
+      "ano": 2038,
+      "producao_t": 17664863.137,
+      "energia_mwh": 30486.6
+     },
+     {
+      "ano": 2039,
+      "producao_t": 17929836.084,
+      "energia_mwh": 30510.6
+     },
+     {
+      "ano": 2040,
+      "producao_t": 18198783.625,
+      "energia_mwh": 30534.8
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 14556324.47,
+      "energia_mwh": 30175.2
+     },
+     {
+      "ano": 2026,
+      "producao_t": 14920232.582,
+      "energia_mwh": 30651.2
+     },
+     {
+      "ano": 2027,
+      "producao_t": 15293238.396,
+      "energia_mwh": 31134.7
+     },
+     {
+      "ano": 2028,
+      "producao_t": 15675569.356,
+      "energia_mwh": 31625.9
+     },
+     {
+      "ano": 2029,
+      "producao_t": 16067458.59,
+      "energia_mwh": 32124.8
+     },
+     {
+      "ano": 2030,
+      "producao_t": 16469145.055,
+      "energia_mwh": 32631.5
+     },
+     {
+      "ano": 2031,
+      "producao_t": 16880873.681,
+      "energia_mwh": 33146.3
+     },
+     {
+      "ano": 2032,
+      "producao_t": 17302895.523,
+      "energia_mwh": 33669.2
+     },
+     {
+      "ano": 2033,
+      "producao_t": 17735467.911,
+      "energia_mwh": 34200.3
+     },
+     {
+      "ano": 2034,
+      "producao_t": 18178854.609,
+      "energia_mwh": 34739.8
+     },
+     {
+      "ano": 2035,
+      "producao_t": 18633325.974,
+      "energia_mwh": 35287.9
+     },
+     {
+      "ano": 2036,
+      "producao_t": 19099159.124,
+      "energia_mwh": 35844.5
+     },
+     {
+      "ano": 2037,
+      "producao_t": 19576638.102,
+      "energia_mwh": 36410.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 20066054.054,
+      "energia_mwh": 36984.3
+     },
+     {
+      "ano": 2039,
+      "producao_t": 20567705.406,
+      "energia_mwh": 37567.8
+     },
+     {
+      "ano": 2040,
+      "producao_t": 21081898.041,
+      "energia_mwh": 38160.4
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 14556324.47,
+      "energia_mwh": 30175.2
+     },
+     {
+      "ano": 2026,
+      "producao_t": 15065795.826,
+      "energia_mwh": 31106.4
+     },
+     {
+      "ano": 2027,
+      "producao_t": 15593098.68,
+      "energia_mwh": 32066.3
+     },
+     {
+      "ano": 2028,
+      "producao_t": 16138857.134,
+      "energia_mwh": 33055.9
+     },
+     {
+      "ano": 2029,
+      "producao_t": 16703717.134,
+      "energia_mwh": 34076.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 17288347.234,
+      "energia_mwh": 35127.6
+     },
+     {
+      "ano": 2031,
+      "producao_t": 17893439.387,
+      "energia_mwh": 36211.6
+     },
+     {
+      "ano": 2032,
+      "producao_t": 18519709.765,
+      "energia_mwh": 37329.1
+     },
+     {
+      "ano": 2033,
+      "producao_t": 19167899.607,
+      "energia_mwh": 38481.1
+     },
+     {
+      "ano": 2034,
+      "producao_t": 19838776.093,
+      "energia_mwh": 39668.6
+     },
+     {
+      "ano": 2035,
+      "producao_t": 20533133.257,
+      "energia_mwh": 40892.8
+     },
+     {
+      "ano": 2036,
+      "producao_t": 21251792.921,
+      "energia_mwh": 42154.8
+     },
+     {
+      "ano": 2037,
+      "producao_t": 21995605.673,
+      "energia_mwh": 43455.7
+     },
+     {
+      "ano": 2038,
+      "producao_t": 22765451.871,
+      "energia_mwh": 44796.7
+     },
+     {
+      "ano": 2039,
+      "producao_t": 23562242.687,
+      "energia_mwh": 46179.1
+     },
+     {
+      "ano": 2040,
+      "producao_t": 24386921.181,
+      "energia_mwh": 47604.2
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "agro",
+   "mineral": "Dolomito e Magnesita",
+   "base": "beneficiada",
+   "empresas": 9,
+   "producao_2025_t": 663055.871,
+   "energia_2025_mwh": 26768.6,
+   "energia_observada_2025_mwh": 20640.4,
+   "producao_sem_coeficiente_t": 0.0,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "estimada_media_mineral": 4,
+    "observada_ccee": 3,
+    "observada_ccee_rateada": 2
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 663055.871,
+      "energia_mwh": 26768.6
+     },
+     {
+      "ano": 2026,
+      "producao_t": 667697.262,
+      "energia_mwh": 26578.6
+     },
+     {
+      "ano": 2027,
+      "producao_t": 672371.143,
+      "energia_mwh": 26389.9
+     },
+     {
+      "ano": 2028,
+      "producao_t": 677077.741,
+      "energia_mwh": 26202.6
+     },
+     {
+      "ano": 2029,
+      "producao_t": 681817.285,
+      "energia_mwh": 26016.6
+     },
+     {
+      "ano": 2030,
+      "producao_t": 686590.006,
+      "energia_mwh": 25832.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 691396.136,
+      "energia_mwh": 25648.6
+     },
+     {
+      "ano": 2032,
+      "producao_t": 696235.909,
+      "energia_mwh": 25466.6
+     },
+     {
+      "ano": 2033,
+      "producao_t": 701109.56,
+      "energia_mwh": 25285.8
+     },
+     {
+      "ano": 2034,
+      "producao_t": 706017.327,
+      "energia_mwh": 25106.3
+     },
+     {
+      "ano": 2035,
+      "producao_t": 710959.449,
+      "energia_mwh": 24928.1
+     },
+     {
+      "ano": 2036,
+      "producao_t": 715936.165,
+      "energia_mwh": 24751.2
+     },
+     {
+      "ano": 2037,
+      "producao_t": 720947.718,
+      "energia_mwh": 24575.5
+     },
+     {
+      "ano": 2038,
+      "producao_t": 725994.352,
+      "energia_mwh": 24401.1
+     },
+     {
+      "ano": 2039,
+      "producao_t": 731076.312,
+      "energia_mwh": 24227.9
+     },
+     {
+      "ano": 2040,
+      "producao_t": 736193.847,
+      "energia_mwh": 24055.9
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 663055.871,
+      "energia_mwh": 26768.6
+     },
+     {
+      "ano": 2026,
+      "producao_t": 672670.181,
+      "energia_mwh": 26912.3
+     },
+     {
+      "ano": 2027,
+      "producao_t": 682423.899,
+      "energia_mwh": 27056.8
+     },
+     {
+      "ano": 2028,
+      "producao_t": 692319.045,
+      "energia_mwh": 27202.1
+     },
+     {
+      "ano": 2029,
+      "producao_t": 702357.671,
+      "energia_mwh": 27348.2
+     },
+     {
+      "ano": 2030,
+      "producao_t": 712541.858,
+      "energia_mwh": 27495.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 722873.715,
+      "energia_mwh": 27642.7
+     },
+     {
+      "ano": 2032,
+      "producao_t": 733355.383,
+      "energia_mwh": 27791.1
+     },
+     {
+      "ano": 2033,
+      "producao_t": 743989.037,
+      "energia_mwh": 27940.3
+     },
+     {
+      "ano": 2034,
+      "producao_t": 754776.878,
+      "energia_mwh": 28090.3
+     },
+     {
+      "ano": 2035,
+      "producao_t": 765721.142,
+      "energia_mwh": 28241.2
+     },
+     {
+      "ano": 2036,
+      "producao_t": 776824.099,
+      "energia_mwh": 28392.8
+     },
+     {
+      "ano": 2037,
+      "producao_t": 788088.048,
+      "energia_mwh": 28545.3
+     },
+     {
+      "ano": 2038,
+      "producao_t": 799515.325,
+      "energia_mwh": 28698.5
+     },
+     {
+      "ano": 2039,
+      "producao_t": 811108.297,
+      "energia_mwh": 28852.6
+     },
+     {
+      "ano": 2040,
+      "producao_t": 822869.368,
+      "energia_mwh": 29007.6
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 663055.871,
+      "energia_mwh": 26768.6
+     },
+     {
+      "ano": 2026,
+      "producao_t": 677643.1,
+      "energia_mwh": 27248.1
+     },
+     {
+      "ano": 2027,
+      "producao_t": 692551.248,
+      "energia_mwh": 27736.1
+     },
+     {
+      "ano": 2028,
+      "producao_t": 707787.376,
+      "energia_mwh": 28233.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 723358.698,
+      "energia_mwh": 28738.7
+     },
+     {
+      "ano": 2030,
+      "producao_t": 739272.589,
+      "energia_mwh": 29253.4
+     },
+     {
+      "ano": 2031,
+      "producao_t": 755536.586,
+      "energia_mwh": 29777.4
+     },
+     {
+      "ano": 2032,
+      "producao_t": 772158.391,
+      "energia_mwh": 30310.8
+     },
+     {
+      "ano": 2033,
+      "producao_t": 789145.876,
+      "energia_mwh": 30853.7
+     },
+     {
+      "ano": 2034,
+      "producao_t": 806507.085,
+      "energia_mwh": 31406.4
+     },
+     {
+      "ano": 2035,
+      "producao_t": 824250.241,
+      "energia_mwh": 31968.9
+     },
+     {
+      "ano": 2036,
+      "producao_t": 842383.746,
+      "energia_mwh": 32541.5
+     },
+     {
+      "ano": 2037,
+      "producao_t": 860916.189,
+      "energia_mwh": 33124.4
+     },
+     {
+      "ano": 2038,
+      "producao_t": 879856.345,
+      "energia_mwh": 33717.8
+     },
+     {
+      "ano": 2039,
+      "producao_t": 899213.185,
+      "energia_mwh": 34321.7
+     },
+     {
+      "ano": 2040,
+      "producao_t": 918995.875,
+      "energia_mwh": 34936.5
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "construcao",
+   "mineral": "Areia",
+   "base": "beneficiada",
+   "empresas": 183,
+   "producao_2025_t": 595052.49,
+   "energia_2025_mwh": 26276.6,
+   "energia_observada_2025_mwh": 1709.8,
+   "producao_sem_coeficiente_t": 0.0,
+   "carga_cimento_excluida_mwh": -0.0,
+   "origens": {
+    "estimada_media_mineral": 181,
+    "observada_ccee": 1,
+    "lavra_coeficiente_medio_do_mineral": 1
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 595052.49,
+      "energia_mwh": 26276.6
+     },
+     {
+      "ano": 2026,
+      "producao_t": 603978.277,
+      "energia_mwh": 26297.4
+     },
+     {
+      "ano": 2027,
+      "producao_t": 613037.952,
+      "energia_mwh": 26318.2
+     },
+     {
+      "ano": 2028,
+      "producao_t": 622233.521,
+      "energia_mwh": 26338.9
+     },
+     {
+      "ano": 2029,
+      "producao_t": 631567.024,
+      "energia_mwh": 26359.8
+     },
+     {
+      "ano": 2030,
+      "producao_t": 641040.529,
+      "energia_mwh": 26380.6
+     },
+     {
+      "ano": 2031,
+      "producao_t": 650656.137,
+      "energia_mwh": 26401.4
+     },
+     {
+      "ano": 2032,
+      "producao_t": 660415.979,
+      "energia_mwh": 26422.3
+     },
+     {
+      "ano": 2033,
+      "producao_t": 670322.219,
+      "energia_mwh": 26443.2
+     },
+     {
+      "ano": 2034,
+      "producao_t": 680377.052,
+      "energia_mwh": 26464.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 690582.708,
+      "energia_mwh": 26484.9
+     },
+     {
+      "ano": 2036,
+      "producao_t": 700941.448,
+      "energia_mwh": 26505.9
+     },
+     {
+      "ano": 2037,
+      "producao_t": 711455.57,
+      "energia_mwh": 26526.8
+     },
+     {
+      "ano": 2038,
+      "producao_t": 722127.404,
+      "energia_mwh": 26547.8
+     },
+     {
+      "ano": 2039,
+      "producao_t": 732959.315,
+      "energia_mwh": 26568.7
+     },
+     {
+      "ano": 2040,
+      "producao_t": 743953.704,
+      "energia_mwh": 26589.7
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 595052.49,
+      "energia_mwh": 26276.6
+     },
+     {
+      "ano": 2026,
+      "producao_t": 609928.802,
+      "energia_mwh": 26691.1
+     },
+     {
+      "ano": 2027,
+      "producao_t": 625177.022,
+      "energia_mwh": 27112.2
+     },
+     {
+      "ano": 2028,
+      "producao_t": 640806.448,
+      "energia_mwh": 27539.9
+     },
+     {
+      "ano": 2029,
+      "producao_t": 656826.609,
+      "energia_mwh": 27974.3
+     },
+     {
+      "ano": 2030,
+      "producao_t": 673247.274,
+      "energia_mwh": 28415.6
+     },
+     {
+      "ano": 2031,
+      "producao_t": 690078.456,
+      "energia_mwh": 28863.9
+     },
+     {
+      "ano": 2032,
+      "producao_t": 707330.418,
+      "energia_mwh": 29319.2
+     },
+     {
+      "ano": 2033,
+      "producao_t": 725013.678,
+      "energia_mwh": 29781.7
+     },
+     {
+      "ano": 2034,
+      "producao_t": 743139.02,
+      "energia_mwh": 30251.5
+     },
+     {
+      "ano": 2035,
+      "producao_t": 761717.495,
+      "energia_mwh": 30728.7
+     },
+     {
+      "ano": 2036,
+      "producao_t": 780760.433,
+      "energia_mwh": 31213.5
+     },
+     {
+      "ano": 2037,
+      "producao_t": 800279.444,
+      "energia_mwh": 31705.9
+     },
+     {
+      "ano": 2038,
+      "producao_t": 820286.43,
+      "energia_mwh": 32206.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 840793.59,
+      "energia_mwh": 32714.1
+     },
+     {
+      "ano": 2040,
+      "producao_t": 861813.43,
+      "energia_mwh": 33230.2
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 595052.49,
+      "energia_mwh": 26276.6
+     },
+     {
+      "ano": 2026,
+      "producao_t": 615879.327,
+      "energia_mwh": 27087.5
+     },
+     {
+      "ano": 2027,
+      "producao_t": 637435.104,
+      "energia_mwh": 27923.4
+     },
+     {
+      "ano": 2028,
+      "producao_t": 659745.332,
+      "energia_mwh": 28785.2
+     },
+     {
+      "ano": 2029,
+      "producao_t": 682836.419,
+      "energia_mwh": 29673.5
+     },
+     {
+      "ano": 2030,
+      "producao_t": 706735.694,
+      "energia_mwh": 30589.2
+     },
+     {
+      "ano": 2031,
+      "producao_t": 731471.443,
+      "energia_mwh": 31533.2
+     },
+     {
+      "ano": 2032,
+      "producao_t": 757072.943,
+      "energia_mwh": 32506.3
+     },
+     {
+      "ano": 2033,
+      "producao_t": 783570.496,
+      "energia_mwh": 33509.4
+     },
+     {
+      "ano": 2034,
+      "producao_t": 810995.464,
+      "energia_mwh": 34543.5
+     },
+     {
+      "ano": 2035,
+      "producao_t": 839380.305,
+      "energia_mwh": 35609.5
+     },
+     {
+      "ano": 2036,
+      "producao_t": 868758.616,
+      "energia_mwh": 36708.5
+     },
+     {
+      "ano": 2037,
+      "producao_t": 899165.167,
+      "energia_mwh": 37841.3
+     },
+     {
+      "ano": 2038,
+      "producao_t": 930635.948,
+      "energia_mwh": 39009.1
+     },
+     {
+      "ano": 2039,
+      "producao_t": 963208.206,
+      "energia_mwh": 40212.9
+     },
+     {
+      "ano": 2040,
+      "producao_t": 996920.493,
+      "energia_mwh": 41453.9
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "demais",
+   "mineral": "Alumínio (Bauxita)",
+   "base": "beneficiada",
+   "empresas": 4,
+   "producao_2025_t": 1478868.18,
+   "energia_2025_mwh": 6665.3,
+   "energia_observada_2025_mwh": 0.0,
+   "producao_sem_coeficiente_t": 0.0,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "coeficiente_da_operacao_2024": 4
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6665.3
+     },
+     {
+      "ano": 2026,
+      "producao_t": 1404924.771,
+      "energia_mwh": 6243.3
+     },
+     {
+      "ano": 2027,
+      "producao_t": 1404924.771,
+      "energia_mwh": 6155.9
+     },
+     {
+      "ano": 2028,
+      "producao_t": 1404924.771,
+      "energia_mwh": 6069.8
+     },
+     {
+      "ano": 2029,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5984.8
+     },
+     {
+      "ano": 2030,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5901.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5818.4
+     },
+     {
+      "ano": 2032,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5736.9
+     },
+     {
+      "ano": 2033,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5656.6
+     },
+     {
+      "ano": 2034,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5577.4
+     },
+     {
+      "ano": 2035,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5499.3
+     },
+     {
+      "ano": 2036,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5422.3
+     },
+     {
+      "ano": 2037,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5346.4
+     },
+     {
+      "ano": 2038,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5271.6
+     },
+     {
+      "ano": 2039,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5197.8
+     },
+     {
+      "ano": 2040,
+      "producao_t": 1404924.771,
+      "energia_mwh": 5125.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6665.3
+     },
+     {
+      "ano": 2026,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6605.3
+     },
+     {
+      "ano": 2027,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6545.8
+     },
+     {
+      "ano": 2028,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6486.9
+     },
+     {
+      "ano": 2029,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6428.5
+     },
+     {
+      "ano": 2030,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6370.7
+     },
+     {
+      "ano": 2031,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6313.3
+     },
+     {
+      "ano": 2032,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6256.5
+     },
+     {
+      "ano": 2033,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6200.2
+     },
+     {
+      "ano": 2034,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6144.4
+     },
+     {
+      "ano": 2035,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6089.1
+     },
+     {
+      "ano": 2036,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6034.3
+     },
+     {
+      "ano": 2037,
+      "producao_t": 1478868.18,
+      "energia_mwh": 5980.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 1478868.18,
+      "energia_mwh": 5926.2
+     },
+     {
+      "ano": 2039,
+      "producao_t": 1478868.18,
+      "energia_mwh": 5872.8
+     },
+     {
+      "ano": 2040,
+      "producao_t": 1478868.18,
+      "energia_mwh": 5820.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 1478868.18,
+      "energia_mwh": 6665.3
+     },
+     {
+      "ano": 2026,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6970.5
+     },
+     {
+      "ano": 2027,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6942.6
+     },
+     {
+      "ano": 2028,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6914.9
+     },
+     {
+      "ano": 2029,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6887.2
+     },
+     {
+      "ano": 2030,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6859.7
+     },
+     {
+      "ano": 2031,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6832.2
+     },
+     {
+      "ano": 2032,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6804.9
+     },
+     {
+      "ano": 2033,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6777.7
+     },
+     {
+      "ano": 2034,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6750.6
+     },
+     {
+      "ano": 2035,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6723.6
+     },
+     {
+      "ano": 2036,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6696.7
+     },
+     {
+      "ano": 2037,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6669.9
+     },
+     {
+      "ano": 2038,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6643.2
+     },
+     {
+      "ano": 2039,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6616.6
+     },
+     {
+      "ano": 2040,
+      "producao_t": 1552811.589,
+      "energia_mwh": 6590.2
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "construcao",
+   "mineral": "Calcário",
+   "base": "beneficiada",
+   "empresas": 2,
+   "producao_2025_t": 947088.768,
+   "energia_2025_mwh": 6151.8,
+   "energia_observada_2025_mwh": 0.0,
+   "producao_sem_coeficiente_t": 0.0,
+   "carga_cimento_excluida_mwh": 227013.6,
+   "origens": {
+    "lavra_coeficiente_medio_do_mineral": 2
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 947088.768,
+      "energia_mwh": 6151.8
+     },
+     {
+      "ano": 2026,
+      "producao_t": 961295.1,
+      "energia_mwh": 6156.7
+     },
+     {
+      "ano": 2027,
+      "producao_t": 975714.526,
+      "energia_mwh": 6161.5
+     },
+     {
+      "ano": 2028,
+      "producao_t": 990350.244,
+      "energia_mwh": 6166.4
+     },
+     {
+      "ano": 2029,
+      "producao_t": 1005205.498,
+      "energia_mwh": 6171.3
+     },
+     {
+      "ano": 2030,
+      "producao_t": 1020283.58,
+      "energia_mwh": 6176.2
+     },
+     {
+      "ano": 2031,
+      "producao_t": 1035587.834,
+      "energia_mwh": 6181.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 1051121.651,
+      "energia_mwh": 6185.9
+     },
+     {
+      "ano": 2033,
+      "producao_t": 1066888.476,
+      "energia_mwh": 6190.8
+     },
+     {
+      "ano": 2034,
+      "producao_t": 1082891.803,
+      "energia_mwh": 6195.7
+     },
+     {
+      "ano": 2035,
+      "producao_t": 1099135.18,
+      "energia_mwh": 6200.6
+     },
+     {
+      "ano": 2036,
+      "producao_t": 1115622.208,
+      "energia_mwh": 6205.5
+     },
+     {
+      "ano": 2037,
+      "producao_t": 1132356.541,
+      "energia_mwh": 6210.4
+     },
+     {
+      "ano": 2038,
+      "producao_t": 1149341.889,
+      "energia_mwh": 6215.3
+     },
+     {
+      "ano": 2039,
+      "producao_t": 1166582.017,
+      "energia_mwh": 6220.2
+     },
+     {
+      "ano": 2040,
+      "producao_t": 1184080.748,
+      "energia_mwh": 6225.1
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 947088.768,
+      "energia_mwh": 6151.8
+     },
+     {
+      "ano": 2026,
+      "producao_t": 970765.987,
+      "energia_mwh": 6248.9
+     },
+     {
+      "ano": 2027,
+      "producao_t": 995035.137,
+      "energia_mwh": 6347.4
+     },
+     {
+      "ano": 2028,
+      "producao_t": 1019911.015,
+      "energia_mwh": 6447.6
+     },
+     {
+      "ano": 2029,
+      "producao_t": 1045408.791,
+      "energia_mwh": 6549.3
+     },
+     {
+      "ano": 2030,
+      "producao_t": 1071544.01,
+      "energia_mwh": 6652.6
+     },
+     {
+      "ano": 2031,
+      "producao_t": 1098332.611,
+      "energia_mwh": 6757.5
+     },
+     {
+      "ano": 2032,
+      "producao_t": 1125790.926,
+      "energia_mwh": 6864.1
+     },
+     {
+      "ano": 2033,
+      "producao_t": 1153935.699,
+      "energia_mwh": 6972.4
+     },
+     {
+      "ano": 2034,
+      "producao_t": 1182784.092,
+      "energia_mwh": 7082.4
+     },
+     {
+      "ano": 2035,
+      "producao_t": 1212353.694,
+      "energia_mwh": 7194.1
+     },
+     {
+      "ano": 2036,
+      "producao_t": 1242662.536,
+      "energia_mwh": 7307.6
+     },
+     {
+      "ano": 2037,
+      "producao_t": 1273729.1,
+      "energia_mwh": 7422.9
+     },
+     {
+      "ano": 2038,
+      "producao_t": 1305572.327,
+      "energia_mwh": 7540.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 1338211.635,
+      "energia_mwh": 7658.9
+     },
+     {
+      "ano": 2040,
+      "producao_t": 1371666.926,
+      "energia_mwh": 7779.8
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 947088.768,
+      "energia_mwh": 6151.8
+     },
+     {
+      "ano": 2026,
+      "producao_t": 980236.875,
+      "energia_mwh": 6341.7
+     },
+     {
+      "ano": 2027,
+      "producao_t": 1014545.166,
+      "energia_mwh": 6537.4
+     },
+     {
+      "ano": 2028,
+      "producao_t": 1050054.246,
+      "energia_mwh": 6739.1
+     },
+     {
+      "ano": 2029,
+      "producao_t": 1086806.145,
+      "energia_mwh": 6947.1
+     },
+     {
+      "ano": 2030,
+      "producao_t": 1124844.36,
+      "energia_mwh": 7161.5
+     },
+     {
+      "ano": 2031,
+      "producao_t": 1164213.913,
+      "energia_mwh": 7382.5
+     },
+     {
+      "ano": 2032,
+      "producao_t": 1204961.4,
+      "energia_mwh": 7610.3
+     },
+     {
+      "ano": 2033,
+      "producao_t": 1247135.049,
+      "energia_mwh": 7845.1
+     },
+     {
+      "ano": 2034,
+      "producao_t": 1290784.775,
+      "energia_mwh": 8087.2
+     },
+     {
+      "ano": 2035,
+      "producao_t": 1335962.242,
+      "energia_mwh": 8336.8
+     },
+     {
+      "ano": 2036,
+      "producao_t": 1382720.921,
+      "energia_mwh": 8594.1
+     },
+     {
+      "ano": 2037,
+      "producao_t": 1431116.153,
+      "energia_mwh": 8859.3
+     },
+     {
+      "ano": 2038,
+      "producao_t": 1481205.218,
+      "energia_mwh": 9132.7
+     },
+     {
+      "ano": 2039,
+      "producao_t": 1533047.401,
+      "energia_mwh": 9414.5
+     },
+     {
+      "ano": 2040,
+      "producao_t": 1586704.06,
+      "energia_mwh": 9705.1
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "agro",
+   "mineral": "Vermiculita e Perlita",
+   "base": "beneficiada",
+   "empresas": 2,
+   "producao_2025_t": 38934.58,
+   "energia_2025_mwh": 3460.8,
+   "energia_observada_2025_mwh": 3460.2,
+   "producao_sem_coeficiente_t": 0.0,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "estimada_media_mineral": 1,
+    "observada_ccee": 1
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 38934.58,
+      "energia_mwh": 3460.8
+     },
+     {
+      "ano": 2026,
+      "producao_t": 39207.122,
+      "energia_mwh": 3436.2
+     },
+     {
+      "ano": 2027,
+      "producao_t": 39481.572,
+      "energia_mwh": 3411.8
+     },
+     {
+      "ano": 2028,
+      "producao_t": 39757.943,
+      "energia_mwh": 3387.6
+     },
+     {
+      "ano": 2029,
+      "producao_t": 40036.249,
+      "energia_mwh": 3363.6
+     },
+     {
+      "ano": 2030,
+      "producao_t": 40316.502,
+      "energia_mwh": 3339.7
+     },
+     {
+      "ano": 2031,
+      "producao_t": 40598.718,
+      "energia_mwh": 3316.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 40882.909,
+      "energia_mwh": 3292.5
+     },
+     {
+      "ano": 2033,
+      "producao_t": 41169.089,
+      "energia_mwh": 3269.1
+     },
+     {
+      "ano": 2034,
+      "producao_t": 41457.273,
+      "energia_mwh": 3245.9
+     },
+     {
+      "ano": 2035,
+      "producao_t": 41747.474,
+      "energia_mwh": 3222.9
+     },
+     {
+      "ano": 2036,
+      "producao_t": 42039.706,
+      "energia_mwh": 3200.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 42333.984,
+      "energia_mwh": 3177.3
+     },
+     {
+      "ano": 2038,
+      "producao_t": 42630.322,
+      "energia_mwh": 3154.7
+     },
+     {
+      "ano": 2039,
+      "producao_t": 42928.734,
+      "energia_mwh": 3132.3
+     },
+     {
+      "ano": 2040,
+      "producao_t": 43229.235,
+      "energia_mwh": 3110.1
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 38934.58,
+      "energia_mwh": 3460.8
+     },
+     {
+      "ano": 2026,
+      "producao_t": 39499.131,
+      "energia_mwh": 3479.4
+     },
+     {
+      "ano": 2027,
+      "producao_t": 40071.869,
+      "energia_mwh": 3498.1
+     },
+     {
+      "ano": 2028,
+      "producao_t": 40652.911,
+      "energia_mwh": 3516.8
+     },
+     {
+      "ano": 2029,
+      "producao_t": 41242.378,
+      "energia_mwh": 3535.7
+     },
+     {
+      "ano": 2030,
+      "producao_t": 41840.393,
+      "energia_mwh": 3554.7
+     },
+     {
+      "ano": 2031,
+      "producao_t": 42447.078,
+      "energia_mwh": 3573.8
+     },
+     {
+      "ano": 2032,
+      "producao_t": 43062.561,
+      "energia_mwh": 3593.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 43686.968,
+      "energia_mwh": 3612.3
+     },
+     {
+      "ano": 2034,
+      "producao_t": 44320.429,
+      "energia_mwh": 3631.7
+     },
+     {
+      "ano": 2035,
+      "producao_t": 44963.075,
+      "energia_mwh": 3651.2
+     },
+     {
+      "ano": 2036,
+      "producao_t": 45615.04,
+      "energia_mwh": 3670.8
+     },
+     {
+      "ano": 2037,
+      "producao_t": 46276.458,
+      "energia_mwh": 3690.5
+     },
+     {
+      "ano": 2038,
+      "producao_t": 46947.467,
+      "energia_mwh": 3710.3
+     },
+     {
+      "ano": 2039,
+      "producao_t": 47628.205,
+      "energia_mwh": 3730.2
+     },
+     {
+      "ano": 2040,
+      "producao_t": 48318.814,
+      "energia_mwh": 3750.3
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 38934.58,
+      "energia_mwh": 3460.8
+     },
+     {
+      "ano": 2026,
+      "producao_t": 39791.141,
+      "energia_mwh": 3522.8
+     },
+     {
+      "ano": 2027,
+      "producao_t": 40666.546,
+      "energia_mwh": 3585.9
+     },
+     {
+      "ano": 2028,
+      "producao_t": 41561.21,
+      "energia_mwh": 3650.1
+     },
+     {
+      "ano": 2029,
+      "producao_t": 42475.556,
+      "energia_mwh": 3715.5
+     },
+     {
+      "ano": 2030,
+      "producao_t": 43410.019,
+      "energia_mwh": 3782.1
+     },
+     {
+      "ano": 2031,
+      "producao_t": 44365.039,
+      "energia_mwh": 3849.8
+     },
+     {
+      "ano": 2032,
+      "producao_t": 45341.07,
+      "energia_mwh": 3918.8
+     },
+     {
+      "ano": 2033,
+      "producao_t": 46338.574,
+      "energia_mwh": 3988.9
+     },
+     {
+      "ano": 2034,
+      "producao_t": 47358.022,
+      "energia_mwh": 4060.4
+     },
+     {
+      "ano": 2035,
+      "producao_t": 48399.899,
+      "energia_mwh": 4133.1
+     },
+     {
+      "ano": 2036,
+      "producao_t": 49464.696,
+      "energia_mwh": 4207.2
+     },
+     {
+      "ano": 2037,
+      "producao_t": 50552.92,
+      "energia_mwh": 4282.5
+     },
+     {
+      "ano": 2038,
+      "producao_t": 51665.084,
+      "energia_mwh": 4359.2
+     },
+     {
+      "ano": 2039,
+      "producao_t": 52801.716,
+      "energia_mwh": 4437.3
+     },
+     {
+      "ano": 2040,
+      "producao_t": 53963.354,
+      "energia_mwh": 4516.8
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "demais",
+   "mineral": "Ouro",
+   "base": "beneficiada",
+   "empresas": 2,
+   "producao_2025_t": 0.034,
+   "energia_2025_mwh": 2195.4,
+   "energia_observada_2025_mwh": 2012.3,
+   "producao_sem_coeficiente_t": 0.0,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "observada_ccee": 1,
+    "estimada_media_mineral": 1
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 0.034,
+      "energia_mwh": 2195.4
+     },
+     {
+      "ano": 2026,
+      "producao_t": 0.032,
+      "energia_mwh": 2056.4
+     },
+     {
+      "ano": 2027,
+      "producao_t": 0.032,
+      "energia_mwh": 2027.6
+     },
+     {
+      "ano": 2028,
+      "producao_t": 0.032,
+      "energia_mwh": 1999.3
+     },
+     {
+      "ano": 2029,
+      "producao_t": 0.032,
+      "energia_mwh": 1971.3
+     },
+     {
+      "ano": 2030,
+      "producao_t": 0.032,
+      "energia_mwh": 1943.7
+     },
+     {
+      "ano": 2031,
+      "producao_t": 0.032,
+      "energia_mwh": 1916.5
+     },
+     {
+      "ano": 2032,
+      "producao_t": 0.032,
+      "energia_mwh": 1889.6
+     },
+     {
+      "ano": 2033,
+      "producao_t": 0.032,
+      "energia_mwh": 1863.2
+     },
+     {
+      "ano": 2034,
+      "producao_t": 0.032,
+      "energia_mwh": 1837.1
+     },
+     {
+      "ano": 2035,
+      "producao_t": 0.032,
+      "energia_mwh": 1811.4
+     },
+     {
+      "ano": 2036,
+      "producao_t": 0.032,
+      "energia_mwh": 1786.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 0.032,
+      "energia_mwh": 1761.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 0.032,
+      "energia_mwh": 1736.3
+     },
+     {
+      "ano": 2039,
+      "producao_t": 0.032,
+      "energia_mwh": 1712.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 0.032,
+      "energia_mwh": 1688.1
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 0.034,
+      "energia_mwh": 2195.4
+     },
+     {
+      "ano": 2026,
+      "producao_t": 0.034,
+      "energia_mwh": 2175.6
+     },
+     {
+      "ano": 2027,
+      "producao_t": 0.034,
+      "energia_mwh": 2156.1
+     },
+     {
+      "ano": 2028,
+      "producao_t": 0.034,
+      "energia_mwh": 2136.7
+     },
+     {
+      "ano": 2029,
+      "producao_t": 0.034,
+      "energia_mwh": 2117.4
+     },
+     {
+      "ano": 2030,
+      "producao_t": 0.034,
+      "energia_mwh": 2098.4
+     },
+     {
+      "ano": 2031,
+      "producao_t": 0.034,
+      "energia_mwh": 2079.5
+     },
+     {
+      "ano": 2032,
+      "producao_t": 0.034,
+      "energia_mwh": 2060.8
+     },
+     {
+      "ano": 2033,
+      "producao_t": 0.034,
+      "energia_mwh": 2042.2
+     },
+     {
+      "ano": 2034,
+      "producao_t": 0.034,
+      "energia_mwh": 2023.8
+     },
+     {
+      "ano": 2035,
+      "producao_t": 0.034,
+      "energia_mwh": 2005.6
+     },
+     {
+      "ano": 2036,
+      "producao_t": 0.034,
+      "energia_mwh": 1987.6
+     },
+     {
+      "ano": 2037,
+      "producao_t": 0.034,
+      "energia_mwh": 1969.7
+     },
+     {
+      "ano": 2038,
+      "producao_t": 0.034,
+      "energia_mwh": 1952.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 0.034,
+      "energia_mwh": 1934.4
+     },
+     {
+      "ano": 2040,
+      "producao_t": 0.034,
+      "energia_mwh": 1917.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 0.034,
+      "energia_mwh": 2195.4
+     },
+     {
+      "ano": 2026,
+      "producao_t": 0.036,
+      "energia_mwh": 2295.9
+     },
+     {
+      "ano": 2027,
+      "producao_t": 0.036,
+      "energia_mwh": 2286.8
+     },
+     {
+      "ano": 2028,
+      "producao_t": 0.036,
+      "energia_mwh": 2277.6
+     },
+     {
+      "ano": 2029,
+      "producao_t": 0.036,
+      "energia_mwh": 2268.5
+     },
+     {
+      "ano": 2030,
+      "producao_t": 0.036,
+      "energia_mwh": 2259.4
+     },
+     {
+      "ano": 2031,
+      "producao_t": 0.036,
+      "energia_mwh": 2250.4
+     },
+     {
+      "ano": 2032,
+      "producao_t": 0.036,
+      "energia_mwh": 2241.4
+     },
+     {
+      "ano": 2033,
+      "producao_t": 0.036,
+      "energia_mwh": 2232.4
+     },
+     {
+      "ano": 2034,
+      "producao_t": 0.036,
+      "energia_mwh": 2223.5
+     },
+     {
+      "ano": 2035,
+      "producao_t": 0.036,
+      "energia_mwh": 2214.6
+     },
+     {
+      "ano": 2036,
+      "producao_t": 0.036,
+      "energia_mwh": 2205.7
+     },
+     {
+      "ano": 2037,
+      "producao_t": 0.036,
+      "energia_mwh": 2196.9
+     },
+     {
+      "ano": 2038,
+      "producao_t": 0.036,
+      "energia_mwh": 2188.1
+     },
+     {
+      "ano": 2039,
+      "producao_t": 0.036,
+      "energia_mwh": 2179.4
+     },
+     {
+      "ano": 2040,
+      "producao_t": 0.036,
+      "energia_mwh": 2170.7
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "construcao",
+   "mineral": "Rochas Ornamentais",
+   "base": "ROM",
+   "empresas": 13,
+   "producao_2025_t": 138820.769,
+   "energia_2025_mwh": 193.0,
+   "energia_observada_2025_mwh": 193.0,
+   "producao_sem_coeficiente_t": 136746.893,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "sem_coeficiente": 12,
+    "observada_ccee_rateada": 1
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 138820.769,
+      "energia_mwh": 193.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 140903.081,
+      "energia_mwh": 193.2
+     },
+     {
+      "ano": 2027,
+      "producao_t": 143016.627,
+      "energia_mwh": 193.3
+     },
+     {
+      "ano": 2028,
+      "producao_t": 145161.876,
+      "energia_mwh": 193.5
+     },
+     {
+      "ano": 2029,
+      "producao_t": 147339.304,
+      "energia_mwh": 193.6
+     },
+     {
+      "ano": 2030,
+      "producao_t": 149549.394,
+      "energia_mwh": 193.8
+     },
+     {
+      "ano": 2031,
+      "producao_t": 151792.635,
+      "energia_mwh": 193.9
+     },
+     {
+      "ano": 2032,
+      "producao_t": 154069.524,
+      "energia_mwh": 194.1
+     },
+     {
+      "ano": 2033,
+      "producao_t": 156380.567,
+      "energia_mwh": 194.2
+     },
+     {
+      "ano": 2034,
+      "producao_t": 158726.276,
+      "energia_mwh": 194.4
+     },
+     {
+      "ano": 2035,
+      "producao_t": 161107.17,
+      "energia_mwh": 194.5
+     },
+     {
+      "ano": 2036,
+      "producao_t": 163523.777,
+      "energia_mwh": 194.7
+     },
+     {
+      "ano": 2037,
+      "producao_t": 165976.634,
+      "energia_mwh": 194.8
+     },
+     {
+      "ano": 2038,
+      "producao_t": 168466.284,
+      "energia_mwh": 195.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 170993.278,
+      "energia_mwh": 195.1
+     },
+     {
+      "ano": 2040,
+      "producao_t": 173558.177,
+      "energia_mwh": 195.3
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 138820.769,
+      "energia_mwh": 193.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 142291.288,
+      "energia_mwh": 196.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 145848.57,
+      "energia_mwh": 199.1
+     },
+     {
+      "ano": 2028,
+      "producao_t": 149494.785,
+      "energia_mwh": 202.3
+     },
+     {
+      "ano": 2029,
+      "producao_t": 153232.154,
+      "energia_mwh": 205.5
+     },
+     {
+      "ano": 2030,
+      "producao_t": 157062.958,
+      "energia_mwh": 208.7
+     },
+     {
+      "ano": 2031,
+      "producao_t": 160989.532,
+      "energia_mwh": 212.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 165014.27,
+      "energia_mwh": 215.3
+     },
+     {
+      "ano": 2033,
+      "producao_t": 169139.627,
+      "energia_mwh": 218.7
+     },
+     {
+      "ano": 2034,
+      "producao_t": 173368.118,
+      "energia_mwh": 222.2
+     },
+     {
+      "ano": 2035,
+      "producao_t": 177702.321,
+      "energia_mwh": 225.7
+     },
+     {
+      "ano": 2036,
+      "producao_t": 182144.879,
+      "energia_mwh": 229.3
+     },
+     {
+      "ano": 2037,
+      "producao_t": 186698.501,
+      "energia_mwh": 232.9
+     },
+     {
+      "ano": 2038,
+      "producao_t": 191365.963,
+      "energia_mwh": 236.6
+     },
+     {
+      "ano": 2039,
+      "producao_t": 196150.112,
+      "energia_mwh": 240.3
+     },
+     {
+      "ano": 2040,
+      "producao_t": 201053.865,
+      "energia_mwh": 244.1
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 138820.769,
+      "energia_mwh": 193.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 143679.496,
+      "energia_mwh": 199.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 148708.278,
+      "energia_mwh": 205.1
+     },
+     {
+      "ano": 2028,
+      "producao_t": 153913.068,
+      "energia_mwh": 211.4
+     },
+     {
+      "ano": 2029,
+      "producao_t": 159300.025,
+      "energia_mwh": 217.9
+     },
+     {
+      "ano": 2030,
+      "producao_t": 164875.526,
+      "energia_mwh": 224.7
+     },
+     {
+      "ano": 2031,
+      "producao_t": 170646.17,
+      "energia_mwh": 231.6
+     },
+     {
+      "ano": 2032,
+      "producao_t": 176618.786,
+      "energia_mwh": 238.8
+     },
+     {
+      "ano": 2033,
+      "producao_t": 182800.443,
+      "energia_mwh": 246.1
+     },
+     {
+      "ano": 2034,
+      "producao_t": 189198.459,
+      "energia_mwh": 253.7
+     },
+     {
+      "ano": 2035,
+      "producao_t": 195820.405,
+      "energia_mwh": 261.5
+     },
+     {
+      "ano": 2036,
+      "producao_t": 202674.119,
+      "energia_mwh": 269.6
+     },
+     {
+      "ano": 2037,
+      "producao_t": 209767.713,
+      "energia_mwh": 277.9
+     },
+     {
+      "ano": 2038,
+      "producao_t": 217109.583,
+      "energia_mwh": 286.5
+     },
+     {
+      "ano": 2039,
+      "producao_t": 224708.418,
+      "energia_mwh": 295.4
+     },
+     {
+      "ano": 2040,
+      "producao_t": 232573.213,
+      "energia_mwh": 304.5
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "construcao",
+   "mineral": "Argilas",
+   "base": "beneficiada",
+   "empresas": 22,
+   "producao_2025_t": 13971.218,
+   "energia_2025_mwh": 0.0,
+   "energia_observada_2025_mwh": 0.0,
+   "producao_sem_coeficiente_t": 5548.706,
+   "carga_cimento_excluida_mwh": 375.8,
+   "origens": {
+    "lavra_coeficiente_medio_do_mineral": 3,
+    "sem_coeficiente": 19
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 13971.218,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 14180.786,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 14393.498,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 14609.401,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 14828.542,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 15050.97,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 15276.734,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 15505.885,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 15738.474,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 15974.551,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 16214.169,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 16457.381,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 16704.242,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 16954.806,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 17209.128,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 17467.265,
+      "energia_mwh": 0.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 13971.218,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 14320.498,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 14678.511,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 15045.474,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 15421.611,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 15807.151,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 16202.33,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 16607.388,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 17022.572,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 17448.137,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 17884.34,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 18331.449,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 18789.735,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 19259.478,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 19740.965,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 20234.489,
+      "energia_mwh": 0.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 13971.218,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 14460.211,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 14966.318,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 15490.139,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 16032.294,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 16593.424,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 17174.194,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 17775.291,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 18397.426,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 19041.336,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 19707.783,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 20397.555,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 21111.47,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 21850.371,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 22615.134,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 23406.664,
+      "energia_mwh": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "construcao",
+   "mineral": "Saibro",
+   "base": "ROM",
+   "empresas": 1,
+   "producao_2025_t": 2801.32,
+   "energia_2025_mwh": 0.0,
+   "energia_observada_2025_mwh": 0.0,
+   "producao_sem_coeficiente_t": 2801.32,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "sem_coeficiente": 1
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 2801.32,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 2843.34,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 2885.99,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 2929.28,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 2973.219,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 3017.817,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 3063.084,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 3109.031,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 3155.666,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 3203.001,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 3251.046,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 3299.812,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 3349.309,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 3399.549,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 3450.542,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 3502.3,
+      "energia_mwh": 0.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 2801.32,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 2871.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 2943.137,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 3016.715,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 3092.133,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 3169.436,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 3248.672,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 3329.889,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 3413.136,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 3498.465,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 3585.926,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 3675.575,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 3767.464,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 3861.651,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 3958.192,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 4057.147,
+      "energia_mwh": 0.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 2801.32,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 2899.366,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 3000.844,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 3105.874,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 3214.579,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 3327.089,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 3443.538,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 3564.061,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 3688.803,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 3817.912,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 3951.539,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 4089.842,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 4232.987,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 4381.141,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 4534.481,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 4693.188,
+      "energia_mwh": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "demais",
+   "mineral": "Manganês",
+   "base": "beneficiada",
+   "empresas": 3,
+   "producao_2025_t": 28500.0,
+   "energia_2025_mwh": 0.0,
+   "energia_observada_2025_mwh": 0.0,
+   "producao_sem_coeficiente_t": 28500.0,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "sem_coeficiente": 3
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 27075.0,
+      "energia_mwh": 0.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 28500.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 29925.0,
+      "energia_mwh": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "demais",
+   "mineral": "Titânio",
+   "base": "beneficiada",
+   "empresas": 2,
+   "producao_2025_t": 43.0,
+   "energia_2025_mwh": 0.0,
+   "energia_observada_2025_mwh": 0.0,
+   "producao_sem_coeficiente_t": 43.0,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "sem_coeficiente": 2
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 40.85,
+      "energia_mwh": 0.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 43.0,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 45.15,
+      "energia_mwh": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "demais",
+   "mineral": "Ferro",
+   "base": "beneficiada",
+   "empresas": 1,
+   "producao_2025_t": 16045.5,
+   "energia_2025_mwh": 0.0,
+   "energia_observada_2025_mwh": 0.0,
+   "producao_sem_coeficiente_t": 16045.5,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "sem_coeficiente": 1
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 15243.225,
+      "energia_mwh": 0.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 16045.5,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 16847.775,
+      "energia_mwh": 0.0
+     }
+    ]
+   }
+  },
+  {
+   "grupo": "demais",
+   "mineral": "Gemas",
+   "base": "ROM",
+   "empresas": 1,
+   "producao_2025_t": 346.05,
+   "energia_2025_mwh": 0.0,
+   "energia_observada_2025_mwh": 0.0,
+   "producao_sem_coeficiente_t": 346.05,
+   "carga_cimento_excluida_mwh": 0.0,
+   "origens": {
+    "sem_coeficiente": 1
+   },
+   "serie": {
+    "baixo": [
+     {
+      "ano": 2025,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 328.748,
+      "energia_mwh": 0.0
+     }
+    ],
+    "referencia": [
+     {
+      "ano": 2025,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     }
+    ],
+    "alto": [
+     {
+      "ano": 2025,
+      "producao_t": 346.05,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2026,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2027,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2028,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2029,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2030,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2031,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2032,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2033,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2034,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2035,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2036,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2037,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2038,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2039,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     },
+     {
+      "ano": 2040,
+      "producao_t": 363.353,
+      "energia_mwh": 0.0
+     }
+    ]
+   }
+  }
+ ],
+ "totais": {
+  "baixo": [
+   {
+    "ano": 2025,
+    "energia_mwh": 3000217.0,
+    "nivel_a_mwh": 2831229.8,
+    "nivel_b_mwh": 168987.2,
+    "metalurgia_mwh": 1902097.2
+   },
+   {
+    "ano": 2026,
+    "energia_mwh": 2950045.0,
+    "nivel_a_mwh": 2782260.0,
+    "nivel_b_mwh": 167785.0,
+    "metalurgia_mwh": 1871704.5
+   },
+   {
+    "ano": 2027,
+    "energia_mwh": 2898047.5,
+    "nivel_a_mwh": 2731015.1,
+    "nivel_b_mwh": 167032.4,
+    "metalurgia_mwh": 1845500.7
+   },
+   {
+    "ano": 2028,
+    "energia_mwh": 2870613.3,
+    "nivel_a_mwh": 2704326.6,
+    "nivel_b_mwh": 166286.7,
+    "metalurgia_mwh": 1819663.6
+   },
+   {
+    "ano": 2029,
+    "energia_mwh": 2843397.7,
+    "nivel_a_mwh": 2677850.4,
+    "nivel_b_mwh": 165547.3,
+    "metalurgia_mwh": 1794188.4
+   },
+   {
+    "ano": 2030,
+    "energia_mwh": 2805174.6,
+    "nivel_a_mwh": 2640360.3,
+    "nivel_b_mwh": 164814.3,
+    "metalurgia_mwh": 1769069.6
+   },
+   {
+    "ano": 2031,
+    "energia_mwh": 2438797.0,
+    "nivel_a_mwh": 2274709.6,
+    "nivel_b_mwh": 164087.4,
+    "metalurgia_mwh": 1415616.9
+   },
+   {
+    "ano": 2032,
+    "energia_mwh": 2406230.5,
+    "nivel_a_mwh": 2242863.4,
+    "nivel_b_mwh": 163367.1,
+    "metalurgia_mwh": 1395798.2
+   },
+   {
+    "ano": 2033,
+    "energia_mwh": 2277990.3,
+    "nivel_a_mwh": 2115337.4,
+    "nivel_b_mwh": 162652.9,
+    "metalurgia_mwh": 1376257.0
+   },
+   {
+    "ano": 2034,
+    "energia_mwh": 2247667.5,
+    "nivel_a_mwh": 2085722.6,
+    "nivel_b_mwh": 161944.9,
+    "metalurgia_mwh": 1356989.4
+   },
+   {
+    "ano": 2035,
+    "energia_mwh": 2096323.4,
+    "nivel_a_mwh": 1935080.3,
+    "nivel_b_mwh": 161243.1,
+    "metalurgia_mwh": 1337991.6
+   },
+   {
+    "ano": 2036,
+    "energia_mwh": 2059462.8,
+    "nivel_a_mwh": 1898915.2,
+    "nivel_b_mwh": 160547.6,
+    "metalurgia_mwh": 1310185.8
+   },
+   {
+    "ano": 2037,
+    "energia_mwh": 2009152.8,
+    "nivel_a_mwh": 1849295.0,
+    "nivel_b_mwh": 159857.8,
+    "metalurgia_mwh": 1282896.3
+   },
+   {
+    "ano": 2038,
+    "energia_mwh": 1959866.4,
+    "nivel_a_mwh": 1800692.2,
+    "nivel_b_mwh": 159174.2,
+    "metalurgia_mwh": 1256114.3
+   },
+   {
+    "ano": 2039,
+    "energia_mwh": 1911583.9,
+    "nivel_a_mwh": 1753087.6,
+    "nivel_b_mwh": 158496.3,
+    "metalurgia_mwh": 1229830.6
+   },
+   {
+    "ano": 2040,
+    "energia_mwh": 1864287.6,
+    "nivel_a_mwh": 1706463.0,
+    "nivel_b_mwh": 157824.6,
+    "metalurgia_mwh": 1204036.6
+   }
+  ],
+  "referencia": [
+   {
+    "ano": 2025,
+    "energia_mwh": 3000217.0,
+    "nivel_a_mwh": 2831229.8,
+    "nivel_b_mwh": 168987.2,
+    "metalurgia_mwh": 1902097.2
+   },
+   {
+    "ano": 2026,
+    "energia_mwh": 2996062.9,
+    "nivel_a_mwh": 2825642.3,
+    "nivel_b_mwh": 170420.6,
+    "metalurgia_mwh": 1886633.2
+   },
+   {
+    "ano": 2027,
+    "energia_mwh": 2975599.4,
+    "nivel_a_mwh": 2803726.2,
+    "nivel_b_mwh": 171873.2,
+    "metalurgia_mwh": 1869653.4
+   },
+   {
+    "ano": 2028,
+    "energia_mwh": 2987044.1,
+    "nivel_a_mwh": 2813698.7,
+    "nivel_b_mwh": 173345.4,
+    "metalurgia_mwh": 1852826.5
+   },
+   {
+    "ano": 2029,
+    "energia_mwh": 2963212.6,
+    "nivel_a_mwh": 2788375.6,
+    "nivel_b_mwh": 174837.0,
+    "metalurgia_mwh": 1836151.1
+   },
+   {
+    "ano": 2030,
+    "energia_mwh": 2939628.8,
+    "nivel_a_mwh": 2763280.2,
+    "nivel_b_mwh": 176348.6,
+    "metalurgia_mwh": 1819625.8
+   },
+   {
+    "ano": 2031,
+    "energia_mwh": 2916291.1,
+    "nivel_a_mwh": 2738410.6,
+    "nivel_b_mwh": 177880.5,
+    "metalurgia_mwh": 1803249.1
+   },
+   {
+    "ano": 2032,
+    "energia_mwh": 2893197.8,
+    "nivel_a_mwh": 2713765.0,
+    "nivel_b_mwh": 179432.8,
+    "metalurgia_mwh": 1787019.9
+   },
+   {
+    "ano": 2033,
+    "energia_mwh": 2870346.7,
+    "nivel_a_mwh": 2689341.0,
+    "nivel_b_mwh": 181005.7,
+    "metalurgia_mwh": 1770936.7
+   },
+   {
+    "ano": 2034,
+    "energia_mwh": 2847736.8,
+    "nivel_a_mwh": 2665137.0,
+    "nivel_b_mwh": 182599.8,
+    "metalurgia_mwh": 1754998.3
+   },
+   {
+    "ano": 2035,
+    "energia_mwh": 2825366.1,
+    "nivel_a_mwh": 2641150.8,
+    "nivel_b_mwh": 184215.3,
+    "metalurgia_mwh": 1739203.3
+   },
+   {
+    "ano": 2036,
+    "energia_mwh": 2748350.6,
+    "nivel_a_mwh": 2562498.3,
+    "nivel_b_mwh": 185852.3,
+    "metalurgia_mwh": 1723550.4
+   },
+   {
+    "ano": 2037,
+    "energia_mwh": 2649483.7,
+    "nivel_a_mwh": 2461972.4,
+    "nivel_b_mwh": 187511.3,
+    "metalurgia_mwh": 1708038.5
+   },
+   {
+    "ano": 2038,
+    "energia_mwh": 2629006.7,
+    "nivel_a_mwh": 2439814.5,
+    "nivel_b_mwh": 189192.2,
+    "metalurgia_mwh": 1692666.1
+   },
+   {
+    "ano": 2039,
+    "energia_mwh": 2608752.0,
+    "nivel_a_mwh": 2417856.4,
+    "nivel_b_mwh": 190895.6,
+    "metalurgia_mwh": 1677432.2
+   },
+   {
+    "ano": 2040,
+    "energia_mwh": 2588717.7,
+    "nivel_a_mwh": 2396095.4,
+    "nivel_b_mwh": 192622.3,
+    "metalurgia_mwh": 1662335.2
+   }
+  ],
+  "alto": [
+   {
+    "ano": 2025,
+    "energia_mwh": 3000217.0,
+    "nivel_a_mwh": 2831229.8,
+    "nivel_b_mwh": 168987.2,
+    "metalurgia_mwh": 1902097.2
+   },
+   {
+    "ano": 2026,
+    "energia_mwh": 3042400.2,
+    "nivel_a_mwh": 2869325.9,
+    "nivel_b_mwh": 173074.3,
+    "metalurgia_mwh": 1901616.7
+   },
+   {
+    "ano": 2027,
+    "energia_mwh": 3085715.4,
+    "nivel_a_mwh": 2908906.0,
+    "nivel_b_mwh": 176809.4,
+    "metalurgia_mwh": 1894010.2
+   },
+   {
+    "ano": 2028,
+    "energia_mwh": 3083314.3,
+    "nivel_a_mwh": 2902675.9,
+    "nivel_b_mwh": 180638.4,
+    "metalurgia_mwh": 1886434.1
+   },
+   {
+    "ano": 2029,
+    "energia_mwh": 3075628.5,
+    "nivel_a_mwh": 2891065.3,
+    "nivel_b_mwh": 184563.2,
+    "metalurgia_mwh": 1878888.4
+   },
+   {
+    "ano": 2030,
+    "energia_mwh": 3068087.8,
+    "nivel_a_mwh": 2879501.0,
+    "nivel_b_mwh": 188586.8,
+    "metalurgia_mwh": 1871372.9
+   },
+   {
+    "ano": 2031,
+    "energia_mwh": 3060694.5,
+    "nivel_a_mwh": 2867983.1,
+    "nivel_b_mwh": 192711.4,
+    "metalurgia_mwh": 1863887.4
+   },
+   {
+    "ano": 2032,
+    "energia_mwh": 3053451.2,
+    "nivel_a_mwh": 2856511.1,
+    "nivel_b_mwh": 196940.1,
+    "metalurgia_mwh": 1856431.8
+   },
+   {
+    "ano": 2033,
+    "energia_mwh": 3046360.1,
+    "nivel_a_mwh": 2845085.1,
+    "nivel_b_mwh": 201275.0,
+    "metalurgia_mwh": 1849006.1
+   },
+   {
+    "ano": 2034,
+    "energia_mwh": 3039424.4,
+    "nivel_a_mwh": 2833704.6,
+    "nivel_b_mwh": 205719.8,
+    "metalurgia_mwh": 1841610.0
+   },
+   {
+    "ano": 2035,
+    "energia_mwh": 3032646.7,
+    "nivel_a_mwh": 2822369.8,
+    "nivel_b_mwh": 210276.9,
+    "metalurgia_mwh": 1834243.6
+   },
+   {
+    "ano": 2036,
+    "energia_mwh": 3026030.0,
+    "nivel_a_mwh": 2811080.4,
+    "nivel_b_mwh": 214949.6,
+    "metalurgia_mwh": 1826906.6
+   },
+   {
+    "ano": 2037,
+    "energia_mwh": 3019576.6,
+    "nivel_a_mwh": 2799836.1,
+    "nivel_b_mwh": 219740.5,
+    "metalurgia_mwh": 1819599.0
+   },
+   {
+    "ano": 2038,
+    "energia_mwh": 3013289.9,
+    "nivel_a_mwh": 2788636.7,
+    "nivel_b_mwh": 224653.2,
+    "metalurgia_mwh": 1812320.6
+   },
+   {
+    "ano": 2039,
+    "energia_mwh": 3007173.0,
+    "nivel_a_mwh": 2777482.3,
+    "nivel_b_mwh": 229690.7,
+    "metalurgia_mwh": 1805071.3
+   },
+   {
+    "ano": 2040,
+    "energia_mwh": 3001228.9,
+    "nivel_a_mwh": 2766372.2,
+    "nivel_b_mwh": 234856.7,
+    "metalurgia_mwh": 1797851.1
+   }
+  ]
+ },
+ "por_mineral": {
+  "baixo": {
+   "Níquel": [
+    1788502.6,
+    1763463.6,
+    1738775.1,
+    1714432.2,
+    1690430.2,
+    1666764.1,
+    1314743.6,
+    1296337.2,
+    1278188.4,
+    1260293.8,
+    1242649.7,
+    1225252.6,
+    1208099.0,
+    1191185.7,
+    1174509.1,
+    1158065.9
+   ],
+   "Cobre": [
+    356534.5,
+    351543.0,
+    346621.4,
+    341768.7,
+    336984.0,
+    332266.2,
+    327614.5,
+    323027.8,
+    318505.5,
+    314046.4,
+    309649.7,
+    305314.6,
+    301040.2,
+    296825.7,
+    292670.1,
+    288572.7
+   ],
+   "Fosfato": [
+    312906.6,
+    284696.1,
+    280710.4,
+    276780.5,
+    272905.6,
+    269084.9,
+    265317.7,
+    261603.2,
+    257940.8,
+    254329.6,
+    250769.0,
+    247258.2,
+    229708.1,
+    212600.9,
+    195927.7,
+    179679.7
+   ],
+   "Ouro": [
+    199352.4,
+    227742.9,
+    242581.4,
+    239185.3,
+    235836.7,
+    232535.0,
+    229279.5,
+    226069.5,
+    126778.6,
+    125003.6,
+    1811.4,
+    1786.0,
+    1761.0,
+    1736.3,
+    1712.0,
+    1688.1
+   ],
+   "Nióbio": [
+    113594.6,
+    108240.9,
+    106725.6,
+    105231.4,
+    103758.2,
+    102305.5,
+    100873.3,
+    99461.0,
+    98068.6,
+    96695.6,
+    95341.9,
+    84933.2,
+    74797.3,
+    64928.6,
+    55321.5,
+    45970.7
+   ],
+   "Calcário": [
+    73252.3,
+    72780.9,
+    72312.8,
+    71848.2,
+    71386.9,
+    70928.9,
+    70474.1,
+    70022.6,
+    69574.4,
+    69129.4,
+    68687.6,
+    68249.0,
+    67813.5,
+    67381.1,
+    66951.9,
+    66525.7
+   ],
+   "Amianto": [
+    55716.0,
+    41202.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Rochas (Britadas) e Cascalho": [
+    30175.2,
+    30199.0,
+    30222.9,
+    30246.8,
+    30270.7,
+    30294.6,
+    30318.5,
+    30342.5,
+    30366.4,
+    30390.4,
+    30414.4,
+    30438.5,
+    30462.5,
+    30486.6,
+    30510.6,
+    30534.8
+   ],
+   "Dolomito e Magnesita": [
+    26768.6,
+    26578.6,
+    26389.9,
+    26202.6,
+    26016.6,
+    25832.0,
+    25648.6,
+    25466.6,
+    25285.8,
+    25106.3,
+    24928.1,
+    24751.2,
+    24575.5,
+    24401.1,
+    24227.9,
+    24055.9
+   ],
+   "Areia": [
+    26276.6,
+    26297.4,
+    26318.2,
+    26338.9,
+    26359.8,
+    26380.6,
+    26401.4,
+    26422.3,
+    26443.2,
+    26464.0,
+    26484.9,
+    26505.9,
+    26526.8,
+    26547.8,
+    26568.7,
+    26589.7
+   ],
+   "Monazita e Terras-Raras": [
+    6818.5,
+    7427.9,
+    17628.8,
+    28927.8,
+    39907.0,
+    39348.3,
+    38797.5,
+    38254.3,
+    37718.7,
+    37190.7,
+    36670.0,
+    36156.6,
+    35650.4,
+    35151.3,
+    34659.2,
+    34174.0
+   ],
+   "Alumínio (Bauxita)": [
+    6665.3,
+    6243.3,
+    6155.9,
+    6069.8,
+    5984.8,
+    5901.0,
+    5818.4,
+    5736.9,
+    5656.6,
+    5577.4,
+    5499.3,
+    5422.3,
+    5346.4,
+    5271.6,
+    5197.8,
+    5125.0
+   ],
+   "Vermiculita e Perlita": [
+    3460.8,
+    3436.2,
+    3411.8,
+    3387.6,
+    3363.6,
+    3339.7,
+    3316.0,
+    3292.5,
+    3269.1,
+    3245.9,
+    3222.9,
+    3200.0,
+    3177.3,
+    3154.7,
+    3132.3,
+    3110.1
+   ],
+   "Rochas Ornamentais": [
+    193.0,
+    193.2,
+    193.3,
+    193.5,
+    193.6,
+    193.8,
+    193.9,
+    194.1,
+    194.2,
+    194.4,
+    194.5,
+    194.7,
+    194.8,
+    195.0,
+    195.1,
+    195.3
+   ],
+   "Argilas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Saibro": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Manganês": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Titânio": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Ferro": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Gemas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "referencia": {
+   "Níquel": [
+    1788502.6,
+    1772406.1,
+    1756454.4,
+    1740646.3,
+    1724980.5,
+    1709455.7,
+    1694070.6,
+    1678824.0,
+    1663714.5,
+    1648741.1,
+    1633902.4,
+    1619197.3,
+    1604624.5,
+    1590182.9,
+    1575871.3,
+    1561688.4
+   ],
+   "Cobre": [
+    356534.5,
+    353325.7,
+    350145.8,
+    346994.4,
+    343871.5,
+    340776.7,
+    337709.7,
+    334670.3,
+    331658.2,
+    328673.3,
+    325715.3,
+    322783.8,
+    319878.8,
+    316999.9,
+    314146.9,
+    311319.5
+   ],
+   "Fosfato": [
+    312906.6,
+    300791.1,
+    298084.0,
+    295401.2,
+    292742.6,
+    290107.9,
+    287497.0,
+    284909.5,
+    282345.3,
+    279804.2,
+    277286.0,
+    274790.4,
+    272317.3,
+    269866.4,
+    267437.7,
+    265030.7
+   ],
+   "Ouro": [
+    199352.4,
+    238191.5,
+    255996.6,
+    256545.0,
+    254236.1,
+    251948.0,
+    249680.4,
+    247433.3,
+    245206.4,
+    242999.5,
+    240812.5,
+    183763.2,
+    104645.8,
+    103704.0,
+    102770.6,
+    101845.7
+   ],
+   "Nióbio": [
+    113594.6,
+    114227.1,
+    113199.0,
+    112180.2,
+    111170.6,
+    110170.1,
+    109178.5,
+    108195.9,
+    107222.2,
+    106257.2,
+    105300.9,
+    104353.1,
+    103414.0,
+    102483.2,
+    101560.9,
+    100646.8
+   ],
+   "Calcário": [
+    73252.3,
+    73709.7,
+    74170.4,
+    74634.8,
+    75102.6,
+    75574.0,
+    76049.0,
+    76527.7,
+    77010.0,
+    77496.1,
+    77985.9,
+    78479.5,
+    78977.0,
+    79478.3,
+    79983.4,
+    80492.7
+   ],
+   "Amianto": [
+    55716.0,
+    41410.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Rochas (Britadas) e Cascalho": [
+    30175.2,
+    30651.2,
+    31134.7,
+    31625.9,
+    32124.8,
+    32631.5,
+    33146.3,
+    33669.2,
+    34200.3,
+    34739.8,
+    35287.9,
+    35844.5,
+    36410.0,
+    36984.3,
+    37567.8,
+    38160.4
+   ],
+   "Dolomito e Magnesita": [
+    26768.6,
+    26912.3,
+    27056.8,
+    27202.1,
+    27348.2,
+    27495.0,
+    27642.7,
+    27791.1,
+    27940.3,
+    28090.3,
+    28241.2,
+    28392.8,
+    28545.3,
+    28698.5,
+    28852.6,
+    29007.6
+   ],
+   "Areia": [
+    26276.6,
+    26691.1,
+    27112.2,
+    27539.9,
+    27974.3,
+    28415.6,
+    28863.9,
+    29319.2,
+    29781.7,
+    30251.5,
+    30728.7,
+    31213.5,
+    31705.9,
+    32206.0,
+    32714.1,
+    33230.2
+   ],
+   "Monazita e Terras-Raras": [
+    6818.5,
+    7465.5,
+    32002.5,
+    64068.3,
+    63491.7,
+    62920.2,
+    62353.9,
+    61792.8,
+    61236.6,
+    60685.5,
+    60139.3,
+    59598.1,
+    59061.7,
+    58530.1,
+    58003.4,
+    57481.3
+   ],
+   "Alumínio (Bauxita)": [
+    6665.3,
+    6605.3,
+    6545.8,
+    6486.9,
+    6428.5,
+    6370.7,
+    6313.3,
+    6256.5,
+    6200.2,
+    6144.4,
+    6089.1,
+    6034.3,
+    5980.0,
+    5926.2,
+    5872.8,
+    5820.0
+   ],
+   "Vermiculita e Perlita": [
+    3460.8,
+    3479.4,
+    3498.1,
+    3516.8,
+    3535.7,
+    3554.7,
+    3573.8,
+    3593.0,
+    3612.3,
+    3631.7,
+    3651.2,
+    3670.8,
+    3690.5,
+    3710.3,
+    3730.2,
+    3750.3
+   ],
+   "Rochas Ornamentais": [
+    193.0,
+    196.0,
+    199.1,
+    202.3,
+    205.5,
+    208.7,
+    212.0,
+    215.3,
+    218.7,
+    222.2,
+    225.7,
+    229.3,
+    232.9,
+    236.6,
+    240.3,
+    244.1
+   ],
+   "Argilas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Saibro": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Manganês": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Titânio": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Ferro": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Gemas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "alto": {
+   "Níquel": [
+    1788502.6,
+    1781348.6,
+    1774223.2,
+    1767126.3,
+    1760057.8,
+    1753017.6,
+    1746005.5,
+    1739021.5,
+    1732065.4,
+    1725137.1,
+    1718236.6,
+    1711363.6,
+    1704518.2,
+    1697700.1,
+    1690909.3,
+    1684145.7
+   ],
+   "Cobre": [
+    356534.5,
+    355108.4,
+    353687.9,
+    352273.2,
+    350864.1,
+    349460.6,
+    348062.8,
+    346670.5,
+    345283.9,
+    343902.7,
+    342527.1,
+    341157.0,
+    339792.4,
+    338433.2,
+    337079.5,
+    335731.1
+   ],
+   "Fosfato": [
+    312906.6,
+    317034.0,
+    330477.6,
+    329155.7,
+    327839.0,
+    326527.7,
+    325221.6,
+    323920.7,
+    322625.0,
+    321334.6,
+    320049.2,
+    318769.0,
+    317493.9,
+    316223.9,
+    314959.1,
+    313699.2
+   ],
+   "Ouro": [
+    199352.4,
+    248739.6,
+    267713.0,
+    272047.6,
+    270959.5,
+    269875.6,
+    268796.2,
+    267721.0,
+    266650.1,
+    265583.4,
+    264521.1,
+    263463.0,
+    262409.2,
+    261359.6,
+    260314.2,
+    259272.9
+   ],
+   "Nióbio": [
+    113594.6,
+    120268.1,
+    119787.0,
+    119307.8,
+    118830.6,
+    118355.3,
+    117881.9,
+    117410.3,
+    116940.7,
+    116472.9,
+    116007.0,
+    115543.0,
+    115080.8,
+    114620.5,
+    114162.0,
+    113705.4
+   ],
+   "Calcário": [
+    73252.3,
+    74644.1,
+    76063.2,
+    77510.3,
+    78985.9,
+    80490.7,
+    82025.2,
+    83590.0,
+    85185.7,
+    86813.1,
+    88472.9,
+    90165.6,
+    91891.9,
+    93652.6,
+    95448.3,
+    97279.9
+   ],
+   "Amianto": [
+    55716.0,
+    41619.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Rochas (Britadas) e Cascalho": [
+    30175.2,
+    31106.4,
+    32066.3,
+    33055.9,
+    34076.0,
+    35127.6,
+    36211.6,
+    37329.1,
+    38481.1,
+    39668.6,
+    40892.8,
+    42154.8,
+    43455.7,
+    44796.7,
+    46179.1,
+    47604.2
+   ],
+   "Dolomito e Magnesita": [
+    26768.6,
+    27248.1,
+    27736.1,
+    28233.0,
+    28738.7,
+    29253.4,
+    29777.4,
+    30310.8,
+    30853.7,
+    31406.4,
+    31968.9,
+    32541.5,
+    33124.4,
+    33717.8,
+    34321.7,
+    34936.5
+   ],
+   "Areia": [
+    26276.6,
+    27087.5,
+    27923.4,
+    28785.2,
+    29673.5,
+    30589.2,
+    31533.2,
+    32506.3,
+    33509.4,
+    34543.5,
+    35609.5,
+    36708.5,
+    37841.3,
+    39009.1,
+    40212.9,
+    41453.9
+   ],
+   "Monazita e Terras-Raras": [
+    6818.5,
+    7503.2,
+    65304.1,
+    65042.9,
+    64782.8,
+    64523.6,
+    64265.5,
+    64008.5,
+    63752.4,
+    63497.4,
+    63243.4,
+    62990.5,
+    62738.5,
+    62487.5,
+    62237.6,
+    61988.6
+   ],
+   "Alumínio (Bauxita)": [
+    6665.3,
+    6970.5,
+    6942.6,
+    6914.9,
+    6887.2,
+    6859.7,
+    6832.2,
+    6804.9,
+    6777.7,
+    6750.6,
+    6723.6,
+    6696.7,
+    6669.9,
+    6643.2,
+    6616.6,
+    6590.2
+   ],
+   "Vermiculita e Perlita": [
+    3460.8,
+    3522.8,
+    3585.9,
+    3650.1,
+    3715.5,
+    3782.1,
+    3849.8,
+    3918.8,
+    3988.9,
+    4060.4,
+    4133.1,
+    4207.2,
+    4282.5,
+    4359.2,
+    4437.3,
+    4516.8
+   ],
+   "Rochas Ornamentais": [
+    193.0,
+    199.0,
+    205.1,
+    211.4,
+    217.9,
+    224.7,
+    231.6,
+    238.8,
+    246.1,
+    253.7,
+    261.5,
+    269.6,
+    277.9,
+    286.5,
+    295.4,
+    304.5
+   ],
+   "Argilas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Saibro": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Manganês": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Titânio": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Ferro": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "Gemas": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "anos": [
+  2025,
+  2026,
+  2027,
+  2028,
+  2029,
+  2030,
+  2031,
+  2032,
+  2033,
+  2034,
+  2035,
+  2036,
+  2037,
+  2038,
+  2039,
+  2040
+ ],
+ "conciliacao_2025": {
+  "base_producao_2025_mwh": 3104499.4,
+  "carga_de_fabrica_de_cimento_excluida_mwh": -227389.3,
+  "ouro_do_concentrado_de_chapada_mwh": 116433.6,
+  "operacoes_sem_energia_na_base_estimadas_mwh": 6673.3,
+  "modelo_2025_mwh": 3000217.0
+ },
+ "comparacao_previsao1": {
+  "fonte": "public/data/previsao/previsao_v1.json (aba Previsão de demanda, Squad 2)",
+  "minerais_previsao1": [
+   "Alumínio (Bauxita)",
+   "Cobre",
+   "Níquel",
+   "Amianto",
+   "Fosfato"
+  ],
+  "total": {
+   "baixo": {
+    "2027": 4451257.602,
+    "2028": 4393116.043,
+    "2029": 4397415.524,
+    "2030": 4344141.917,
+    "2031": 4293290.101,
+    "2032": 4244776.778,
+    "2033": 4139632.354,
+    "2034": 4095796.329,
+    "2035": 4054069.493,
+    "2036": 4014382.34,
+    "2037": 3976668.409,
+    "2038": 3940864.138,
+    "2039": 3906908.73,
+    "2040": 3874744.018
+   },
+   "referencia": {
+    "2027": 4586437.451,
+    "2028": 4594633.758,
+    "2029": 4722020.116,
+    "2030": 4732945.085,
+    "2031": 4745774.381,
+    "2032": 4760511.773,
+    "2033": 4664030.407,
+    "2034": 4683619.632,
+    "2035": 4705128.268,
+    "2036": 4728566.226,
+    "2037": 4753944.893,
+    "2038": 4781277.121,
+    "2039": 4810577.219,
+    "2040": 4841860.941
+   },
+   "alto": {
+    "2027": 4849684.571,
+    "2028": 4995261.121,
+    "2029": 5261783.346,
+    "2030": 5417953.253,
+    "2031": 5580568.575,
+    "2032": 5749854.564,
+    "2033": 5817399.645,
+    "2034": 6002259.206,
+    "2035": 6194497.868,
+    "2036": 6394378.271,
+    "2037": 6602173.181,
+    "2038": 6818165.867,
+    "2039": 7042650.48,
+    "2040": 7275932.461
+   }
+  },
+  "energia_2025_previsao1_mwh": 4575725.5,
+  "bauxita_previsao1_coef_mwh_t": 1.4,
+  "bauxita_previsao2_coef_mwh_t": 0.004507
+ }
+}

@@ -122,6 +122,8 @@ from panorama import router as panorama_router
 app.include_router(panorama_router)
 from empresas import router as empresas_router
 app.include_router(empresas_router)
+from previsao2 import router as previsao2_router
+app.include_router(previsao2_router)
 from mapa import router as mapa_router
 app.include_router(mapa_router)
 from catalogo import router as catalogo_router

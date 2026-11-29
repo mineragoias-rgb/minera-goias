@@ -108,7 +108,8 @@ class PanoramaTests(unittest.TestCase):
         markup = (ROOT / 'public' / 'painel.html').read_text(encoding='utf-8')
         views = re.findall(r'data-view="(\w+)"', markup)
         # O Atlas engoliu o panorama; a ordem das abas é a da main, com Comércio exterior logo abaixo de Empresas.
-        self.assertEqual(views[:7], ['atlas', 'indicadores', 'mapa', 'previsao', 'mercado', 'empresas', 'comex'])
+        # A previsão 2 (projetos vigentes) fica logo abaixo da previsão do Squad 2.
+        self.assertEqual(views[:8], ['atlas', 'indicadores', 'mapa', 'previsao', 'previsao2', 'mercado', 'empresas', 'comex'])
         self.assertNotIn('panorama', views)
         self.assertLess(markup.index('id="atlas-view"'), markup.index('id="panorama-view"'))
         self.assertLess(markup.index('id="atlas-map"'), markup.index('id="panorama-view"'))

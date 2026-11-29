@@ -1,0 +1,118 @@
+{
+ "versao": "1",
+ "data_pesquisa": "2026-11-29",
+ "responsavel": "Squad 1 / Estudante 1",
+ "escopo": "Projetos vigentes: empresa × mineral com produção estimada em 2025 na base de produção do Squad 1 (AMB × CFEM). Prováveis e possíveis ficam para a etapa 2.",
+ "ano_base": 2025,
+ "horizonte": [2026, 2040],
+ "regras": {
+  "indice": "Cada curva é um índice da produção em relação a 2025 (2025 = 1), na base do mineral na base de produção (beneficiada; contido no nióbio). Entre dois anos-âncora o índice é interpolado em linha reta; depois do último, fica constante. Índice 0 = operação encerrada.",
+  "lavra_sem_cimento": "Empresa cimenteira (razão social com CIMENT ou CEMENT) tem a carga da CCEE da fábrica de cimento: entra só a lavra, pelo coeficiente médio do calcário (empresas de lavra, sem os valores fora de escala).",
+  "metalurgia": "Ferroníquel (Barro Alto e Codemin) e liga de nióbio (Catalão/Ouvidor) entram com a metalurgia integrada à mina e aparecem marcados.",
+  "fixo_variavel": "Com carga na CCEE em 2024 e 2025 e produção que mudou mais de 20% entre os dois anos, a energia é separada em parte fixa e parte variável (E = a + b × produção, reta pelos dois anos); se a reta der a ou b negativo, a energia segue a produção (coeficiente constante).",
+  "coeficiente_reserva": "Sem coeficiente da operação em 2025: o da operação em 2024; senão a média do mineral em 2025; senão a média do mineral em 2024; senão a operação fica sem energia e é contada à parte."
+ },
+ "cenarios": {
+  "baixo": {"eficiencia_anual": 0.014, "agro_anual": 0.007, "construcao_anual": 0.015, "demais": 0.95},
+  "referencia": {"eficiencia_anual": 0.009, "agro_anual": 0.0145, "construcao_anual": 0.025, "demais": 1.0},
+  "alto": {"eficiencia_anual": 0.004, "agro_anual": 0.022, "construcao_anual": 0.035, "demais": 1.05}
+ },
+ "premissas_fontes": {
+  "eficiencia_anual": "Squad 2/modello_reale/parameters/scenarios.csv (ganho_eficiencia_anual 0,4% / 0,9% / 1,4%, natureza ilustrativa): o mesmo parâmetro da previsão 1, com o cenário de demanda baixa recebendo o maior ganho.",
+  "agro_anual": "MAPA, Projeções do Agronegócio 2023/24–2033/34: área plantada no Brasil +15,5% em 10 safras (≈ 1,45% a.a.); faixa de ±0,75 p.p. Elasticidade 1 entre área plantada e calcário/dolomito (sem série para estimar em Goiás).",
+  "construcao_anual": "IMB, Boletim de projeções macroeconômicas (3º tri/2024 e 2025): PIB de Goiás 2,5% a 3% a.a. em 2025–2027; IBGE: 3,3% em 2024. Referência 2,5% a.a., faixa 1,5% a 3,5%. Elasticidade 1.",
+  "demais": "Minerais sem mercado comprador claro (ouro de pequenos produtores, bauxita, ferro, manganês, titânio, gemas): platô no nível de 2025, ±5% nos cenários."
+ },
+ "grupos": {
+  "agro": ["Calcário", "Dolomito e Magnesita", "Vermiculita e Perlita"],
+  "construcao": ["Rochas (Britadas) e Cascalho", "Areia", "Argilas", "Saibro", "Rochas Ornamentais", "Areias Industriais"],
+  "construcao_cimento": "calcário e argila das empresas cimenteiras"
+ },
+ "fontes": {
+  "LUNDIN_AIF_2025": {"nome": "Lundin Mining — Annual Information Form 2025 (31/03/2026), seção Chapada", "url": "https://www.lundinmining.com/_resources/corporate-filings/AIF-2025.pdf", "trechos": ["The current forecast LOM of the Chapada open pit and stockpiles is to 2050.", "Copper production (t) 43,974 | 45,000 – 50,000; Gold production (oz) 61,331 | 57,000 – 62,000", "current plant capacity of 65,000 tpd or 24 Mtpa"]},
+  "MOSAIC_10K_2025": {"nome": "The Mosaic Company — Form 10-K 2025, Item 2 (Catalão)", "url": "https://s1.q4cdn.com/823038994/files/doc_downloads/2026/04/MOS-2025-12-31-10K-Updated.pdf", "trechos": ["Catalão: capacidade anual 1,0 Mt; produção 0,9 Mt (2025), 0,9 Mt (2024), 1,0 Mt (2023), ~34,7% P2O5", "Reservas (31/12/2025): 52,7 Mt provadas + 8,1 Mt prováveis = 60,8 Mt a 10,4% P2O5 (ROM)"]},
+  "CMOC_2025": {"nome": "CMOC — resultados de 2025 e guidance de 2026 (via SMM e Quartr)", "url": "https://news.metal.com/newscontent/103830601/CMOC:-2025-Net-Profit-up-503-YoY,-Copper-Production-at-741,100-mt", "trechos": ["niobium production was 10,348 tonnes", "phosphate fertilizer production was 1.21 million tonnes", "guidance 2026: niobium 10-11kt, phosphate fertilizer 1.05-1.25Mt (Quartr, não conferido no relatório da empresa)"]},
+  "AURA_Q3_2026": {"nome": "Aura Minerals — Q3 2026 and 9M 2026 results (SEC 6-K)", "url": "https://www.sec.gov/Archives/edgar/data/0001468642/000117184326007192/exh_991.htm", "trechos": ["MSG produced 13,321 GEO in Q3, up 85% from Q2", "In 9M 2026, production reached 29,087 GEO"]},
+  "HOCHSCHILD_RESERVAS_2025": {"nome": "Hochschild Mining — Reserves & resources (31/12/2025)", "url": "https://www.hochschildmining.com/where-we-operate/reserves-resources/", "trechos": ["Mara Rosa P+P: 29,456,013 t, Au 0,97 g/t, 917,4 koz"]},
+  "HOCHSCHILD_GUIDANCE_2026": {"nome": "Hochschild — guidance 2026 e vida útil de Mara Rosa (AJ Bell; Quartr, Mining Forum Americas 2026)", "url": "https://quartr.com/events/hochschild-mining-plc-hoc-mining-forum-americas-2026_oSWnFn9j", "trechos": ["Mara Rosa 2026: 67.000 a 80.000 oz", "10-year mine life at 80,000–90,000 ounces per year"]},
+  "ANGLO_NIQUEL_2025": {"nome": "Anglo American — venda do níquel do Brasil para a MMG (18/02/2025)", "url": "https://www.angloamerican.com/media/press-releases/2025/18-02-2025a", "trechos": ["39.400 t de Ni em 2024; 37.000–39.000 t esperadas em 2025"]},
+  "IIR_NIQUEL": {"nome": "Industrial Info Resources — Barro Alto e Codemin, vida útil combinada", "url": "https://www.industrialinfo.com/news/article/anglo-american-to-sell-brazilian-nickel-business-to-mmg-singapore-resources--339194", "trechos": ["combined mine life of 18 years (publicação do setor, não da empresa)"]},
+  "MMG_UE_2026": {"nome": "Reuters via Mining Weekly — venda para a MMG travada na UE (16/09/2026)", "url": "https://www.miningweekly.com/article/mmg-banks-on-supply-deals-to-get-anglo-nickel-deal-through-2026-09-16"},
+  "PERM_GO_4_2": {"nome": "PERM Goiás 2022–2042, Caderno 4, Relatório 2 — Projeções da produção mineral (UEG/SIC, ago/2023)", "url": "https://files.cercomp.ufg.br/weby/up/1364/o/Relat%C3%B3rio_4.2_-_Proje%C3%A7%C3%B5es_da_produ%C3%A7%C3%A3o_mineral_e_avalia%C3%A7%C3%A3o_das.pdf", "trechos": ["Barro Alto: vida útil projetada em 30 anos em 2011, capacidade produtiva até 2041 (IBRAM, 2011)", "Niquelândia: produção vem caindo dado o esgotamento de suas reservas", "Nióbio de Catalão: vida útil até 2035 (Anglo American, 2014)", "Crixás: expectativa de operação até 2030 (IBRAM, 2014)"]},
+  "STF_ADI_6200": {"nome": "STF — ADI 6.200: lei de Goiás que autorizava extrair amianto para exportação anulada (sessão encerrada em 18/09/2026)", "url": "https://noticias.stf.jus.br/postsnoticias/stf-anula-lei-de-goias-que-autorizava-extracao-de-amianto-crisotila-para-exportacao/", "trechos": ["A proposta de modulação dos efeitos ... não foi acolhida", "nenhuma das propostas obteve os oito votos necessários"]},
+  "SERRA_VERDE_2026": {"nome": "Serra Verde / USA Rare Earth — meta de 6.400–6.500 t/ano de óxidos até 2027 (Mining Technology; Bloomberg, 23/04/2026); combinação concluída (Metal Tech News, 09/09/2026)", "url": "https://www.mining-technology.com/news/usa-rare-earth-to-acquire-serra-verde/", "trechos": ["approximately 6,400 tonnes per annum of total rare earth oxides by the end of 2027"]},
+  "ANM_SUMARIO_TR_2026": {"nome": "ANM — Sumário Mineral Brasileiro 2026, Terras-raras", "url": "https://www.gov.br/anm/pt-br/assuntos/economia-mineral/publicacoes/sumario-mineral/sumario-mineral-brasileiro-2026/terras-raras-versao-final.pdf", "trechos": ["2025: redução de 46,8% frente a 2024 (612,5 t)"]},
+  "MAPA_PROJECOES_2034": {"nome": "MAPA — Projeções do Agronegócio (área plantada +15,5% até 2033/34)", "url": "https://www.agrolink.com.br/noticias/agro-brasileiro-deve-crescer-15-5--em-area-plantada-ate-2034_496314.html"},
+  "IMB_PROJECOES": {"nome": "IMB — Boletim de projeções macroeconômicas (PIB de Goiás 2025–2027)", "url": "https://goias.gov.br/imb/wp-content/uploads/sites/29/2024/11/Boletim_021_projecoes_macroeconomicas_terceiro_trimestre_2024-2.pdf"},
+  "SQUAD2_CENARIOS": {"nome": "Squad 2 — parâmetros de cenário do modelo (ganho de eficiência anual)", "url": "Squad 2/modello_reale/parameters/scenarios.csv"},
+  "CFEM_2026": {"nome": "ANM — CFEM de Goiás, jan–out/2026 (recolhimento mensal por empresa)", "url": "Squad 1/Dados brutos/ANM - CFEM/CFEM_Arrecadacao_2022_2026_GO.csv"}
+ },
+ "operacoes": [
+  {
+   "id": "VIG_NIQUEL_BARRO_ALTO", "nome": "Barro Alto e Codemin — níquel (ferroníquel)", "cnpj_raiz": "42184226", "minerais": ["Níquel"], "metalurgia": true,
+   "curva": "platô",
+   "indice": {"baixo": {"2026": 1.0, "2030": 1.0, "2031": 0.8}, "referencia": {"2026": 1.0}, "alto": {"2026": 1.0}},
+   "justificativa": "Produção estável em 2024–2025 (39,4 mil t e 37–39 mil t de Ni) e CFEM de 2026 no mesmo ritmo de 2025. Barro Alto tem vida útil até 2041 (PERM) ou ~18 anos a partir de 2025 (Industrial Info): passa de 2040. No cenário baixo, Codemin (Niquelândia), com reservas em esgotamento segundo o PERM, deixa de operar em 2031 (−20% da produção, peso assumido). A venda para a MMG, travada na UE, não muda a curva.",
+   "fontes": ["ANGLO_NIQUEL_2025", "PERM_GO_4_2", "IIR_NIQUEL", "MMG_UE_2026", "CFEM_2026"]
+  },
+  {
+   "id": "VIG_CHAPADA", "nome": "Chapada — cobre e ouro (concentrado)", "cnpj_raiz": "86902053", "minerais": ["Cobre"], "metalurgia": false,
+   "curva": "guidance, depois platô",
+   "indice": {"baixo": {"2026": 1.0233}, "referencia": {"2026": 1.0802}, "alto": {"2026": 1.1371}},
+   "energia_segue_minerio": {"indice": {"baixo": {"2026": 1.0}, "referencia": {"2026": 1.0}, "alto": {"2026": 1.0}}, "energia_base": "carga inteira da empresa na CCEE (cobre + ouro do concentrado)"},
+   "justificativa": "Guidance de 2026 de 45–50 mil t de cobre sobre 43.974 t em 2025 (índices 1,023 / 1,080 / 1,137) e platô até 2040: a vida útil da mina e das pilhas vai até 2050. A usina já opera na capacidade (24 Mt/ano), então a energia acompanha o minério tratado, que fica constante; o cobre varia com o teor. A carga inclui o ouro do concentrado (57–62 mil oz em 2026). A expansão de Saúva é projeto (etapa 2).",
+   "fontes": ["LUNDIN_AIF_2025"]
+  },
+  {
+   "id": "VIG_CMOC_FOSFATO", "nome": "CMOC — fosfato (Ouvidor/Catalão)", "cnpj_raiz": "26108898", "minerais": ["Fosfato"], "metalurgia": false,
+   "curva": "guidance, depois platô",
+   "indice": {"baixo": {"2026": 0.8653}, "referencia": {"2026": 0.9477}, "alto": {"2026": 1.0301}},
+   "justificativa": "Guidance de 2026 de fertilizante fosfatado de 1,05–1,25 Mt sobre 1,2135 Mt em 2025 (índices 0,865 / 0,948 / 1,030), aplicado ao concentrado; depois, platô. A CMOC não publica vida útil de Ouvidor nas fontes encontradas.",
+   "fontes": ["CMOC_2025"]
+  },
+  {
+   "id": "VIG_CMOC_NIOBIO", "nome": "CMOC — nióbio (Catalão/Ouvidor, liga FeNb)", "cnpj_raiz": "26108898", "minerais": ["Nióbio"], "metalurgia": true,
+   "curva": "guidance, depois platô",
+   "indice": {"baixo": {"2026": 0.9664, "2035": 0.9664, "2040": 0.5}, "referencia": {"2026": 1.0147}, "alto": {"2026": 1.063}},
+   "justificativa": "Guidance de 2026 de 10–11 mil t de nióbio sobre 10.348 t em 2025 (índices 0,966 / 1,015 / 1,063); depois, platô. No cenário baixo, a produção cai à metade até 2040 a partir de 2035, a data de vida útil que o PERM cita (Anglo American, 2014; desde então a CMOC não a reafirmou).",
+   "fontes": ["CMOC_2025", "PERM_GO_4_2"]
+  },
+  {
+   "id": "VIG_MOSAIC_CATALAO", "nome": "Mosaic — Complexo Mineração de Catalão (fosfato)", "cnpj_raiz": "33931486", "minerais": ["Fosfato"], "metalurgia": false,
+   "curva": "platô até o fim da reserva",
+   "indice": {"baixo": {"2026": 1.0, "2036": 1.0, "2040": 0.5}, "referencia": {"2026": 1.0}, "alto": {"2026": 1.0, "2027": 1.1111}},
+   "justificativa": "Produção de 0,9 Mt de concentrado em 2024 e 2025 e capacidade de 1,0 Mt (10-K). Reserva de 60,8 Mt de minério a 10,4% P2O5 ≈ 15 anos ao ritmo de 2025 (~4,0 Mt de minério por ano): dura até ~2040. Referência: platô; alto: capacidade cheia a partir de 2027; baixo: a reserva acaba antes e a produção cai à metade entre 2036 e 2040.",
+   "fontes": ["MOSAIC_10K_2025"]
+  },
+  {
+   "id": "VIG_SERRA_GRANDE", "nome": "Mineração Serra Grande (Aura) — ouro, Crixás", "cnpj_raiz": "42445403", "minerais": ["Ouro", "Prata"], "metalurgia": false,
+   "curva": "recuperação (turnaround), depois platô",
+   "indice": {"baixo": {"2026": 0.65, "2032": 0.65, "2033": 0.0}, "referencia": {"2026": 0.65, "2027": 0.85, "2028": 1.0}, "alto": {"2026": 0.65, "2027": 0.95, "2028": 1.23}},
+   "justificativa": "Base 2025 = 2,025 t (65 mil oz). 2026: 29.087 oz-eq em 9M e 13.321 no 3º tri (Aura) → ~42 mil oz no ano (índice 0,65). Referência: o turnaround da Aura (infraestrutura subterrânea, método bottom-up) traz a mina de volta ao nível de 2025 em 2028, e a reposição de reservas mantém a operação até 2040 (a mina opera desde 1989; o PERM previa 2030). Baixo: fica no nível de 2026 e fecha em 2032. Alto: 80 mil oz (nível de 2024) a partir de 2028.",
+   "fontes": ["AURA_Q3_2026", "PERM_GO_4_2"]
+  },
+  {
+   "id": "VIG_MARA_ROSA", "nome": "Mara Rosa (Hochschild) — ouro", "cnpj_raiz": "42799486", "minerais": ["Ouro"], "metalurgia": false,
+   "curva": "ramp-up, platô e exaustão",
+   "indice_base_publicada": {"unidade": "oz de ouro", "valor_2025": 39960},
+   "indice": {"baixo": {"2026": 1.6767, "2027": 2.002, "2034": 2.002, "2035": 0.0}, "referencia": {"2026": 1.8393, "2027": 2.1271, "2035": 2.1271, "2036": 1.0636, "2037": 0.0}, "alto": {"2026": 2.002, "2027": 2.2523}},
+   "justificativa": "2025: 39.960 oz (ano de ramp-up). Guidance de 2026 de 67–80 mil oz; regime de 80–90 mil oz por 10 anos. Reserva de 917 mil oz a 0,97 g/t: ~94 mil oz contidas por ano dão ~10 anos a partir de 2026. Referência: 85 mil oz de 2027 a 2035, metade em 2036, fim em 2037. Baixo: 80 mil oz até 2034. Alto: 90 mil oz até 2040, com os recursos (1,09 Moz medidos e indicados + 0,22 Moz inferidos) estendendo a vida útil. Índices sobre as 39.960 oz de 2025.",
+   "fontes": ["HOCHSCHILD_RESERVAS_2025", "HOCHSCHILD_GUIDANCE_2026"]
+  },
+  {
+   "id": "VIG_SAMA_AMIANTO", "nome": "SAMA — amianto crisotila, Cana Brava (Minaçu)", "cnpj_raiz": "15104599", "minerais": ["Amianto"], "metalurgia": false,
+   "curva": "encerramento por decisão judicial",
+   "indice": {"baixo": {"2026": 0.75, "2027": 0.0}, "referencia": {"2026": 0.75, "2027": 0.0}, "alto": {"2026": 0.75, "2027": 0.0}},
+   "justificativa": "Decisão vigente: o STF anulou a lei goiana que autorizava a extração para exportação (ADI 6.200, sessão encerrada em 18/09/2026) e rejeitou a modulação dos efeitos (nem 2 nem 5 anos atingiram 8 votos). A CFEM de 2026 segue até junho; a curva considera operação até setembro de 2026 (0,75 do ano) e zero a partir de 2027, nos três cenários.",
+   "fontes": ["STF_ADI_6200", "CFEM_2026"]
+  },
+  {
+   "id": "VIG_SERRA_VERDE", "nome": "Serra Verde (USA Rare Earth) — terras-raras, Pela Ema (Minaçu)", "cnpj_raiz": "08842895", "minerais": ["Monazita e Terras-Raras"], "metalurgia": false,
+   "curva": "ramp-up até a capacidade da fase I",
+   "indice_base_publicada": {"unidade": "t de óxidos de terras-raras (TREO)", "valor_2025": 325.8},
+   "indice": {"baixo": {"2026": 1.2277, "2027": 4.6041, "2029": 12.2775}, "referencia": {"2026": 1.2277, "2027": 9.2081, "2028": 19.7974}, "alto": {"2026": 1.2277, "2027": 19.7974}},
+   "justificativa": "2025: ~326 t de TREO (−46,8% frente a 2024, ANM). Meta de 6.400–6.500 t/ano até o fim de 2027, com financiamento e compra garantidos pelos EUA e a combinação com a USA Rare Earth concluída. A CFEM de 2026 segue baixa (2026 ≈ 400 t). Referência: 3.000 t em 2027 e 6.450 t a partir de 2028. Baixo: 4.000 t a partir de 2029. Alto: 6.450 t já em 2027. A fase II (dobrar a produção) é expansão: etapa 2.",
+   "fontes": ["SERRA_VERDE_2026", "ANM_SUMARIO_TR_2026", "CFEM_2026"]
+  }
+ ]
+}
