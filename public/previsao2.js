@@ -13,6 +13,7 @@ const COR_P1='#57768b';
 const COR_SEG=['#0f6fb0','#c2681b','#0d9488','#b03a55','#8250c4','#d7a43a','#3f8f3f','#a0522d'];
 const COR_OUTROS='#9fb3c2';
 const COR_NOVOS={curados:'#1f7a4d',cauda:'#8cc9a1'};
+const COR_CAMADA={vigentes:{linha:'#0f6fb0',area:'#d3e4f1'},provaveis:{linha:'#1f7a4d',area:'#8fd0aa'},possiveis:{linha:'#b7791f',area:'#f2d49b'}};
 const COR_PROJ=['#1f7a4d','#2b6cb0','#9c4221','#6b46c1','#b7791f'];
 const FONT=12,CHAR=FONT*.58,TOP_SEG=7;
 let d=null,loaded=false,aba='previsao',cenario='referencia',quebra='mineral',opSel=null;
@@ -96,24 +97,29 @@ function csv(nome,cab,ls){
 
 /* ---------- sub-tab 1: forecast ---------- */
 function metricas(){
- const a0=d.anos[0],a1=d.anos[d.anos.length-1],r0=totalDe('referencia',a0),r1=totalDe('referencia',a1);
+ const a0=d.anos[0],a1=d.anos[d.anos.length-1],r0=totalDe(cenario,a0),r1=totalDe(cenario,a1);
  const b1=totalDe('baixo',a1),h1=totalDe('alto',a1),cagr=Math.pow(r1.energia_mwh/r0.energia_mwh,1/(a1-a0))-1;
  const m=(rot,val,det)=>`<div class="metric"><span>${E(rot)}</span><strong>${E(val)}</strong><small>${E(det)}</small></div>`;
  el('p2-metrics').innerHTML=
-  m(t('p2.k.base',{a:ano(a0)}),twh(r0.energia_mwh)+' TWh',t('p2.k.baseSub',{m:fmt(vigDe('referencia',a0).metalurgia_mwh/r0.energia_mwh*100,0)}))
-  +m(t('p2.k.fim',{a:ano(a1)}),twh(r1.energia_mwh)+' TWh',t('p2.k.fimSub',{lo:twh(b1.energia_mwh),hi:twh(h1.energia_mwh)}))
-  +m(t('p2.k.cagr'),(cagr>=0?'+':'')+fmt(cagr*100,2)+'% '+t('p2.k.aa'),t('p2.k.cagrSub',{a:ano(a0),b:ano(a1)}))
+  m(t('p2.k.base',{a:ano(a0)}),twh(r0.energia_mwh)+' TWh',t('p2.k.baseSub',{m:fmt(vigDe(cenario,a0).metalurgia_mwh/r0.energia_mwh*100,0)}))
+  +m(t('p2.k.fimCen',{a:ano(a1),c:nomeCen(cenario)}),twh(r1.energia_mwh)+' TWh',t('p2.k.fimSub',{lo:twh(b1.energia_mwh),hi:twh(h1.energia_mwh)}))
+  +m(t('p2.k.cagr'),(cagr>=0?'+':'')+fmt(cagr*100,2)+'% '+t('p2.k.aa'),t('p2.k.cagrSubCen',{a:ano(a0),b:ano(a1),c:nomeCen(cenario)}))
   +(comNovos()?m(t('p2.k.projecao'),fmt(d.nivel_a.length+d.nivel_b.reduce((s,g)=>s+g.empresas,0))+' + '+fmt(d.novos.projetos.length),
      t('p2.k.projecaoSub',{n:fmt(d.novos.projetos.length),p:fmt((d.novos.cauda.por_motivo.soma||{processos:0}).processos)}))
    :m(t('p2.k.ops'),fmt(d.nivel_a.length)+' + '+fmt(d.nivel_b.reduce((s,g)=>s+g.empresas,0)),t('p2.k.opsSub',{n:fmt(d.nivel_a.length)})))}
 function graficoTotal(){
- const A=d.anos,w=largura('p2-total'),p1=d.comparacao_previsao1&&d.comparacao_previsao1.total.referencia||{};
- const series=CEN.map(c=>({nome:nomeCen(c),cor:COR_CEN[c],largura:c===cenario?3:2,pontos:A.map(a=>({x:a,y:totalDe(c,a).energia_mwh/1e6}))}));
- const pp=A.filter(a=>p1[String(a)]!=null).map(a=>({x:a,y:p1[String(a)]/1e6}));
- if(pp.length)series.push({nome:t('p2.c.p1'),cor:COR_P1,tracejado:true,pontos:pp});
- el('p2-total').innerHTML=linhas(w,series,{aria:t('p2.c.totalT'),fy:v=>fmt(v,1),
-  tipAno:a=>[ano(a),...CEN.map(c=>`${nomeCen(c)}: ${twh(totalDe(c,a).energia_mwh)} TWh`),p1[String(a)]!=null?`${t('p2.c.p1')}: ${twh(p1[String(a)])} TWh`:null]})
-  +legenda([...CEN.map(c=>[nomeCen(c),COR_CEN[c]]),...(pp.length?[[t('p2.c.p1'),COR_P1,true]]:[])])}
+ // linhas empilhadas no cenário escolhido: vigentes embaixo, prováveis e possíveis por cima; a linha de cima é o total
+ const A=d.anos,w=largura('p2-total'),cn=nomeCen(cenario);
+ const camadas=[{id:'vigentes',nome:t('p2.c.vigentes'),cor:COR_CAMADA.vigentes}];
+ if(comNovos())camadas.push({id:'provaveis',nome:t('p2.c.provaveis'),cor:COR_CAMADA.provaveis},{id:'possiveis',nome:t('p2.c.possiveis'),cor:COR_CAMADA.possiveis});
+ const valor=(id,a)=>comNovos()?totalDe(cenario,a)[id+'_mwh']:vigDe(cenario,a).energia_mwh;
+ const areas=camadas.map(k=>({cor:k.cor.area,valores:Object.fromEntries(A.map(a=>[a,valor(k.id,a)/1e6]))}));
+ let acc=A.map(()=>0);
+ const series=camadas.map(k=>{acc=acc.map((v,i)=>v+valor(k.id,A[i])/1e6);return {nome:k.nome,cor:k.cor.linha,largura:2.5,pontos:A.map((a,i)=>({x:a,y:acc[i]}))}});
+ el('p2-totalT').textContent=t('p2.c.empilhadoT',{c:cn});
+ el('p2-total').innerHTML=linhas(w,series,{aria:el('p2-totalT').textContent,fy:v=>fmt(v,1),areas,
+  tipAno:a=>[`${ano(a)} · ${cn}`,...camadas.map(k=>`${k.nome}: ${twh(valor(k.id,a))} TWh`),`${t('p2.c.total')}: ${twh(totalDe(cenario,a).energia_mwh)} TWh`]})
+  +legenda(camadas.map(k=>[k.nome,k.cor.linha]))}
 function segmentos(){return segProjecao()}
 function segProjecao(){
  const A=d.anos;
