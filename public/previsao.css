@@ -27,3 +27,7 @@
 /* Previsão 2: gráficos com o dobro da altura (600 px; 480 px na ficha da operação) */
 #previsao2-view .pv-chart{min-height:600px}
 #previsao2-view #p2-ficha .pv-chart{min-height:480px}
+/* Previsão 2, projetos novos: justificativa e fontes de cada projeto curado */
+.pv-det{border-top:1px solid #edf1f4;padding:10px 0;font-size:13px;line-height:1.55}
+.pv-det summary{cursor:pointer;font-weight:600}
+.pv-det p{margin:8px 0}

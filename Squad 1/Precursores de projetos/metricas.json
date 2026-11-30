@@ -1,0 +1,433 @@
+{
+ "y3": {
+  "regra_etapa": {
+   "auc": 0.8859,
+   "ap": 0.0707,
+   "brier": null,
+   "top1": 0.137,
+   "top5": 0.33,
+   "base": 0.00838,
+   "n": 146340,
+   "inicios": 1226
+  },
+  "modelo": {
+   "auc": 0.9423,
+   "ap": 0.1873,
+   "brier": 0.00866,
+   "top1": 0.294,
+   "top5": 0.647,
+   "base": 0.00838,
+   "n": 146340,
+   "inicios": 1226
+  },
+  "modelo_calibrado": {
+   "auc": 0.9403,
+   "ap": 0.1714,
+   "brier": 0.0075,
+   "top1": 0.285,
+   "top5": 0.645,
+   "base": 0.00838,
+   "n": 146340,
+   "inicios": 1226
+  },
+  "por_grupo": {
+   "metal_critico": {
+    "auc": 0.9529,
+    "ap": 0.1037,
+    "brier": 0.00146,
+    "top1": 0.421,
+    "top5": 0.683,
+    "base": 0.00155,
+    "n": 81451,
+    "inicios": 126
+   },
+   "calcario": {
+    "auc": 0.9368,
+    "ap": 0.1707,
+    "brier": 0.00574,
+    "top1": 0.286,
+    "top5": 0.625,
+    "base": 0.00643,
+    "n": 8715,
+    "inicios": 56
+   },
+   "agregado": {
+    "auc": 0.9176,
+    "ap": 0.2,
+    "brier": 0.01923,
+    "top1": 0.152,
+    "top5": 0.468,
+    "base": 0.02194,
+    "n": 41699,
+    "inicios": 915
+   },
+   "agua": {
+    "auc": 0.8183,
+    "ap": 0.0652,
+    "brier": 0.02168,
+    "top1": 0.02,
+    "top5": 0.163,
+    "base": 0.02186,
+    "n": 4483,
+    "inicios": 98
+   },
+   "outro": {
+    "auc": 0.9082,
+    "ap": 0.0876,
+    "brier": 0.00296,
+    "top1": 0.194,
+    "top5": 0.71,
+    "base": 0.0031,
+    "n": 9992,
+    "inicios": 31
+   }
+  },
+  "calibracao": [
+   {
+    "previsto": 0.0002,
+    "observado": 0.0002,
+    "n": 89657
+   },
+   {
+    "previsto": 0.0022,
+    "observado": 0.0026,
+    "n": 27457
+   },
+   {
+    "previsto": 0.008,
+    "observado": 0.01,
+    "n": 15384
+   },
+   {
+    "previsto": 0.0256,
+    "observado": 0.0293,
+    "n": 6680
+   },
+   {
+    "previsto": 0.099,
+    "observado": 0.081,
+    "n": 6058
+   },
+   {
+    "previsto": 0.3461,
+    "observado": 0.2672,
+    "n": 1104
+   }
+  ],
+  "por_ano": [
+   {
+    "t": 2017,
+    "previsto": 248.3,
+    "observado": 230,
+    "razao": 0.926
+   },
+   {
+    "t": 2018,
+    "previsto": 241.5,
+    "observado": 207,
+    "razao": 0.857
+   },
+   {
+    "t": 2019,
+    "previsto": 231.1,
+    "observado": 187,
+    "razao": 0.809
+   },
+   {
+    "t": 2020,
+    "previsto": 183.1,
+    "observado": 184,
+    "razao": 1.005
+   },
+   {
+    "t": 2021,
+    "previsto": 209.0,
+    "observado": 204,
+    "razao": 0.976
+   },
+   {
+    "t": 2022,
+    "previsto": 239.9,
+    "observado": 214,
+    "razao": 0.892
+   }
+  ],
+  "importancia": [
+   {
+    "variavel": "n_eventos_2a",
+    "queda_ap": 0.0787
+   },
+   {
+    "variavel": "area",
+    "queda_ap": 0.0658
+   },
+   {
+    "variavel": "tem_lic_amb",
+    "queda_ap": 0.04
+   },
+   {
+    "variavel": "idade",
+    "queda_ap": 0.0369
+   },
+   {
+    "variavel": "dist_mina_ativa_km",
+    "queda_ap": 0.0326
+   },
+   {
+    "variavel": "titular_portfolio",
+    "queda_ap": 0.0198
+   },
+   {
+    "variavel": "tem_licen_aut",
+    "queda_ap": 0.0191
+   },
+   {
+    "variavel": "tem_guia_req",
+    "queda_ap": 0.0131
+   },
+   {
+    "variavel": "tem_edital",
+    "queda_ap": 0.01
+   },
+   {
+    "variavel": "mun_minas_ativas",
+    "queda_ap": 0.0082
+   },
+   {
+    "variavel": "tem_concessao",
+    "queda_ap": 0.0078
+   },
+   {
+    "variavel": "tem_req_licen",
+    "queda_ap": 0.0052
+   },
+   {
+    "variavel": "titular_produz",
+    "queda_ap": 0.0051
+   },
+   {
+    "variavel": "tem_inicio_pesq",
+    "queda_ap": 0.0049
+   },
+   {
+    "variavel": "anos_desde_inicio_pesq",
+    "queda_ap": 0.0043
+   },
+   {
+    "variavel": "anos_desde_req_licen",
+    "queda_ap": 0.0033
+   },
+   {
+    "variavel": "mercado_grupo_cresc3a",
+    "queda_ap": 0.0032
+   },
+   {
+    "variavel": "titular_pf",
+    "queda_ap": 0.0025
+   },
+   {
+    "variavel": "g_metal_critico",
+    "queda_ap": 0.0022
+   },
+   {
+    "variavel": "tem_guia_aut",
+    "queda_ap": 0.0022
+   }
+  ]
+ },
+ "y5": {
+  "regra_etapa": {
+   "auc": 0.8784,
+   "ap": 0.1098,
+   "brier": null,
+   "top1": 0.139,
+   "top5": 0.365,
+   "base": 0.01288,
+   "n": 138779,
+   "inicios": 1787
+  },
+  "modelo": {
+   "auc": 0.9413,
+   "ap": 0.2296,
+   "brier": 0.01265,
+   "top1": 0.248,
+   "top5": 0.605,
+   "base": 0.01288,
+   "n": 138779,
+   "inicios": 1787
+  },
+  "modelo_calibrado": {
+   "auc": 0.9407,
+   "ap": 0.2181,
+   "brier": 0.01183,
+   "top1": 0.251,
+   "top5": 0.603,
+   "base": 0.01288,
+   "n": 138779,
+   "inicios": 1787
+  },
+  "por_grupo": {
+   "metal_critico": {
+    "auc": 0.9513,
+    "ap": 0.1613,
+    "brier": 0.00246,
+    "top1": 0.416,
+    "top5": 0.752,
+    "base": 0.00263,
+    "n": 76879,
+    "inicios": 202
+   },
+   "calcario": {
+    "auc": 0.9391,
+    "ap": 0.1605,
+    "brier": 0.00999,
+    "top1": 0.222,
+    "top5": 0.578,
+    "base": 0.01103,
+    "n": 8163,
+    "inicios": 90
+   },
+   "agregado": {
+    "auc": 0.9177,
+    "ap": 0.2597,
+    "brier": 0.02873,
+    "top1": 0.13,
+    "top5": 0.428,
+    "base": 0.03189,
+    "n": 39605,
+    "inicios": 1263
+   },
+   "agua": {
+    "auc": 0.8742,
+    "ap": 0.1518,
+    "brier": 0.04194,
+    "top1": 0.016,
+    "top5": 0.132,
+    "base": 0.04275,
+    "n": 4444,
+    "inicios": 190
+   },
+   "outro": {
+    "auc": 0.863,
+    "ap": 0.0493,
+    "brier": 0.00476,
+    "top1": 0.19,
+    "top5": 0.548,
+    "base": 0.00434,
+    "n": 9688,
+    "inicios": 42
+   }
+  },
+  "calibracao": [
+   {
+    "previsto": 0.0001,
+    "observado": 0.0003,
+    "n": 78649
+   },
+   {
+    "previsto": 0.0017,
+    "observado": 0.0033,
+    "n": 32932
+   },
+   {
+    "previsto": 0.0161,
+    "observado": 0.0182,
+    "n": 13713
+   },
+   {
+    "previsto": 0.086,
+    "observado": 0.0534,
+    "n": 7437
+   },
+   {
+    "previsto": 0.2333,
+    "observado": 0.1264,
+    "n": 4906
+   },
+   {
+    "previsto": 0.5275,
+    "observado": 0.3424,
+    "n": 1142
+   }
+  ],
+  "por_ano": [
+   {
+    "t": 2015,
+    "previsto": 425.9,
+    "observado": 316,
+    "razao": 0.742
+   },
+   {
+    "t": 2016,
+    "previsto": 438.3,
+    "observado": 314,
+    "razao": 0.716
+   },
+   {
+    "t": 2017,
+    "previsto": 453.3,
+    "observado": 322,
+    "razao": 0.71
+   },
+   {
+    "t": 2018,
+    "previsto": 457.2,
+    "observado": 283,
+    "razao": 0.619
+   },
+   {
+    "t": 2019,
+    "previsto": 457.5,
+    "observado": 278,
+    "razao": 0.608
+   },
+   {
+    "t": 2020,
+    "previsto": 436.6,
+    "observado": 274,
+    "razao": 0.628
+   }
+  ]
+ },
+ "pontuacao_2025": {
+  "processos": 28445,
+  "inicios_ate_2028": 220.3,
+  "inicios_ate_2030": 435.8,
+  "por_grupo": {
+   "metal_critico": {
+    "processos": 16474,
+    "inicios_ate_2028": 26.5,
+    "inicios_ate_2030": 57.8
+   },
+   "calcario": {
+    "processos": 1640,
+    "inicios_ate_2028": 7.7,
+    "inicios_ate_2030": 16.5
+   },
+   "agregado": {
+    "processos": 7762,
+    "inicios_ate_2028": 177.2,
+    "inicios_ate_2030": 346.0
+   },
+   "agua": {
+    "processos": 756,
+    "inicios_ate_2028": 5.0,
+    "inicios_ate_2030": 7.7
+   },
+   "outro": {
+    "processos": 1813,
+    "inicios_ate_2028": 3.9,
+    "inicios_ate_2030": 7.9
+   }
+  },
+  "classes": {
+   "baixa": 26577,
+   "possível": 1411,
+   "provável": 457
+  },
+  "modelos_finais": {
+   "y3": "treino t ≤ 2019, calibração 2020–2022",
+   "y5": "treino t ≤ 2017, calibração 2018–2020"
+  }
+ }
+}

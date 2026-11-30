@@ -15,6 +15,12 @@ Energia: coeficiente de 2025 de cada operação × produção, com ganho de efic
 2025 permitem estimar; nas cimenteiras, só a lavra (a carga da fábrica de cimento fica de fora); metalurgia integrada à mina
 (ferroníquel, liga de nióbio) entra marcada. Regras completas em previsao2/premissas_vigentes.json ("regras").
 
+Etapa 2 — projetos novos (scripts/previsao2_novos.py, premissas em previsao2/premissas_novos.json):
+  - projetos curados do Radar de Projetos com capacidade e cronograma publicados, pelo peso de maturidade do Squad 2;
+  - cauda: processos de Goiás sem produção em 2025, pela probabilidade de começar a produzir do modelo de precursores
+    (Squad 1/Precursores de projetos) × a energia esperada de um entrante, medida em quem começou a produzir em 2006–2022.
+"totais" continua só com os vigentes; "totais_geral" soma vigentes e novos.
+
 Nomeia empresas: fica atrás da API autenticada (/api/previsao2), nunca em public/.
 """
 import csv
@@ -25,10 +31,13 @@ from datetime import date
 from pathlib import Path
 from statistics import mean
 
+import previsao2_novos  # noqa: E402  (mesma pasta: a etapa 2)
+
 sys.stdout.reconfigure(encoding="utf-8")
 REPO = Path(__file__).resolve().parents[1]
 BASE = REPO / "Squad 1" / "Bases consolidadas" / "documentacao" / "base_producao"
 PREMISSAS = REPO / "previsao2" / "premissas_vigentes.json"
+PREMISSAS_NOVOS = REPO / "previsao2" / "premissas_novos.json"
 PREVISAO1 = REPO / "public" / "data" / "previsao" / "previsao_v1.json"
 SAIDA = REPO / "data" / "previsao2" / "previsao2.json"
 ORDEM_BASE = ("beneficiada", "conteudo_mineral", "ROM")
@@ -272,16 +281,24 @@ if prev1:
                       bauxita_previsao1_coef_mwh_t=next((m["coeficiente"]["mwh_t"] for m in prev1["minerais"] if "Bauxita" in m["nome"]), None),
                       bauxita_previsao2_coef_mwh_t=round(media.get((str(ANO0), "Alumínio (Bauxita)")) or media.get((str(ANO0 - 1), "Alumínio (Bauxita)")) or 0, 6))
 
+# ------------------------------------------------------------------------------------- etapa 2: projetos novos (scripts/previsao2_novos.py)
+PN = json.loads(PREMISSAS_NOVOS.read_text(encoding="utf-8"))
+novos = previsao2_novos.calcular(P, PN, REPO, nivel_a, media, por_mineral, ANOS, eficiencia, CENARIOS, ANO0)
+totais_geral = {c: [dict(ano=v["ano"], vigentes_mwh=v["energia_mwh"], novos_mwh=n["energia_mwh"], curados_mwh=n["curados_mwh"], cauda_mwh=n["cauda_mwh"],
+                         energia_mwh=round(v["energia_mwh"] + n["energia_mwh"], 1)) for v, n in zip(totais[c], novos["totais"][c])] for c in CENARIOS}
+
 pacote = dict(
-    meta=dict(versao="1", built_on=date.today().isoformat(), gerado_por="scripts/build_previsao2_base.py", etapa="projetos vigentes",
+    meta=dict(versao="2", built_on=date.today().isoformat(), gerado_por="scripts/build_previsao2_base.py", etapa="projetos vigentes e projetos novos",
               ano_base=ANO0, horizonte=[ANO_I, ANO_F], cenarios=list(CENARIOS),
               fontes_dados=["Squad 1/Bases consolidadas/documentacao/base_producao/base_producao_empresa_ano.csv",
-                            "previsao2/premissas_vigentes.json"],
+                            "previsao2/premissas_vigentes.json", "previsao2/premissas_novos.json",
+                            "Squad 1/Precursores de projetos/probabilidades_2025.csv.gz", "Squad 1/Precursores de projetos/metricas.json",
+                            "Squad 1/Precursores de projetos/dados/cfem_go.csv.gz", "Squad 2/modello_reale/parameters/project_maturity_weights.csv"],
               nota=("Energia elétrica que a mineração de Goiás puxa da rede (CCEE), com a metalurgia integrada à mina e sem as fábricas de cimento. "
-                    "Não inclui autoprodução (a CMOC gera parte da própria eletricidade) nem projetos novos ou expansões (etapa 2).")),
+                    "Não inclui autoprodução (a CMOC gera parte da própria eletricidade).")),
     premissas=dict(cenarios=P["cenarios"], fontes_premissas=P["premissas_fontes"], regras=P["regras"], grupos=G),
     nivel_a=nivel_a, nivel_b=nivel_b, totais=totais, por_mineral=por_mineral, anos=ANOS, conciliacao_2025=conciliacao,
-    comparacao_previsao1=comparacao)
+    comparacao_previsao1=comparacao, novos=novos, totais_geral=totais_geral)
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 SAIDA.write_text(json.dumps(pacote, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
@@ -298,4 +315,12 @@ for op in nivel_a:
 if comparacao:
     print(f"previsão 1 (referência): 2027 {comparacao['total']['referencia'].get('2027', 0) / 1e6:.2f} TWh, 2040 {comparacao['total']['referencia'].get('2040', 0) / 1e6:.2f} TWh; "
           f"2025 implícito {comparacao['energia_2025_previsao1_mwh'] / 1e6:.2f} TWh")
+ca = novos["cauda"]
+print(f"etapa 2 — cauda: {ca['processos_pontuados']:,} processos pontuados, inícios esperados até 2030 {ca['inicios_ate_2030']:.0f} "
+      f"(somam energia: {ca['por_motivo'].get('soma', {}).get('inicios_ate_2030', 0):.1f}); fatores baixo/alto {ca['fatores']['baixo']} / {ca['fatores']['alto']}")
+for pr in novos["projetos"]:
+    print(f"  {pr['id']:12s} {pr['maturidade']:9s} pesos {pr['pesos']}  plena {pr['energia_plena_mwh'] / 1e3:6.1f} GWh  ML {pr['ml']}")
+for cen in CENARIOS:
+    t = {r["ano"]: r for r in totais_geral[cen]}
+    print(f"{cen:10s} com novos " + "  ".join(f"{a}: {t[a]['energia_mwh'] / 1e6:5.2f} TWh (novos {t[a]['novos_mwh'] / 1e3:5.0f} GWh)" for a in (2030, 2035, 2040)))
 print(f"SALVO: {SAIDA} ({SAIDA.stat().st_size / 1e3:.0f} kB)")
