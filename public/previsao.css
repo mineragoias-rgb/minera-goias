@@ -24,3 +24,6 @@
 #previsao-view .pn-table td b{font-weight:600}
 .pv-nowrap{white-space:nowrap}
 @media(max-width:700px){.pv-toolbar>div,.pv-head>div:last-child{min-width:100%}.pv-toolbar .btn{flex:1}}
+/* Previsão 2: gráficos com o dobro da altura (600 px; 480 px na ficha da operação) */
+#previsao2-view .pv-chart{min-height:600px}
+#previsao2-view #p2-ficha .pv-chart{min-height:480px}

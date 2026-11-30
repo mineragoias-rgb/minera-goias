@@ -41,7 +41,7 @@ function tooltip(){
 /* ---------- charts (inline SVG, one y axis each) ---------- */
 function eixoY(max){const passo=niceStep(max/4),topo=Math.ceil(max/passo)*passo||1,ticks=[];for(let v=0;v<=topo+1e-9;v+=passo)ticks.push(v);return{topo,ticks}}
 function linhas(w,series,o){
- const H=o.altura||300,L=58,R=16,T=14,B=30,xs=[...new Set(series.flatMap(s=>s.pontos.map(p=>p.x)))].sort((a,b)=>a-b);
+ const H=o.altura||600,L=58,R=16,T=14,B=30,xs=[...new Set(series.flatMap(s=>s.pontos.map(p=>p.x)))].sort((a,b)=>a-b);
  const ey=eixoY(Math.max(...series.flatMap(s=>s.pontos.map(p=>p.y)),1e-9)*1.06),x0=xs[0],x1=xs[xs.length-1];
  const X=v=>L+(w-L-R)*(x1===x0?0.5:(v-x0)/(x1-x0)),Y=v=>T+(H-T-B)*(1-v/ey.topo);
  let s=`<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" font-size="${FONT}" role="img" aria-label="${E(o.aria)}">`;
@@ -55,7 +55,7 @@ function linhas(w,series,o){
  for(const v of xs){const lt=o.tipAno(v);if(lt)s+=`<rect x="${X(v)-meia}" y="${T}" width="${meia*2}" height="${H-T-B}" fill="transparent" data-tip="${tip(...lt)}" class="pv-hit"/>`}
  return s+'</svg>'}
 function colunas(w,anosL,segs,o){
- const H=300,L=58,R=12,T=14,B=30,tot=anosL.map(a=>segs.reduce((s,g)=>s+(g.valores[a]||0),0));
+ const H=600,L=58,R=12,T=14,B=30,tot=anosL.map(a=>segs.reduce((s,g)=>s+(g.valores[a]||0),0));
  const ey=eixoY(Math.max(...tot,1e-9)*1.06),Y=v=>T+(H-T-B)*(1-v/ey.topo),passoX=(w-L-R)/anosL.length,bw=Math.max(6,Math.min(34,passoX*.62));
  let s=`<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" font-size="${FONT}" role="img" aria-label="${E(o.aria)}">`;
  for(const v of ey.ticks)s+=`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8eef2"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" fill="#637787">${E(o.fy(v))}</text>`;
@@ -145,9 +145,9 @@ function ficha(){
  const o=d.nivel_a.find(x=>x.id===opSel);el('p2-ficha').hidden=!o;if(!o)return;
  el('p2-ficha-t').textContent=o.nome;el('p2-ficha-s').textContent=o.empresa+' · '+o.minerais.join(', ')+' · '+o.curva;
  const mk=(campo,div,fy)=>CEN.map(c=>({nome:nomeCen(c),cor:COR_CEN[c],largura:c===cenario?3:2,pontos:o.serie[c].map(p=>({x:p.ano,y:p[campo]/div}))}));
- el('p2-ficha-prod').innerHTML=linhas(largura('p2-ficha-prod'),mk('indice',1),{altura:240,aria:t('p2.op.prodT'),fy:v=>fmt(v,2),
+ el('p2-ficha-prod').innerHTML=linhas(largura('p2-ficha-prod'),mk('indice',1),{altura:480,aria:t('p2.op.prodT'),fy:v=>fmt(v,2),
   tipAno:a=>[ano(a),...CEN.map(c=>{const p=serieDe(o,c,a);return `${nomeCen(c)}: ${fmt(p.indice,3)} · ${fmt(p.producao_t,p.producao_t<10?3:0)} t`})]})+legenda(CEN.map(c=>[nomeCen(c),COR_CEN[c]]));
- el('p2-ficha-en').innerHTML=linhas(largura('p2-ficha-en'),mk('energia_mwh',1e3),{altura:240,aria:t('p2.op.enT'),fy:v=>fmt(v,0),
+ el('p2-ficha-en').innerHTML=linhas(largura('p2-ficha-en'),mk('energia_mwh',1e3),{altura:480,aria:t('p2.op.enT'),fy:v=>fmt(v,0),
   tipAno:a=>[ano(a),...CEN.map(c=>`${nomeCen(c)}: ${gwh(serieDe(o,c,a).energia_mwh)} GWh`)]});
  const b=o.base_2025,dl=(k,v)=>`<dt>${E(k)}</dt><dd>${v}</dd>`;
  el('p2-ficha-corpo').innerHTML=`<p>${E(o.justificativa)}</p><dl class="mp-dl">`
