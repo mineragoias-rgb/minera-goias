@@ -245,7 +245,38 @@ function nvCauda(){
   Object.entries(ca.por_grupo_ml).map(([g,x])=>[E(nomeGml(g)),fmt(x.processos),fmt(x.inicios_ate_2028,1),fmt(x.inicios_ate_2030,1)]),[1,2,3]);
  el('p2-nv-top').innerHTML=tabela([t('p2.h.processo'),t('p2.h.substancia'),t('p2.h.municipio'),t('p2.h.p3'),t('p2.h.p5'),t('p2.h.classe')],
   ca.processos_destaque.map(x=>[`<code>${E(x.processo)}</code>`,E(x.substancia),E(x.municipio),pct(x.p3,1),pct(x.p5,1),E(nomeClasse(x.classe))]),[3,4])}
-function desenharNovos(){if(!d.novos)return;nvMetricas();nvGrafico();nvProjetos();nvAcompanhados();nvCauda()}
+const nomeVar=v=>({n_eventos_2a:t('p2.var.n_eventos_2a'),area:t('p2.var.area'),tem_lic_amb:t('p2.var.tem_lic_amb'),idade:t('p2.var.idade'),
+ dist_mina_ativa_km:t('p2.var.dist_mina_ativa_km'),titular_portfolio:t('p2.var.titular_portfolio'),tem_licen_aut:t('p2.var.tem_licen_aut'),
+ tem_guia_req:t('p2.var.tem_guia_req'),tem_edital:t('p2.var.tem_edital'),mun_minas_ativas:t('p2.var.mun_minas_ativas'),tem_concessao:t('p2.var.tem_concessao'),
+ tem_req_licen:t('p2.var.tem_req_licen'),titular_produz:t('p2.var.titular_produz'),tem_inicio_pesq:t('p2.var.tem_inicio_pesq'),
+ anos_desde_inicio_pesq:t('p2.var.anos_desde_inicio_pesq'),anos_desde_req_licen:t('p2.var.anos_desde_req_licen'),mercado_grupo_cresc3a:t('p2.var.mercado_grupo_cresc3a'),
+ titular_pf:t('p2.var.titular_pf'),g_metal_critico:t('p2.var.g_metal_critico'),tem_guia_aut:t('p2.var.tem_guia_aut')}[v]||v);
+function nvLeitura(){
+ const nv=d.novos,A=[2030,2035,2040],ger=(c,a)=>d.totais_geral[c].find(r=>r.ano===a);
+ el('p2-nv-cen').innerHTML=tabela([t('p2.h.cenario'),...A.map(a=>t('p2.h.gwhAno',{a:ano(a)})),t('p2.h.totalCom',{a:ano(2030)}),t('p2.h.totalCom',{a:ano(2040)})],
+  CEN.map(c=>[E(nomeCen(c)),...A.map(a=>gwh(novoDe(c,a).energia_mwh)),twh(ger(c,2030).energia_mwh),twh(ger(c,2040).energia_mwh)]),[1,2,3,4,5])
+  +`<p class="mk-note">${E(t('p2.nv.cenNota',{a:twh(vigDe('referencia',2030).energia_mwh),b:twh(vigDe('referencia',2040).energia_mwh)}))}</p>`;
+ const pico=nv.totais[cenario].reduce((x,y)=>y.energia_mwh>x.energia_mwh?y:x),a=pico.ano;
+ el('p2-nv-origemT').textContent=t('p2.nv.origemT',{a:ano(a),c:nomeCen(cenario),v:gwh(pico.energia_mwh)});
+ const itens=nv.projetos.map(pr=>({v:serieNova(pr,cenario,a).energia_mwh,txt:t('p2.nv.origemProj',{n:pr.nome,v:gwh(serieNova(pr,cenario,a).energia_mwh),w:fmt(pr.pesos[cenario],2),m:nomeMat(pr.maturidade)})}))
+  .filter(x=>x.v>0);
+ const soma=nv.cauda.por_motivo.soma||{inicios_ate_2030:0},ouro=nv.cauda.por_mineral.find(x=>x.mineral==='Ouro');
+ itens.push({v:pico.cauda_mwh,txt:t('p2.nv.origemCauda',{v:gwh(pico.cauda_mwh),n:fmt(soma.inicios_ate_2030,0),o:ouro?gwh(ouro.energia_mwh[cenario]['2030']):'—'})});
+ const fora=nv.projetos.filter(pr=>!(serieNova(pr,cenario,a).energia_mwh>0)).map(pr=>pr.nome);
+ el('p2-nv-origem').innerHTML=itens.sort((x,y)=>y.v-x.v).map(x=>`<li>${E(x.txt)}</li>`).join('')
+  +(fora.length?`<li>${E(t('p2.nv.origemFora',{n:fora.join(', ')}))}</li>`:'')}
+function nvModelo(){
+ const mo=d.novos.cauda.modelo;
+ el('p2-nv-imp').innerHTML=tabela([t('p2.h.variavel'),t('p2.h.quedaAp')],
+  (mo.importancia||[]).map(x=>[`${E(nomeVar(x.variavel))} <code>${E(x.variavel)}</code>`,fmt(x.queda_ap,3)]),[1]);
+ const y3=mo.por_ano_teste||[],y5=mo.por_ano_teste_5_anos||[],anos=[...new Set([...y3,...y5].map(x=>x.t))].sort();
+ const cel=(lista,t_)=>{const x=lista.find(z=>z.t===t_);return x?[fmt(x.previsto,0),fmt(x.observado),pct(x.razao)]:['—','—','—']};
+ el('p2-nv-cal').innerHTML=tabela([t('p2.h.anoT'),t('p2.h.prev3'),t('p2.h.obs3'),t('p2.h.razao3'),t('p2.h.prev5'),t('p2.h.obs5'),t('p2.h.razao5')],
+  anos.map(t_=>[ano(t_),...cel(y3,t_),...cel(y5,t_)]),[1,2,3,4,5,6]);
+ const faixa=l=>{const r=l.map(x=>x.razao).filter(v=>v!=null);return r.length?[pct(Math.min(...r)),pct(Math.max(...r))]:['—','—']};
+ const [a3,b3]=faixa(y3),[a5,b5]=faixa(y5);
+ el('p2-nv-cal').innerHTML+=`<p class="mk-note">${E(t('p2.nv.calNota',{a:a3,b:b3,c:a5,d:b5,f:fmt(d.novos.cauda.fatores.baixo,2),g:fmt(d.novos.cauda.fatores.alto,2)}))}</p>`}
+function desenharNovos(){if(!d.novos)return;nvMetricas();nvLeitura();nvGrafico();nvProjetos();nvAcompanhados();nvCauda();nvModelo()}
 
 /* ---------- sub-tab 4: assumptions ---------- */
 function desenharPremissas(){

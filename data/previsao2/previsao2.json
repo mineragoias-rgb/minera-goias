@@ -9984,6 +9984,44 @@
       "razao": 0.892
      }
     ],
+    "por_ano_teste_5_anos": [
+     {
+      "t": 2015,
+      "previsto": 425.9,
+      "observado": 316,
+      "razao": 0.742
+     },
+     {
+      "t": 2016,
+      "previsto": 438.3,
+      "observado": 314,
+      "razao": 0.716
+     },
+     {
+      "t": 2017,
+      "previsto": 453.3,
+      "observado": 322,
+      "razao": 0.71
+     },
+     {
+      "t": 2018,
+      "previsto": 457.2,
+      "observado": 283,
+      "razao": 0.619
+     },
+     {
+      "t": 2019,
+      "previsto": 457.5,
+      "observado": 278,
+      "razao": 0.608
+     },
+     {
+      "t": 2020,
+      "previsto": 436.6,
+      "observado": 274,
+      "razao": 0.628
+     }
+    ],
     "importancia": [
      {
       "variavel": "n_eventos_2a",

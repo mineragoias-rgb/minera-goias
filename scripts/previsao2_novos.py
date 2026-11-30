@@ -270,7 +270,7 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
         modelo=dict(auc_3_anos=y3["modelo_calibrado"]["auc"], top5_3_anos=y3["modelo_calibrado"]["top5"], ap_3_anos=y3["modelo_calibrado"]["ap"],
                     auc_regra_3_anos=y3["regra_etapa"]["auc"], top5_regra_3_anos=y3["regra_etapa"]["top5"],
                     auc_5_anos=y5["modelo_calibrado"]["auc"], top5_5_anos=y5["modelo_calibrado"]["top5"],
-                    por_ano_teste=y3["por_ano"], importancia=y3.get("importancia", [])[:10], fonte=fontes_todas["PRECURSORES"]),
+                    por_ano_teste=y3["por_ano"], por_ano_teste_5_anos=y5["por_ano"], importancia=y3.get("importancia", [])[:10], fonte=fontes_todas["PRECURSORES"]),
         fatores=fator, processos_pontuados=len(cand),
         inicios_ate_2028=round(sum(c["p3"] for c in cand), 1), inicios_ate_2030=round(sum(c["p5"] for c in cand), 1),
         por_motivo={k: dict(processos=v["processos"], inicios_ate_2028=round(v["ate_2028"], 1), inicios_ate_2030=round(v["ate_2030"], 1)) for k, v in contagem.items()},

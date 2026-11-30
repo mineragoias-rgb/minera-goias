@@ -112,6 +112,12 @@ class Previsao2Tests(unittest.TestCase):
         f = self.d['novos']['cauda']['fatores']
         self.assertLessEqual(f['baixo'], 1.0)
         self.assertGreaterEqual(f['alto'], 1.0)
+        # a faixa vem das razões observados ÷ previstos dos dois modelos, que a aba mostra ano a ano
+        mo = self.d['novos']['cauda']['modelo']
+        razoes = [x['razao'] for k in ('por_ano_teste', 'por_ano_teste_5_anos') for x in mo[k] if x.get('razao')]
+        self.assertAlmostEqual(f['baixo'], min(razoes), places=3)
+        self.assertAlmostEqual(f['alto'], max(razoes), places=3)
+        self.assertTrue(mo['importancia'])
 
     def test_pesos_de_maturidade_do_squad2(self):
         cen = {'baixo': 'conservador', 'referencia': 'referencia', 'alto': 'expansao'}
