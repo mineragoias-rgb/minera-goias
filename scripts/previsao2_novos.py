@@ -23,6 +23,11 @@ COORTES = (2006, 2022)          # entrantes do passado usados como análogos (pr
 ULTIMO_ANO_CFEM = 2025          # 2026 ainda é ano parcial
 MIN_ENTRANTES = 8               # abaixo disso o perfil do mineral usa o do grupo de oferta
 GRUPO_OFERTA = "demais"
+CATEGORIAS = ("provaveis", "possiveis")
+# categoria do projeto novo: possível só o que o Radar chama de POSSÍVEL; expansão, construção, definido e provável são prováveis.
+# Na cauda, a classe do modelo: provável (P em 5 anos ≥ 25%) é provável; possível e baixa são possíveis.
+categoria_mat = lambda m: "possiveis" if m == "POSSÍVEL" else "provaveis"  # noqa: E731
+categoria_ml = lambda classe: "provaveis" if classe == "provável" else "possiveis"  # noqa: E731
 FATIA_GRANDE = 0.10             # entrante que passou de 10% da CFEM de Goiás do mineral é projeto grande: entra pela curadoria, não como análogo
 
 
@@ -124,6 +129,7 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
 
     projetos = []
     curados = {c: [0.0] * len(anos) for c in cenarios}
+    por_cat = {c: {k: [0.0] * len(anos) for k in CATEGORIAS} for c in cenarios}  # curados + cauda, por categoria
     for pr in PN["projetos"]:
         prod = {int(a): float(v) for a, v in pr["producao"]["anos"].items()}
         w = pesos[pr["maturidade"]]
@@ -134,11 +140,12 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
             for i, a in enumerate(anos):
                 e = bruto[a] * w[c] * (eficiencia(c, a) if a > ano0 else 1.0)
                 curados[c][i] += e
+                por_cat[c][categoria_mat(pr["maturidade"])][i] += e
                 pts.append(dict(ano=a, producao=round(prod.get(a, 0.0), 4), energia_mwh=round(e, 1)))
             serie[c] = pts
         projetos.append(dict(
             id=pr["id"], nome=pr["nome"], radar=pr["radar"], empresa=pr["empresa"], cnpj_raiz=pr["cnpj_raiz"], mineral=pr["mineral"],
-            maturidade=pr["maturidade"], pesos=w, unidade=pr["producao"]["unidade"], coproduto=pr.get("coproduto"),
+            maturidade=pr["maturidade"], categoria=categoria_mat(pr["maturidade"]), pesos=w, unidade=pr["producao"]["unidade"], coproduto=pr.get("coproduto"),
             inicio=min(prod), fim=max(prod), capacidade=max(prod.values()), energia_plena_mwh=round(max(bruto.values()), 1),
             energia=coef_texto(pr), justificativa=pr["justificativa"], ml=nota_ml(cnpj=pr["cnpj_raiz"]),
             fontes=[dict(id=f, nome=fontes_todas[f]["nome"], url=fontes_todas[f]["url"]) for f in pr["fontes"]], serie=serie))
@@ -203,6 +210,7 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
                         else "mercado" if c["mineral"] is None or grupo_prev(c["mineral"]) != GRUPO_OFERTA
                         else "sem_coeficiente" if not E25.get(c["mineral"]) else "soma")
     entradas = defaultdict(lambda: defaultdict(float))  # mineral -> ano -> inícios esperados
+    entradas_cat = defaultdict(lambda: defaultdict(float))  # (mineral, categoria) -> ano -> inícios esperados
     contagem = defaultdict(lambda: dict(processos=0, ate_2028=0.0, ate_2030=0.0))
     for c in cand:
         c["motivo"] = motivo(c)
@@ -216,30 +224,39 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
         h1 = 1 - (1 - p3) ** (1 / 3)
         q = (p5 - p3) / (1 - p3)
         h2 = 1 - (1 - q) ** 0.5
-        for j, a in enumerate(range(2026, 2029)):
-            entradas[c["mineral"]][a] += (1 - h1) ** j * h1
-        entradas[c["mineral"]][2029] += (1 - p3) * h2
-        entradas[c["mineral"]][2030] += (1 - p3) * (1 - h2) * h2
+        q_ano = {a: (1 - h1) ** j * h1 for j, a in enumerate(range(2026, 2029))}
+        q_ano[2029] = (1 - p3) * h2
+        q_ano[2030] = (1 - p3) * (1 - h2) * h2
+        for a, v in q_ano.items():
+            entradas[c["mineral"]][a] += v
+            entradas_cat[(c["mineral"], categoria_ml(c["classe"]))][a] += v
 
     # os dois modelos: o de 5 anos previu acima do observado no teste (razão 0,61–0,74), e o cenário baixo leva isso em conta
     razoes = [x["razao"] for a in ("y3", "y5") for x in met[a]["por_ano"] if x.get("razao")]
     fator = dict(baixo=round(min(razoes), 3), referencia=1.0, alto=round(max(razoes), 3))
     cauda_serie = {c: [0.0] * len(anos) for c in cenarios}
+    cauda_cat = {c: {k: [0.0] * len(anos) for k in CATEGORIAS} for c in cenarios}
     cauda_entradas = {c: defaultdict(float) for c in cenarios}
     por_mineral_cauda = []
     for m, ent in sorted(entradas.items(), key=lambda kv: -sum(kv[1].values())):
         fat, origem = perfis.get(m, (perfil_grupo, "grupo"))
         perfil = [f * E25[m] for f in fat]  # MWh de um entrante por ano de vida
-        media_fluxo = mean(ent[a] for a in range(ANOS_ML[0], ANOS_ML[1] + 1))
-        e_m = {}
-        for c in cenarios:
-            fluxo = {a: (ent[a] if a <= ANOS_ML[1] else (0.0 if c == "baixo" else media_fluxo)) * fator[c] for a in anos if a > ano0}
-            for a, n in fluxo.items():
-                cauda_entradas[c][a] += n
-            for i, a in enumerate(anos):
-                e = sum(n * perfil[a - s] for s, n in fluxo.items() if s <= a) * (eficiencia(c, a) if a > ano0 else 1.0)
-                cauda_serie[c][i] += e
-                e_m[(c, a)] = e
+        e_m = defaultdict(float)
+        for cat in CATEGORIAS:
+            ent_c = entradas_cat.get((m, cat))
+            if not ent_c:
+                continue
+            media_fluxo = mean(ent_c[a] for a in range(ANOS_ML[0], ANOS_ML[1] + 1))
+            for c in cenarios:
+                fluxo = {a: (ent_c[a] if a <= ANOS_ML[1] else (0.0 if c == "baixo" else media_fluxo)) * fator[c] for a in anos if a > ano0}
+                for a, n in fluxo.items():
+                    cauda_entradas[c][a] += n
+                for i, a in enumerate(anos):
+                    e = sum(n * perfil[a - s] for s, n in fluxo.items() if s <= a) * (eficiencia(c, a) if a > ano0 else 1.0)
+                    cauda_serie[c][i] += e
+                    cauda_cat[c][cat][i] += e
+                    por_cat[c][cat][i] += e
+                    e_m[(c, a)] += e
         por_mineral_cauda.append(dict(
             mineral=m, processos=sum(1 for c in cand if c["motivo"] == "soma" and c["mineral"] == m),
             inicios_ate_2028=round(sum(ent[a] for a in (2026, 2027, 2028)), 2), inicios_ate_2030=round(sum(ent[a] for a in range(2026, 2031)), 2),
@@ -280,8 +297,10 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
         entradas={c: [dict(ano=a, inicios=round(cauda_entradas[c][a], 2)) for a in anos if a > ano0] for c in cenarios},
         perfil_grupo_fatia=[round(v, 5) for v in perfil_grupo], entrantes_historicos=sum(n_entrantes.values()),
         entrantes_grandes_excluidos=sum(n_grandes.values()), limite_fatia_grande=FATIA_GRANDE,
-        serie={c: [dict(ano=a, energia_mwh=round(v, 1)) for a, v in zip(anos, cauda_serie[c])] for c in cenarios})
+        serie={c: [dict(ano=a, energia_mwh=round(v, 1), provaveis_mwh=round(cauda_cat[c]["provaveis"][i], 1),
+                         possiveis_mwh=round(cauda_cat[c]["possiveis"][i], 1)) for i, (a, v) in enumerate(zip(anos, cauda_serie[c]))] for c in cenarios})
 
     totais = {c: [dict(ano=a, curados_mwh=round(curados[c][i], 1), cauda_mwh=round(cauda_serie[c][i], 1),
+                       provaveis_mwh=round(por_cat[c]["provaveis"][i], 1), possiveis_mwh=round(por_cat[c]["possiveis"][i], 1),
                        energia_mwh=round(curados[c][i] + cauda_serie[c][i], 1)) for i, a in enumerate(anos)] for c in cenarios}
     return dict(regras=PN["regras"], pesos_maturidade=pesos, projetos=projetos, acompanhados=acompanhados, cauda=cauda, totais=totais)

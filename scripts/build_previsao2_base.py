@@ -284,7 +284,8 @@ if prev1:
 # ------------------------------------------------------------------------------------- etapa 2: projetos novos (scripts/previsao2_novos.py)
 PN = json.loads(PREMISSAS_NOVOS.read_text(encoding="utf-8"))
 novos = previsao2_novos.calcular(P, PN, REPO, nivel_a, media, por_mineral, ANOS, eficiencia, CENARIOS, ANO0)
-totais_geral = {c: [dict(ano=v["ano"], vigentes_mwh=v["energia_mwh"], novos_mwh=n["energia_mwh"], curados_mwh=n["curados_mwh"], cauda_mwh=n["cauda_mwh"],
+totais_geral = {c: [dict(ano=v["ano"], vigentes_mwh=v["energia_mwh"], provaveis_mwh=n["provaveis_mwh"], possiveis_mwh=n["possiveis_mwh"],
+                         novos_mwh=n["energia_mwh"], curados_mwh=n["curados_mwh"], cauda_mwh=n["cauda_mwh"],
                          energia_mwh=round(v["energia_mwh"] + n["energia_mwh"], 1)) for v, n in zip(totais[c], novos["totais"][c])] for c in CENARIOS}
 
 pacote = dict(
@@ -322,5 +323,6 @@ for pr in novos["projetos"]:
     print(f"  {pr['id']:12s} {pr['maturidade']:9s} pesos {pr['pesos']}  plena {pr['energia_plena_mwh'] / 1e3:6.1f} GWh  ML {pr['ml']}")
 for cen in CENARIOS:
     t = {r["ano"]: r for r in totais_geral[cen]}
-    print(f"{cen:10s} com novos " + "  ".join(f"{a}: {t[a]['energia_mwh'] / 1e6:5.2f} TWh (novos {t[a]['novos_mwh'] / 1e3:5.0f} GWh)" for a in (2030, 2035, 2040)))
+    print(f"{cen:10s} com novos " + "  ".join(f"{a}: {t[a]['energia_mwh'] / 1e6:5.2f} TWh (prováveis {t[a]['provaveis_mwh'] / 1e3:4.0f} GWh, "
+                                              f"possíveis {t[a]['possiveis_mwh'] / 1e3:4.0f} GWh)" for a in (2030, 2035, 2040)))
 print(f"SALVO: {SAIDA} ({SAIDA.stat().st_size / 1e3:.0f} kB)")

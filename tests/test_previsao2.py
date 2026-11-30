@@ -101,7 +101,15 @@ class Previsao2Tests(unittest.TestCase):
                 self.assertAlmostEqual(n['curados_mwh'], cur, delta=1)
                 self.assertAlmostEqual(n['cauda_mwh'], nv['cauda']['serie'][cen][i]['energia_mwh'], delta=1)
                 self.assertGreaterEqual(n['energia_mwh'], 0)
+                # prováveis + possíveis = novos; vigentes + prováveis + possíveis = total
+                self.assertAlmostEqual(n['provaveis_mwh'] + n['possiveis_mwh'], n['energia_mwh'], delta=1)
+                self.assertAlmostEqual(g['vigentes_mwh'] + g['provaveis_mwh'] + g['possiveis_mwh'], g['energia_mwh'], delta=1)
+                cd = nv['cauda']['serie'][cen][i]
+                self.assertAlmostEqual(cd['provaveis_mwh'] + cd['possiveis_mwh'], cd['energia_mwh'], delta=1)
             self.assertEqual(nv['totais'][cen][0]['energia_mwh'], 0.0)  # 2025 é observado: nada novo
+        cat = {p['id']: p['categoria'] for p in nv['projetos']}
+        self.assertEqual(cat['NOV_SURUCA'], 'possiveis')
+        self.assertEqual({cat[k] for k in ('NOV_SAUVA', 'NOV_CARINA', 'NOV_PILAR')}, {'provaveis'})
 
     def test_novos_cenarios_ordenados(self):
         nv = self.d['novos']['totais']

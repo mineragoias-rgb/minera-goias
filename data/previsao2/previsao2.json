@@ -8546,6 +8546,7 @@
  },
  "novos": {
   "regras": {
+   "categorias": "Prováveis e possíveis: um projeto curado é possível só quando o Radar o classifica como POSSÍVEL (Suruca); expansão, construção, definido e provável contam como prováveis (Saúva, Carina, Pilar). Na cauda, vale a classe do modelo de precursores: provável é P(começar em até 5 anos) ≥ 25%; possível (5% a 25%) e baixa (< 5%) vão para possíveis, porque a soma de muitas chances pequenas também vira energia esperada.",
    "peso_maturidade": "Cada projeto curado entra com o peso da sua maturidade no Radar, por cenário, da tabela do Squad 2 (Squad 2/modello_reale/parameters/project_maturity_weights.csv): EXPANSÃO 0,5 / 1 / 1; PROVÁVEL 0 / 0,5 / 1; POSSÍVEL 0 / 0 / 0,5 (baixo / referência / alto).",
    "energia_dos_curados": "A energia de um projeto curado vem de uma operação vigente parecida, nunca de um número inventado: Saúva pelo coeficiente da própria Chapada por tonelada de cobre; Carina pela reta fixo + variável da Serra Verde (mesma argila iônica, também em Goiás); ouro (Pilar, Suruca) pelo coeficiente médio do ouro em 2025. Sobre isso vale o mesmo ganho de eficiência dos vigentes.",
    "sem_dupla_contagem": "Não somam: (a) expansões já na curva de uma operação vigente (Serra Verde para 6.500 t); (b) projetos de minerais de mercado — calcário e outros insumos agrícolas, agregados, argila, cimento —, porque a curva do grupo no nível B já segue a demanda (área plantada, PIB) e quem entra atende esse crescimento ou substitui quem sai; (c) projetos sem capacidade nem cronograma publicados (leilões do SGB, urânio, terras raras em pesquisa), que ficam listados com a nota do modelo.",
@@ -8599,6 +8600,7 @@
     "cnpj_raiz": "86902053",
     "mineral": "Cobre",
     "maturidade": "EXPANSÃO",
+    "categoria": "provaveis",
     "pesos": {
      "baixo": 0.5,
      "referencia": 1.0,
@@ -8899,6 +8901,7 @@
     "cnpj_raiz": "48057659",
     "mineral": "Monazita e Terras-Raras",
     "maturidade": "PROVÁVEL",
+    "categoria": "provaveis",
     "pesos": {
      "baixo": 0.0,
      "referencia": 0.5,
@@ -9204,6 +9207,7 @@
     "cnpj_raiz": "21823063",
     "mineral": "Ouro",
     "maturidade": "PROVÁVEL",
+    "categoria": "provaveis",
     "pesos": {
      "baixo": 0.0,
      "referencia": 0.5,
@@ -9497,6 +9501,7 @@
     "cnpj_raiz": "86902053",
     "mineral": "Ouro",
     "maturidade": "POSSÍVEL",
+    "categoria": "possiveis",
     "pesos": {
      "baixo": 0.0,
      "referencia": 0.0,
@@ -10954,199 +10959,295 @@
     "baixo": [
      {
       "ano": 2025,
-      "energia_mwh": 0.0
+      "energia_mwh": 0.0,
+      "provaveis_mwh": 0.0,
+      "possiveis_mwh": 0.0
      },
      {
       "ano": 2026,
-      "energia_mwh": 5680.0
+      "energia_mwh": 5680.0,
+      "provaveis_mwh": 1254.8,
+      "possiveis_mwh": 4425.1
      },
      {
       "ano": 2027,
-      "energia_mwh": 10151.5
+      "energia_mwh": 10151.5,
+      "provaveis_mwh": 1960.3,
+      "possiveis_mwh": 8191.1
      },
      {
       "ano": 2028,
-      "energia_mwh": 11569.0
+      "energia_mwh": 11569.0,
+      "provaveis_mwh": 2028.2,
+      "possiveis_mwh": 9540.8
      },
      {
       "ano": 2029,
-      "energia_mwh": 16664.9
+      "energia_mwh": 16664.9,
+      "provaveis_mwh": 2662.6,
+      "possiveis_mwh": 14002.3
      },
      {
       "ano": 2030,
-      "energia_mwh": 19762.0
+      "energia_mwh": 19762.0,
+      "provaveis_mwh": 2883.6,
+      "possiveis_mwh": 16878.3
      },
      {
       "ano": 2031,
-      "energia_mwh": 12823.9
+      "energia_mwh": 12823.9,
+      "provaveis_mwh": 1880.4,
+      "possiveis_mwh": 10943.5
      },
      {
       "ano": 2032,
-      "energia_mwh": 6896.8
+      "energia_mwh": 6896.8,
+      "provaveis_mwh": 1115.3,
+      "possiveis_mwh": 5781.5
      },
      {
       "ano": 2033,
-      "energia_mwh": 4210.6
+      "energia_mwh": 4210.6,
+      "provaveis_mwh": 716.8,
+      "possiveis_mwh": 3493.8
      },
      {
       "ano": 2034,
-      "energia_mwh": 2278.7
+      "energia_mwh": 2278.7,
+      "provaveis_mwh": 449.8,
+      "possiveis_mwh": 1828.9
      },
      {
       "ano": 2035,
-      "energia_mwh": 2212.5
+      "energia_mwh": 2212.5,
+      "provaveis_mwh": 356.7,
+      "possiveis_mwh": 1855.8
      },
      {
       "ano": 2036,
-      "energia_mwh": 1693.0
+      "energia_mwh": 1693.0,
+      "provaveis_mwh": 227.3,
+      "possiveis_mwh": 1465.7
      },
      {
       "ano": 2037,
-      "energia_mwh": 1137.9
+      "energia_mwh": 1137.9,
+      "provaveis_mwh": 134.2,
+      "possiveis_mwh": 1003.7
      },
      {
       "ano": 2038,
-      "energia_mwh": 626.4
+      "energia_mwh": 626.4,
+      "provaveis_mwh": 64.4,
+      "possiveis_mwh": 562.1
      },
      {
       "ano": 2039,
-      "energia_mwh": 115.9
+      "energia_mwh": 115.9,
+      "provaveis_mwh": 11.2,
+      "possiveis_mwh": 104.6
      },
      {
       "ano": 2040,
-      "energia_mwh": 0.0
+      "energia_mwh": 0.0,
+      "provaveis_mwh": 0.0,
+      "possiveis_mwh": 0.0
      }
     ],
     "referencia": [
      {
       "ano": 2025,
-      "energia_mwh": 0.0
+      "energia_mwh": 0.0,
+      "provaveis_mwh": 0.0,
+      "possiveis_mwh": 0.0
      },
      {
       "ano": 2026,
-      "energia_mwh": 9389.4
+      "energia_mwh": 9389.4,
+      "provaveis_mwh": 2074.4,
+      "possiveis_mwh": 7315.1
      },
      {
       "ano": 2027,
-      "energia_mwh": 16866.2
+      "energia_mwh": 16866.2,
+      "provaveis_mwh": 3257.0,
+      "possiveis_mwh": 13609.2
      },
      {
       "ano": 2028,
-      "energia_mwh": 19318.9
+      "energia_mwh": 19318.9,
+      "provaveis_mwh": 3386.9,
+      "possiveis_mwh": 15932.1
      },
      {
       "ano": 2029,
-      "energia_mwh": 27969.5
+      "energia_mwh": 27969.5,
+      "provaveis_mwh": 4468.8,
+      "possiveis_mwh": 23500.7
      },
      {
       "ano": 2030,
-      "energia_mwh": 33335.7
+      "energia_mwh": 33335.7,
+      "provaveis_mwh": 4864.3,
+      "possiveis_mwh": 28471.5
      },
      {
       "ano": 2031,
-      "energia_mwh": 32543.7
+      "energia_mwh": 32543.7,
+      "provaveis_mwh": 4967.6,
+      "possiveis_mwh": 27576.1
      },
      {
       "ano": 2032,
-      "energia_mwh": 32060.4
+      "energia_mwh": 32060.4,
+      "provaveis_mwh": 5200.9,
+      "possiveis_mwh": 26859.5
      },
      {
       "ano": 2033,
-      "energia_mwh": 31245.1
+      "energia_mwh": 31245.1,
+      "provaveis_mwh": 5126.8,
+      "possiveis_mwh": 26118.3
      },
      {
       "ano": 2034,
-      "energia_mwh": 30984.5
+      "energia_mwh": 30984.5,
+      "provaveis_mwh": 5155.4,
+      "possiveis_mwh": 25829.1
      },
      {
       "ano": 2035,
-      "energia_mwh": 31049.2
+      "energia_mwh": 31049.2,
+      "provaveis_mwh": 5022.8,
+      "possiveis_mwh": 26026.4
      },
      {
       "ano": 2036,
-      "energia_mwh": 30788.5
+      "energia_mwh": 30788.5,
+      "provaveis_mwh": 4909.9,
+      "possiveis_mwh": 25878.6
      },
      {
       "ano": 2037,
-      "energia_mwh": 30607.9
+      "energia_mwh": 30607.9,
+      "provaveis_mwh": 4894.0,
+      "possiveis_mwh": 25713.9
      },
      {
       "ano": 2038,
-      "energia_mwh": 30227.7
+      "energia_mwh": 30227.7,
+      "provaveis_mwh": 4869.3,
+      "possiveis_mwh": 25358.4
      },
      {
       "ano": 2039,
-      "energia_mwh": 29810.4
+      "energia_mwh": 29810.4,
+      "provaveis_mwh": 4867.3,
+      "possiveis_mwh": 24943.1
      },
      {
       "ano": 2040,
-      "energia_mwh": 29510.8
+      "energia_mwh": 29510.8,
+      "provaveis_mwh": 4834.9,
+      "possiveis_mwh": 24675.9
      }
     ],
     "alto": [
      {
       "ano": 2025,
-      "energia_mwh": 0.0
+      "energia_mwh": 0.0,
+      "provaveis_mwh": 0.0,
+      "possiveis_mwh": 0.0
      },
      {
       "ano": 2026,
-      "energia_mwh": 9484.0
+      "energia_mwh": 9484.0,
+      "provaveis_mwh": 2095.2,
+      "possiveis_mwh": 7388.8
      },
      {
       "ano": 2027,
-      "energia_mwh": 17122.0
+      "energia_mwh": 17122.0,
+      "provaveis_mwh": 3306.4,
+      "possiveis_mwh": 13815.6
      },
      {
       "ano": 2028,
-      "energia_mwh": 19710.9
+      "energia_mwh": 19710.9,
+      "provaveis_mwh": 3455.6,
+      "possiveis_mwh": 16255.3
      },
      {
       "ano": 2029,
-      "energia_mwh": 28681.0
+      "energia_mwh": 28681.0,
+      "provaveis_mwh": 4582.5,
+      "possiveis_mwh": 24098.5
      },
      {
       "ano": 2030,
-      "energia_mwh": 34356.1
+      "energia_mwh": 34356.1,
+      "provaveis_mwh": 5013.2,
+      "possiveis_mwh": 29343.0
      },
      {
       "ano": 2031,
-      "energia_mwh": 33709.1
+      "energia_mwh": 33709.1,
+      "provaveis_mwh": 5145.5,
+      "possiveis_mwh": 28563.6
      },
      {
       "ano": 2032,
-      "energia_mwh": 33376.0
+      "energia_mwh": 33376.0,
+      "provaveis_mwh": 5414.3,
+      "possiveis_mwh": 27961.7
      },
      {
       "ano": 2033,
-      "energia_mwh": 32691.4
+      "energia_mwh": 32691.4,
+      "provaveis_mwh": 5364.1,
+      "possiveis_mwh": 27327.2
      },
      {
       "ano": 2034,
-      "energia_mwh": 32582.3
+      "energia_mwh": 32582.3,
+      "provaveis_mwh": 5421.3,
+      "possiveis_mwh": 27161.1
      },
      {
       "ano": 2035,
-      "energia_mwh": 32815.1
+      "energia_mwh": 32815.1,
+      "provaveis_mwh": 5308.5,
+      "possiveis_mwh": 27506.6
      },
      {
       "ano": 2036,
-      "energia_mwh": 32703.8
+      "energia_mwh": 32703.8,
+      "provaveis_mwh": 5215.3,
+      "possiveis_mwh": 27488.4
      },
      {
       "ano": 2037,
-      "energia_mwh": 32675.9
+      "energia_mwh": 32675.9,
+      "provaveis_mwh": 5224.7,
+      "possiveis_mwh": 27451.3
      },
      {
       "ano": 2038,
-      "energia_mwh": 32432.9
+      "energia_mwh": 32432.9,
+      "provaveis_mwh": 5224.5,
+      "possiveis_mwh": 27208.3
      },
      {
       "ano": 2039,
-      "energia_mwh": 32146.5
+      "energia_mwh": 32146.5,
+      "provaveis_mwh": 5248.7,
+      "possiveis_mwh": 26897.8
      },
      {
       "ano": 2040,
-      "energia_mwh": 31984.0
+      "energia_mwh": 31984.0,
+      "provaveis_mwh": 5240.1,
+      "possiveis_mwh": 26743.9
      }
     ]
    }
@@ -11157,96 +11258,128 @@
      "ano": 2025,
      "curados_mwh": 0.0,
      "cauda_mwh": 0.0,
+     "provaveis_mwh": 0.0,
+     "possiveis_mwh": 0.0,
      "energia_mwh": 0.0
     },
     {
      "ano": 2026,
      "curados_mwh": 0.0,
      "cauda_mwh": 5680.0,
+     "provaveis_mwh": 1254.8,
+     "possiveis_mwh": 4425.1,
      "energia_mwh": 5680.0
     },
     {
      "ano": 2027,
      "curados_mwh": 0.0,
      "cauda_mwh": 10151.5,
+     "provaveis_mwh": 1960.3,
+     "possiveis_mwh": 8191.1,
      "energia_mwh": 10151.5
     },
     {
      "ano": 2028,
      "curados_mwh": 0.0,
      "cauda_mwh": 11569.0,
+     "provaveis_mwh": 2028.2,
+     "possiveis_mwh": 9540.8,
      "energia_mwh": 11569.0
     },
     {
      "ano": 2029,
      "curados_mwh": 57474.4,
      "cauda_mwh": 16664.9,
+     "provaveis_mwh": 60137.0,
+     "possiveis_mwh": 14002.3,
      "energia_mwh": 74139.3
     },
     {
      "ano": 2030,
      "curados_mwh": 56669.8,
      "cauda_mwh": 19762.0,
+     "provaveis_mwh": 59553.4,
+     "possiveis_mwh": 16878.3,
      "energia_mwh": 76431.7
     },
     {
      "ano": 2031,
      "curados_mwh": 55876.4,
      "cauda_mwh": 12823.9,
+     "provaveis_mwh": 57756.8,
+     "possiveis_mwh": 10943.5,
      "energia_mwh": 68700.3
     },
     {
      "ano": 2032,
      "curados_mwh": 55094.1,
      "cauda_mwh": 6896.8,
+     "provaveis_mwh": 56209.4,
+     "possiveis_mwh": 5781.5,
      "energia_mwh": 61990.9
     },
     {
      "ano": 2033,
      "curados_mwh": 0.0,
      "cauda_mwh": 4210.6,
+     "provaveis_mwh": 716.8,
+     "possiveis_mwh": 3493.8,
      "energia_mwh": 4210.6
     },
     {
      "ano": 2034,
      "curados_mwh": 0.0,
      "cauda_mwh": 2278.7,
+     "provaveis_mwh": 449.8,
+     "possiveis_mwh": 1828.9,
      "energia_mwh": 2278.7
     },
     {
      "ano": 2035,
      "curados_mwh": 0.0,
      "cauda_mwh": 2212.5,
+     "provaveis_mwh": 356.7,
+     "possiveis_mwh": 1855.8,
      "energia_mwh": 2212.5
     },
     {
      "ano": 2036,
      "curados_mwh": 0.0,
      "cauda_mwh": 1693.0,
+     "provaveis_mwh": 227.3,
+     "possiveis_mwh": 1465.7,
      "energia_mwh": 1693.0
     },
     {
      "ano": 2037,
      "curados_mwh": 0.0,
      "cauda_mwh": 1137.9,
+     "provaveis_mwh": 134.2,
+     "possiveis_mwh": 1003.7,
      "energia_mwh": 1137.9
     },
     {
      "ano": 2038,
      "curados_mwh": 0.0,
      "cauda_mwh": 626.4,
+     "provaveis_mwh": 64.4,
+     "possiveis_mwh": 562.1,
      "energia_mwh": 626.4
     },
     {
      "ano": 2039,
      "curados_mwh": 0.0,
      "cauda_mwh": 115.9,
+     "provaveis_mwh": 11.2,
+     "possiveis_mwh": 104.6,
      "energia_mwh": 115.9
     },
     {
      "ano": 2040,
      "curados_mwh": 0.0,
      "cauda_mwh": 0.0,
+     "provaveis_mwh": 0.0,
+     "possiveis_mwh": 0.0,
      "energia_mwh": 0.0
     }
    ],
@@ -11255,96 +11388,128 @@
      "ano": 2025,
      "curados_mwh": 0.0,
      "cauda_mwh": 0.0,
+     "provaveis_mwh": 0.0,
+     "possiveis_mwh": 0.0,
      "energia_mwh": 0.0
     },
     {
      "ano": 2026,
      "curados_mwh": 0.0,
      "cauda_mwh": 9389.4,
+     "provaveis_mwh": 2074.4,
+     "possiveis_mwh": 7315.1,
      "energia_mwh": 9389.4
     },
     {
      "ano": 2027,
      "curados_mwh": 18645.2,
      "cauda_mwh": 16866.2,
+     "provaveis_mwh": 21902.2,
+     "possiveis_mwh": 13609.2,
      "energia_mwh": 35511.4
     },
     {
      "ano": 2028,
      "curados_mwh": 36951.8,
      "cauda_mwh": 19318.9,
+     "provaveis_mwh": 40338.7,
+     "possiveis_mwh": 15932.1,
      "energia_mwh": 56270.7
     },
     {
      "ano": 2029,
      "curados_mwh": 165864.4,
      "cauda_mwh": 27969.5,
+     "provaveis_mwh": 170333.2,
+     "possiveis_mwh": 23500.7,
      "energia_mwh": 193834.0
     },
     {
      "ano": 2030,
      "curados_mwh": 174452.8,
      "cauda_mwh": 33335.7,
+     "provaveis_mwh": 179317.1,
+     "possiveis_mwh": 28471.5,
      "energia_mwh": 207788.5
     },
     {
      "ano": 2031,
      "curados_mwh": 172882.7,
      "cauda_mwh": 32543.7,
+     "provaveis_mwh": 177850.3,
+     "possiveis_mwh": 27576.1,
      "energia_mwh": 205426.4
     },
     {
      "ano": 2032,
      "curados_mwh": 171326.8,
      "cauda_mwh": 32060.4,
+     "provaveis_mwh": 176527.6,
+     "possiveis_mwh": 26859.5,
      "energia_mwh": 203387.2
     },
     {
      "ano": 2033,
      "curados_mwh": 56652.7,
      "cauda_mwh": 31245.1,
+     "provaveis_mwh": 61779.5,
+     "possiveis_mwh": 26118.3,
      "energia_mwh": 87897.8
     },
     {
      "ano": 2034,
      "curados_mwh": 56142.8,
      "cauda_mwh": 30984.5,
+     "provaveis_mwh": 61298.2,
+     "possiveis_mwh": 25829.1,
      "energia_mwh": 87127.3
     },
     {
      "ano": 2035,
      "curados_mwh": 55637.5,
      "cauda_mwh": 31049.2,
+     "provaveis_mwh": 60660.3,
+     "possiveis_mwh": 26026.4,
      "energia_mwh": 86686.7
     },
     {
      "ano": 2036,
      "curados_mwh": 55136.8,
      "cauda_mwh": 30788.5,
+     "provaveis_mwh": 60046.7,
+     "possiveis_mwh": 25878.6,
      "energia_mwh": 85925.3
     },
     {
      "ano": 2037,
      "curados_mwh": 20576.3,
      "cauda_mwh": 30607.9,
+     "provaveis_mwh": 25470.3,
+     "possiveis_mwh": 25713.9,
      "energia_mwh": 51184.2
     },
     {
      "ano": 2038,
      "curados_mwh": 20391.1,
      "cauda_mwh": 30227.7,
+     "provaveis_mwh": 25260.4,
+     "possiveis_mwh": 25358.4,
      "energia_mwh": 50618.8
     },
     {
      "ano": 2039,
      "curados_mwh": 20207.6,
      "cauda_mwh": 29810.4,
+     "provaveis_mwh": 25074.9,
+     "possiveis_mwh": 24943.1,
      "energia_mwh": 50018.0
     },
     {
      "ano": 2040,
      "curados_mwh": 20025.7,
      "cauda_mwh": 29510.8,
+     "provaveis_mwh": 24860.6,
+     "possiveis_mwh": 24675.9,
      "energia_mwh": 49536.6
     }
    ],
@@ -11353,96 +11518,128 @@
      "ano": 2025,
      "curados_mwh": 0.0,
      "cauda_mwh": 0.0,
+     "provaveis_mwh": 0.0,
+     "possiveis_mwh": 0.0,
      "energia_mwh": 0.0
     },
     {
      "ano": 2026,
      "curados_mwh": 0.0,
      "cauda_mwh": 9484.0,
+     "provaveis_mwh": 2095.2,
+     "possiveis_mwh": 7388.8,
      "energia_mwh": 9484.0
     },
     {
      "ano": 2027,
      "curados_mwh": 37667.6,
      "cauda_mwh": 17122.0,
+     "provaveis_mwh": 40974.0,
+     "possiveis_mwh": 13815.6,
      "energia_mwh": 54789.7
     },
     {
      "ano": 2028,
      "curados_mwh": 75027.9,
      "cauda_mwh": 19710.9,
+     "provaveis_mwh": 78483.5,
+     "possiveis_mwh": 16255.3,
      "energia_mwh": 94738.8
     },
     {
      "ano": 2029,
      "curados_mwh": 218791.1,
      "cauda_mwh": 28681.0,
+     "provaveis_mwh": 223373.5,
+     "possiveis_mwh": 24098.5,
      "energia_mwh": 247472.0
     },
     {
      "ano": 2030,
      "curados_mwh": 238592.0,
      "cauda_mwh": 34356.1,
+     "provaveis_mwh": 243605.1,
+     "possiveis_mwh": 29343.0,
      "energia_mwh": 272948.1
     },
     {
      "ano": 2031,
      "curados_mwh": 237637.6,
      "cauda_mwh": 33709.1,
+     "provaveis_mwh": 242783.1,
+     "possiveis_mwh": 28563.6,
      "energia_mwh": 271346.7
     },
     {
      "ano": 2032,
      "curados_mwh": 236687.1,
      "cauda_mwh": 33376.0,
+     "provaveis_mwh": 242101.3,
+     "possiveis_mwh": 27961.7,
      "energia_mwh": 270063.1
     },
     {
      "ano": 2033,
      "curados_mwh": 163924.6,
      "cauda_mwh": 32691.4,
+     "provaveis_mwh": 123324.4,
+     "possiveis_mwh": 73291.5,
      "energia_mwh": 196615.9
     },
     {
      "ano": 2034,
      "curados_mwh": 163268.9,
      "cauda_mwh": 32582.3,
+     "provaveis_mwh": 122909.7,
+     "possiveis_mwh": 72941.5,
      "energia_mwh": 195851.2
     },
     {
      "ano": 2035,
      "curados_mwh": 162615.8,
      "cauda_mwh": 32815.1,
+     "provaveis_mwh": 122327.0,
+     "possiveis_mwh": 73103.9,
      "energia_mwh": 195430.9
     },
     {
      "ano": 2036,
      "curados_mwh": 161965.3,
      "cauda_mwh": 32703.8,
+     "provaveis_mwh": 121765.7,
+     "possiveis_mwh": 72903.3,
      "energia_mwh": 194669.1
     },
     {
      "ano": 2037,
      "curados_mwh": 88947.8,
      "cauda_mwh": 32675.9,
+     "provaveis_mwh": 48939.2,
+     "possiveis_mwh": 72684.5,
      "energia_mwh": 121623.7
     },
     {
      "ano": 2038,
      "curados_mwh": 43539.7,
      "cauda_mwh": 32432.9,
+     "provaveis_mwh": 48764.2,
+     "possiveis_mwh": 27208.3,
      "energia_mwh": 75972.5
     },
     {
      "ano": 2039,
      "curados_mwh": 43365.5,
      "cauda_mwh": 32146.5,
+     "provaveis_mwh": 48614.2,
+     "possiveis_mwh": 26897.8,
      "energia_mwh": 75512.0
     },
     {
      "ano": 2040,
      "curados_mwh": 43192.1,
      "cauda_mwh": 31984.0,
+     "provaveis_mwh": 48432.1,
+     "possiveis_mwh": 26743.9,
      "energia_mwh": 75176.0
     }
    ]
@@ -11453,6 +11650,8 @@
    {
     "ano": 2025,
     "vigentes_mwh": 3000217.0,
+    "provaveis_mwh": 0.0,
+    "possiveis_mwh": 0.0,
     "novos_mwh": 0.0,
     "curados_mwh": 0.0,
     "cauda_mwh": 0.0,
@@ -11461,6 +11660,8 @@
    {
     "ano": 2026,
     "vigentes_mwh": 2950045.0,
+    "provaveis_mwh": 1254.8,
+    "possiveis_mwh": 4425.1,
     "novos_mwh": 5680.0,
     "curados_mwh": 0.0,
     "cauda_mwh": 5680.0,
@@ -11469,6 +11670,8 @@
    {
     "ano": 2027,
     "vigentes_mwh": 2898047.5,
+    "provaveis_mwh": 1960.3,
+    "possiveis_mwh": 8191.1,
     "novos_mwh": 10151.5,
     "curados_mwh": 0.0,
     "cauda_mwh": 10151.5,
@@ -11477,6 +11680,8 @@
    {
     "ano": 2028,
     "vigentes_mwh": 2870613.3,
+    "provaveis_mwh": 2028.2,
+    "possiveis_mwh": 9540.8,
     "novos_mwh": 11569.0,
     "curados_mwh": 0.0,
     "cauda_mwh": 11569.0,
@@ -11485,6 +11690,8 @@
    {
     "ano": 2029,
     "vigentes_mwh": 2843397.7,
+    "provaveis_mwh": 60137.0,
+    "possiveis_mwh": 14002.3,
     "novos_mwh": 74139.3,
     "curados_mwh": 57474.4,
     "cauda_mwh": 16664.9,
@@ -11493,6 +11700,8 @@
    {
     "ano": 2030,
     "vigentes_mwh": 2805174.6,
+    "provaveis_mwh": 59553.4,
+    "possiveis_mwh": 16878.3,
     "novos_mwh": 76431.7,
     "curados_mwh": 56669.8,
     "cauda_mwh": 19762.0,
@@ -11501,6 +11710,8 @@
    {
     "ano": 2031,
     "vigentes_mwh": 2438797.0,
+    "provaveis_mwh": 57756.8,
+    "possiveis_mwh": 10943.5,
     "novos_mwh": 68700.3,
     "curados_mwh": 55876.4,
     "cauda_mwh": 12823.9,
@@ -11509,6 +11720,8 @@
    {
     "ano": 2032,
     "vigentes_mwh": 2406230.5,
+    "provaveis_mwh": 56209.4,
+    "possiveis_mwh": 5781.5,
     "novos_mwh": 61990.9,
     "curados_mwh": 55094.1,
     "cauda_mwh": 6896.8,
@@ -11517,6 +11730,8 @@
    {
     "ano": 2033,
     "vigentes_mwh": 2277990.3,
+    "provaveis_mwh": 716.8,
+    "possiveis_mwh": 3493.8,
     "novos_mwh": 4210.6,
     "curados_mwh": 0.0,
     "cauda_mwh": 4210.6,
@@ -11525,6 +11740,8 @@
    {
     "ano": 2034,
     "vigentes_mwh": 2247667.5,
+    "provaveis_mwh": 449.8,
+    "possiveis_mwh": 1828.9,
     "novos_mwh": 2278.7,
     "curados_mwh": 0.0,
     "cauda_mwh": 2278.7,
@@ -11533,6 +11750,8 @@
    {
     "ano": 2035,
     "vigentes_mwh": 2096323.4,
+    "provaveis_mwh": 356.7,
+    "possiveis_mwh": 1855.8,
     "novos_mwh": 2212.5,
     "curados_mwh": 0.0,
     "cauda_mwh": 2212.5,
@@ -11541,6 +11760,8 @@
    {
     "ano": 2036,
     "vigentes_mwh": 2059462.8,
+    "provaveis_mwh": 227.3,
+    "possiveis_mwh": 1465.7,
     "novos_mwh": 1693.0,
     "curados_mwh": 0.0,
     "cauda_mwh": 1693.0,
@@ -11549,6 +11770,8 @@
    {
     "ano": 2037,
     "vigentes_mwh": 2009152.8,
+    "provaveis_mwh": 134.2,
+    "possiveis_mwh": 1003.7,
     "novos_mwh": 1137.9,
     "curados_mwh": 0.0,
     "cauda_mwh": 1137.9,
@@ -11557,6 +11780,8 @@
    {
     "ano": 2038,
     "vigentes_mwh": 1959866.4,
+    "provaveis_mwh": 64.4,
+    "possiveis_mwh": 562.1,
     "novos_mwh": 626.4,
     "curados_mwh": 0.0,
     "cauda_mwh": 626.4,
@@ -11565,6 +11790,8 @@
    {
     "ano": 2039,
     "vigentes_mwh": 1911583.9,
+    "provaveis_mwh": 11.2,
+    "possiveis_mwh": 104.6,
     "novos_mwh": 115.9,
     "curados_mwh": 0.0,
     "cauda_mwh": 115.9,
@@ -11573,6 +11800,8 @@
    {
     "ano": 2040,
     "vigentes_mwh": 1864287.6,
+    "provaveis_mwh": 0.0,
+    "possiveis_mwh": 0.0,
     "novos_mwh": 0.0,
     "curados_mwh": 0.0,
     "cauda_mwh": 0.0,
@@ -11583,6 +11812,8 @@
    {
     "ano": 2025,
     "vigentes_mwh": 3000217.0,
+    "provaveis_mwh": 0.0,
+    "possiveis_mwh": 0.0,
     "novos_mwh": 0.0,
     "curados_mwh": 0.0,
     "cauda_mwh": 0.0,
@@ -11591,6 +11822,8 @@
    {
     "ano": 2026,
     "vigentes_mwh": 2996062.9,
+    "provaveis_mwh": 2074.4,
+    "possiveis_mwh": 7315.1,
     "novos_mwh": 9389.4,
     "curados_mwh": 0.0,
     "cauda_mwh": 9389.4,
@@ -11599,6 +11832,8 @@
    {
     "ano": 2027,
     "vigentes_mwh": 2975599.4,
+    "provaveis_mwh": 21902.2,
+    "possiveis_mwh": 13609.2,
     "novos_mwh": 35511.4,
     "curados_mwh": 18645.2,
     "cauda_mwh": 16866.2,
@@ -11607,6 +11842,8 @@
    {
     "ano": 2028,
     "vigentes_mwh": 2987044.1,
+    "provaveis_mwh": 40338.7,
+    "possiveis_mwh": 15932.1,
     "novos_mwh": 56270.7,
     "curados_mwh": 36951.8,
     "cauda_mwh": 19318.9,
@@ -11615,6 +11852,8 @@
    {
     "ano": 2029,
     "vigentes_mwh": 2963212.6,
+    "provaveis_mwh": 170333.2,
+    "possiveis_mwh": 23500.7,
     "novos_mwh": 193834.0,
     "curados_mwh": 165864.4,
     "cauda_mwh": 27969.5,
@@ -11623,6 +11862,8 @@
    {
     "ano": 2030,
     "vigentes_mwh": 2939628.8,
+    "provaveis_mwh": 179317.1,
+    "possiveis_mwh": 28471.5,
     "novos_mwh": 207788.5,
     "curados_mwh": 174452.8,
     "cauda_mwh": 33335.7,
@@ -11631,6 +11872,8 @@
    {
     "ano": 2031,
     "vigentes_mwh": 2916291.1,
+    "provaveis_mwh": 177850.3,
+    "possiveis_mwh": 27576.1,
     "novos_mwh": 205426.4,
     "curados_mwh": 172882.7,
     "cauda_mwh": 32543.7,
@@ -11639,6 +11882,8 @@
    {
     "ano": 2032,
     "vigentes_mwh": 2893197.8,
+    "provaveis_mwh": 176527.6,
+    "possiveis_mwh": 26859.5,
     "novos_mwh": 203387.2,
     "curados_mwh": 171326.8,
     "cauda_mwh": 32060.4,
@@ -11647,6 +11892,8 @@
    {
     "ano": 2033,
     "vigentes_mwh": 2870346.7,
+    "provaveis_mwh": 61779.5,
+    "possiveis_mwh": 26118.3,
     "novos_mwh": 87897.8,
     "curados_mwh": 56652.7,
     "cauda_mwh": 31245.1,
@@ -11655,6 +11902,8 @@
    {
     "ano": 2034,
     "vigentes_mwh": 2847736.8,
+    "provaveis_mwh": 61298.2,
+    "possiveis_mwh": 25829.1,
     "novos_mwh": 87127.3,
     "curados_mwh": 56142.8,
     "cauda_mwh": 30984.5,
@@ -11663,6 +11912,8 @@
    {
     "ano": 2035,
     "vigentes_mwh": 2825366.1,
+    "provaveis_mwh": 60660.3,
+    "possiveis_mwh": 26026.4,
     "novos_mwh": 86686.7,
     "curados_mwh": 55637.5,
     "cauda_mwh": 31049.2,
@@ -11671,6 +11922,8 @@
    {
     "ano": 2036,
     "vigentes_mwh": 2748350.6,
+    "provaveis_mwh": 60046.7,
+    "possiveis_mwh": 25878.6,
     "novos_mwh": 85925.3,
     "curados_mwh": 55136.8,
     "cauda_mwh": 30788.5,
@@ -11679,6 +11932,8 @@
    {
     "ano": 2037,
     "vigentes_mwh": 2649483.7,
+    "provaveis_mwh": 25470.3,
+    "possiveis_mwh": 25713.9,
     "novos_mwh": 51184.2,
     "curados_mwh": 20576.3,
     "cauda_mwh": 30607.9,
@@ -11687,6 +11942,8 @@
    {
     "ano": 2038,
     "vigentes_mwh": 2629006.7,
+    "provaveis_mwh": 25260.4,
+    "possiveis_mwh": 25358.4,
     "novos_mwh": 50618.8,
     "curados_mwh": 20391.1,
     "cauda_mwh": 30227.7,
@@ -11695,6 +11952,8 @@
    {
     "ano": 2039,
     "vigentes_mwh": 2608752.0,
+    "provaveis_mwh": 25074.9,
+    "possiveis_mwh": 24943.1,
     "novos_mwh": 50018.0,
     "curados_mwh": 20207.6,
     "cauda_mwh": 29810.4,
@@ -11703,6 +11962,8 @@
    {
     "ano": 2040,
     "vigentes_mwh": 2588717.7,
+    "provaveis_mwh": 24860.6,
+    "possiveis_mwh": 24675.9,
     "novos_mwh": 49536.6,
     "curados_mwh": 20025.7,
     "cauda_mwh": 29510.8,
@@ -11713,6 +11974,8 @@
    {
     "ano": 2025,
     "vigentes_mwh": 3000217.0,
+    "provaveis_mwh": 0.0,
+    "possiveis_mwh": 0.0,
     "novos_mwh": 0.0,
     "curados_mwh": 0.0,
     "cauda_mwh": 0.0,
@@ -11721,6 +11984,8 @@
    {
     "ano": 2026,
     "vigentes_mwh": 3042400.2,
+    "provaveis_mwh": 2095.2,
+    "possiveis_mwh": 7388.8,
     "novos_mwh": 9484.0,
     "curados_mwh": 0.0,
     "cauda_mwh": 9484.0,
@@ -11729,6 +11994,8 @@
    {
     "ano": 2027,
     "vigentes_mwh": 3085715.4,
+    "provaveis_mwh": 40974.0,
+    "possiveis_mwh": 13815.6,
     "novos_mwh": 54789.7,
     "curados_mwh": 37667.6,
     "cauda_mwh": 17122.0,
@@ -11737,6 +12004,8 @@
    {
     "ano": 2028,
     "vigentes_mwh": 3083314.3,
+    "provaveis_mwh": 78483.5,
+    "possiveis_mwh": 16255.3,
     "novos_mwh": 94738.8,
     "curados_mwh": 75027.9,
     "cauda_mwh": 19710.9,
@@ -11745,6 +12014,8 @@
    {
     "ano": 2029,
     "vigentes_mwh": 3075628.5,
+    "provaveis_mwh": 223373.5,
+    "possiveis_mwh": 24098.5,
     "novos_mwh": 247472.0,
     "curados_mwh": 218791.1,
     "cauda_mwh": 28681.0,
@@ -11753,6 +12024,8 @@
    {
     "ano": 2030,
     "vigentes_mwh": 3068087.8,
+    "provaveis_mwh": 243605.1,
+    "possiveis_mwh": 29343.0,
     "novos_mwh": 272948.1,
     "curados_mwh": 238592.0,
     "cauda_mwh": 34356.1,
@@ -11761,6 +12034,8 @@
    {
     "ano": 2031,
     "vigentes_mwh": 3060694.5,
+    "provaveis_mwh": 242783.1,
+    "possiveis_mwh": 28563.6,
     "novos_mwh": 271346.7,
     "curados_mwh": 237637.6,
     "cauda_mwh": 33709.1,
@@ -11769,6 +12044,8 @@
    {
     "ano": 2032,
     "vigentes_mwh": 3053451.2,
+    "provaveis_mwh": 242101.3,
+    "possiveis_mwh": 27961.7,
     "novos_mwh": 270063.1,
     "curados_mwh": 236687.1,
     "cauda_mwh": 33376.0,
@@ -11777,6 +12054,8 @@
    {
     "ano": 2033,
     "vigentes_mwh": 3046360.1,
+    "provaveis_mwh": 123324.4,
+    "possiveis_mwh": 73291.5,
     "novos_mwh": 196615.9,
     "curados_mwh": 163924.6,
     "cauda_mwh": 32691.4,
@@ -11785,6 +12064,8 @@
    {
     "ano": 2034,
     "vigentes_mwh": 3039424.4,
+    "provaveis_mwh": 122909.7,
+    "possiveis_mwh": 72941.5,
     "novos_mwh": 195851.2,
     "curados_mwh": 163268.9,
     "cauda_mwh": 32582.3,
@@ -11793,6 +12074,8 @@
    {
     "ano": 2035,
     "vigentes_mwh": 3032646.7,
+    "provaveis_mwh": 122327.0,
+    "possiveis_mwh": 73103.9,
     "novos_mwh": 195430.9,
     "curados_mwh": 162615.8,
     "cauda_mwh": 32815.1,
@@ -11801,6 +12084,8 @@
    {
     "ano": 2036,
     "vigentes_mwh": 3026030.0,
+    "provaveis_mwh": 121765.7,
+    "possiveis_mwh": 72903.3,
     "novos_mwh": 194669.1,
     "curados_mwh": 161965.3,
     "cauda_mwh": 32703.8,
@@ -11809,6 +12094,8 @@
    {
     "ano": 2037,
     "vigentes_mwh": 3019576.6,
+    "provaveis_mwh": 48939.2,
+    "possiveis_mwh": 72684.5,
     "novos_mwh": 121623.7,
     "curados_mwh": 88947.8,
     "cauda_mwh": 32675.9,
@@ -11817,6 +12104,8 @@
    {
     "ano": 2038,
     "vigentes_mwh": 3013289.9,
+    "provaveis_mwh": 48764.2,
+    "possiveis_mwh": 27208.3,
     "novos_mwh": 75972.5,
     "curados_mwh": 43539.7,
     "cauda_mwh": 32432.9,
@@ -11825,6 +12114,8 @@
    {
     "ano": 2039,
     "vigentes_mwh": 3007173.0,
+    "provaveis_mwh": 48614.2,
+    "possiveis_mwh": 26897.8,
     "novos_mwh": 75512.0,
     "curados_mwh": 43365.5,
     "cauda_mwh": 32146.5,
@@ -11833,6 +12124,8 @@
    {
     "ano": 2040,
     "vigentes_mwh": 3001228.9,
+    "provaveis_mwh": 48432.1,
+    "possiveis_mwh": 26743.9,
     "novos_mwh": 75176.0,
     "curados_mwh": 43192.1,
     "cauda_mwh": 31984.0,
