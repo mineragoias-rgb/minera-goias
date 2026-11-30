@@ -221,3 +221,7 @@ div.rd-card-destaque{cursor:default}div.rd-card-destaque:hover{border-color:tran
 /* Os limites da base são texto corrido dentro de um painel: sem largura máxima, a linha fica longa demais para ler. */
 #cx-limites .mk-note{max-width:78ch}
 #cx-limites .mk-bullets li{max-width:78ch}
+
+/* --- Atalho para a página de Relatórios (abas Previsão) --- */
+.rl-atalho{display:flex;flex-direction:column;align-items:flex-end;gap:10px}
+.rl-atalho .btn{padding:8px 14px;white-space:nowrap}
