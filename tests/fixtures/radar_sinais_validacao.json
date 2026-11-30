@@ -1,0 +1,1179 @@
+{
+ "descricao": "Amostra de validação: 80 manchetes novas (60 regionais e 20 de fora de Goiás), sem repetir a primeira amostra, sorteadas das notícias de 01/12/2025 a 19/11/2026 e marcadas à mão em 19/11/2026 pelo mesmo critério, antes de rodar as regras. Não foi usada para ajustar as regras: mede o acerto em manchetes que as regras nunca viram.",
+ "itens": [
+  {
+   "title": "Com benefícios fiscais, Goiás fecha acordo de minerais críticos com EUA - CNN Brasil",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-03-18T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOaFlfazlERDY1TXRhRUtpMm5KOFJ4OWtYVC1WMzBoajU0anlwS1RHWjdQdzZndEJSUHAtUjZ3RzB5ZGdxRHFJNF9GY1RUZHRtZzBUZkhLeFhVTjJjdmMxY25fSGh0cDFaUnJMVi0xWUpWa1VMb3NwQUx2WWVTNUVQMjJPc1pSMDVoYVRFSmhyeTdVWE5ib2Y1RWJvQXNWQUdpU19aWlBvUHhjUQ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Goiás cria estrutura centralizada para gerir minerais críticos e amplia papel do Estado no setor - Jornal Opção",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-11T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxNd2VXaWtlWU8xczhRU2c2bE1qamVTdnplYjNtcEU1LV8wVk9pVEs1STRkanFUNGg5NjBEaFpzbWdsWV9Ka0pfRG1PV2lCNXZaRURYR2dNc0l0SklHblFtOWxQQ3BPeHJSdTBSdUpuWjFYcUlBTzlYZFdPQWZzcjc0TDVWWGZzXzh0M3hDWlhpaGtuVXFwQ0xoTGNZZzM2Rm40ZGtIblZQNzZUT3pLOThscmM0Qk5LOWhkTkFyNWlpUlF2Z0tQRDZwVmpxaVpGcFZMNW5xODlxa0NNUjljZEF6LTExVEw4anM?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Goiás discute mineração na Chapada dos Veadeiros - Vero Notícias",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-05-10T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNWjVhSUZuLVhqRGxweTczZVllNmNoYzJEVmNRS2t0alI4S1poNXY3dkd4NElfZ3NNZmNHSmd1RzNpNEI0cVpqR1hZZmZ1dHVnN0JFOXZrM2xpdENuS1BjVG5mbDN2aVJzSmYwY3lLNGJRNFRJbTROZ1lkYUw3QnZsenhvS1VoYmE2M2dR?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Goiano ligado a Wilder é cotado para comando da Agência Nacional de Mineração - Mais Goiás",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-11-17T16:44:25+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxQUDV2ZFBDakhDRlZDa1B5a0h6NkVEWnpTZ0UwZmZKS3N3SjQyMEVoNVU1UGZhZmI5T1cxb2dfamtDWGotcW1YUWR4YkluMEl1QUc4a0libFpNUHVQcTFJcGJYLVZ0aHRCZEZQd1BPSXFMNmNjcUI0V1FRRlRtdGdiTkthQlB5RHdjR3o4cnp5WGM3d3hPNDVYZ2NOZmdpeEhMbDF2NjlpcnlGVWthSi15Z0RKWnVscV9NdVZLUFRXNmJnalVwdEE?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Goiás defende acordo com EUA para exploração de minerais críticos - Folha PE",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-27T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNaEt4eVVDb2U3ZHpEZUZBRG1xSFhVSmxZOHlpRDMycVFDa2taQVdZT3E1dVNQRFFheW9JQllHR3hZdXl3QzVNakNuUEJkWDFQYnpWelJ3OWE5MGhwUzFhcUViMEhoV1Z0WlpsTGlrOGRLWU1SSkNxX0ZwS1pMRnRwR0xZSDhReUFxeUpleVpqaHg3SHhJSmRZOENETkFxZzVVUmozZXdQQTJZMjA2RnfSAbIBQVVfeXFMTnJBcS1kLXpjRXN2aFZqNkFOUF84WXdHcXNLQklPekQ4ZVlMcGRqMmtJekQ4aFpkdmRkMVpQc0RFOWszSnY0VndyUTRxcDNsOWZ4S25xdzVna3oyd3hvUmlMSUVPQTR1VE5fcWRFOXBiN2RYcW43RXVta3M4TlN2YkV5dUpZTWFUS3RiU1hhNzZRM29tRmxmZXhKckVoS2Uxb0FNTm5ucmFUanhYQ1ZibWIzQQ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "VOZES FEMININAS – Lundin Mining realiza programa de desenvolvimento e liderança para colaboradoras na planta de Alto Horizonte - excelencianoticias.com.br",
+   "regional": 1,
+   "regiao_termo": "alto horizonte",
+   "published_at": "2026-09-26T03:01:51+00:00",
+   "fonte": "Busca · Niquelândia, Barro Alto e Alto Horizonte",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOeGRkQl9CN3BpdWxjMWM4TGVjeXJRdm9iWFYzSjRGZjFUaVlSRENnZHFxZFJUSjNZVWZhaG1Td2RPREt4THAtR2lZSk9CRXl6T3d4UGM3MWhjUlJXN0VlVWZuY1E0UXlTeDd2VUhUckpaRXVHbFhVZVlJZ1hXbTJ5Qm50NGRoYTRFdkYtZnozWlUwUDNyT3hBbWhWN1pKaVo5V3VEZGloWEdORE5HTmRZNVViaXhuT0NzOXRwVDRQM1NyenFPd2YwNUlPM3NDUjhIR2ZzN0FHX01VbjNWWkFVTDlkdUg2V0k4YnJkMVNpT0JHOWNwbHFxN1JUa3c0Ulk?oc=5",
+   "gab_projetos": [
+    "GO-0010",
+    "GO-0018",
+    "GO-0023"
+   ],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Empresa australiana compra projeto de terras raras em Minas Gerais por R$ 3,5 bilhões",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-10-01T10:50:30+00:00",
+   "fonte": "G1 Economia",
+   "escopo": "nacional",
+   "link": "https://g1.globo.com/economia/noticia/2026/10/01/lynas-terras-raras-minas-gerais.ghtml",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "US in talks with Brazil on critical minerals, US diplomat says at signing of Goias state deal - Mining.com",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-03-18T07:00:00+00:00",
+   "fonte": "Busca · Brazil mining (Reuters)",
+   "escopo": "internacional",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOTklEM1dFQ1lPVFZoaFNSelZINWkzWTZpTHVJbEMxMFhSMDJjdHQ4aW82NGNzWm9KSElISXUtZGV0akRydUpzbF9uTFpsRkxYOS1mdzhDTnhtZUJzUjV1Q2tMWmVuREtDVGRoZ0VEZjhmLVNLZGFpTDNYODg1TUt1UlVUaHlNLXEtRnhLUUhUQUI0M3c?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Mina de terras raras em Goiás começa a exportar minério para os Estados Unidos - CBN Goiânia",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-11-12T15:41:51+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOYTJBVWc3ZVFwMmhxUndLNkcxTTdSNXF2RkxkMWdXQVR1MnlkMVlic1BBV1c0alZ6bUJvZS1RTDZ0Zi1FNTJldEhZZ21GRk1jamV2ZjlVdHJkT3B4TS1mRV9ETzJXOEZhWnVqNzB5b3ZlalhlSThfbGRab2xMblNhSFR6Smo3NDVKRzZFOXl4aWRZUUs5QjZuWjNPQ1JVRWY3TXhYZ1FvMzJHUG1faTBmLWY1cHhjN3FwVDJxZTdGX2tYTzRYR25rSlJPdDZfTjZ6OUhuaEY2VjFKNWc3SlFrYkh3?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    5
+   ]
+  },
+  {
+   "title": "Terras raras: Especialistas dizem que futuro dos carros elétricos e smartphones depende do solo de Goiás - Mais Goiás",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-24T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxNUWExYlRaazRPXy1qSjdNbGdicFl0ckJDV2NDTmlITGxvNENuOXV4UXoxMmhnbEVzdzg1Z2NIaEFLZW04TkxrZ1lXZnVmbmc4LS1QUVdTREVuZVBRN3lvcmxhYkdaR2N0UTU3OTYyUjQwTTQxTXQzTE1NZ0JXTG1nZ0NVMFdCcnFhV2drYS1IRmg5c1pqVWxtb2FqNWpRNG5CQ21OTFNtcm02anF4ZUhlRFBkRW5xRWxmSmhxTUZQbVBIVy1IRGQ1ZnZfZURPT3dZX0kyLW5Ydw?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Goiás aposta em biogás, data centers e mineração para nova fase de crescimento - Tribuna do Planalto",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-03-14T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPaEJWNXlYb2JjTTE3d1lpVDBxRHRxQzl6ZGl4VWJwMUR2TkRVNjNkdHpUc0FWWjNrSmRzNjRSbHFQR2hyMXJxVTVDNDJ0b3pndExiZHBRaFdrZ2VKNTFVb1ROSGs0bXZ4MkJBRXRELUtZaVl0ZGFQNzM4cFlTYzY5QmZjNDd2aUh3ZW9yNURiUUhPOWQ5ekM5X21sRExNcjQ5RDlISEVYbHdKbTBPMFhybw?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "PSOL pede anulação de venda de mineradora de terras raras em Goiás para EUA - Jornal de Brasília",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-23T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxORXVZekdrY2lZWWlZbnJSQzhlUjdITFZZMFhtbTVpSHh4c184akRNc0lnSUR6c0VCdnZqV1R4cTRXaTF4WVVVbUNmX0FESE1PLUxLRk9xR1drNVY0NG40bFNpZ0JTTWd1YXVGYVlZM1FGaHdYY1dCc0JjQWMtSFhGQU0wa0plWDZXTnlsNnpTQXlLR0pzZXpBRGI0TzVLT1h6Tk1TdmRGeG5RZkZObjNPS21pMEZHQnhZMWdVWTVha2NIdUM5X3cwczhXTzZKWW8?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Terras raras ainda têm baixa participação na mineração de Goiás - Tribuna do Planalto",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-05-03T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNUzVrUWJOY3ZXcnZveDdOclBCVmRnSWtIQVZmal9ZS3BUYndUOEx6SXZuS2dDclhid3RrUXk5S0VSeWlLTVdzMUxaZFl1dUE4TnlRS21VQ0VUeDJUWGdTVVhoRVFRSmpCb2luNFFmUEU0XzZJV3owdTRmSVZ6SkxPTWxKek80d1JNS1pfYUpYRlRHVDlaWExhN3VrU0pwUQ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "MINERAIS CRÍTICOS | Goiás firma acordo de parceria com o governo dos EUA - Brasil Mineral",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-03-18T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMilAFBVV95cUxNVVAwLWxOTUFOUERfMDFDRzhFc05GdEY1a0lnWXhKZjJaWDhzZGlHbHFnYXFwbjdwUk9NNDV5QkRkRy1nVzVieHVzWWxvV1cxR042dC1HRVBNSEpmNExnS2FNNG10dVc5TGlGeUJpMm5Cak1LOHhXZDFHaDlUU25QdDYzU0c1TkVHOHR4WkZKZElldGpf?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Goiás e União terão papéis distintos no marco dos minerais críticos: “São etapas diferentes”; entenda as diferenças - Jornal Opção",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-09-03T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiogJBVV95cUxNdVdPYkhHWUFKb19Pek1jSEtFeFJBRlEwNmlJVlZJVEJPMUZJeHY3LW5KRUVBZFZWdkNUZENhV0RTLTZ3UXFCVWhFRVpKZHV4b1A5U2Nycjl5eUxWQ1VwWUV1TDNJcHo1YmFncm90N3kzc1dneFp1S0VfdmxRV285VFBObnRvN2xqaF8wdGE2ZC1pLXJzT1JyVHBDemNncVRsdDAxRVdrMTBvT09qaVFESlZMZUhVR1NFUkN0a2dHa3Iyc3RkYmEzVi1MWmdYVXFwUWFCOGhWWmZnUXJ2NWtfa1lmbVozR19EUW5yNzFlRUxJZG5nNWtXbGN0MTMwc0cyRFM1ZnFDWmdZOGdjdlJSWmdNS3gxLThFSXhwZFBfaHlndw?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Mina de terras-raras em Goiás vendida aos EUA por US$ 2,8 bilhões nunca pertenceu ao Brasil, mas agora virou peça central da disputa global entre soberania mineral, influência geopolítica, indústria estratégica e corrida mundial por minerais críticos domin - CPG Click Petróleo e Gás",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-05-07T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxPMmNlZ0JQSnR0NlBQSjNuTWtoRmFfNHVOcjlsbS1wUHU5NEVFUjg2VDNUengtZnE5SlYzb09WZmhRVG5aQUYwZUhzN1Y3SldGNEwyOXhIV0QwRjNnTDZCV2VLMXlmX3hBOTBueVFRcU9GdVhjNmJVWXhqTVY4TGdySFZGcGQ4Y0E0aWxLeXl5NVhuSHF1R3BMekY5OGpFN1I0TXdHU0pFTmtsT1JtNWdQVw?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0,
+    2
+   ]
+  },
+  {
+   "title": "Empresa dos EUA compra única mineradora brasileira de terras raras em Goiás - O Fluminense",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-24T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxOVnhxT2xJOXYwbXpLamZmU2dMdlFuWkJaSklJLVpWYkRwRFlZVlBya0trelJFSjlaUGVFTVJPcnVSSkZmZEFzSXYtbElwZGNqQjUyR2VYb2k5V2oyd1ZWYXEtdi1HN2RZWXo2UjljTnhYTFNYalpZMFN2NUFQbDRpNUhxXy0wZkFBR0tfR05nT1ZBR2FfLU9Cb25xN01MVnI4SlVnX0Vn?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    2
+   ]
+  },
+  {
+   "title": "Lula cumpre agenda em Catalão, cidade rica em minerais críticos - Correio Braziliense",
+   "regional": 1,
+   "regiao_termo": "catalao",
+   "published_at": "2026-06-01T07:00:00+00:00",
+   "fonte": "Busca · Catalão e Ouvidor",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQWEJqYkNhYVFnQTlaRC01WlRWUk1SX2hHclpJMmZuTmVRdWRpNmJkeVhnQXBFRWYyQ1NGV3N0aVRNbUh4NkpaQkVFZWgtMEtFeWp5ZDM5RDFqMWlSWmJnaEJqeFBjXzR4QmpUcTNZTGxUdHB2c0o0cHFySlRjUnVheFVLb0JiMVE3MHdlSGcyZ3REOV9qdjlUVlhKUVZPZDBtRENKVHUwWEtIN1FQd3FZSlpCWnZoMk5NMDR3a0RoeDNNdEFRUEYxSlBB0gHPAUFVX3lxTFBncGdKNUZwS0IxYU1GX2p1SE1OUW5tYTJGSmFJa0syU3R6R1JnazZsbS1iQVRuQjktLTRLOEFrc3NuMy1ORUJtak5tYUMzRDRSbEIxLTRJaXNURjJFQ3NhaXdvQU8tQ2RIZzJVdFI3cUltX050ZU9CQXJYdWxSVXhxWFBCWWxYUmtxa0VEaVYyV3JOSmljMlNMcV9TR0EyOC1iV0tQUkp6YTRIX3FPWHByX2FnelBjbTBsbUFZYW1vRE5ieGRmX2JBajA0cG9Gbw?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "PORTAS ABERTAS – Lundin Mining abre 45 vagas para Jovem Aprendiz e Aprendiz PCD em Alto Horizonte - Excelência Notícias",
+   "regional": 1,
+   "regiao_termo": "alto horizonte",
+   "published_at": "2026-11-17T03:01:52+00:00",
+   "fonte": "Busca · Niquelândia, Barro Alto e Alto Horizonte",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQZGZ4Z3NtOVZMdHZjOEVMTjc5SlBmZlctM0RzVVNtNEhmWmZrZjI2V3J3QTExbU9PempsTF9FTklxcTlRb2gtd2hOdm5zU3BMc0tVZHhyc01pTkpGMUgtSE9qNjdWSlJ6UkswS1hFeW1QVTJnb19zTG5yLVdiRmRNYnl2Ym5vY3ZHVllGLXBSLXBVUkxObjQ1RWx4emNoMzdMNUt3WG1aR2RsRlBqVUgxR2JzNUoxVWIxcVZ6N3pmdjYwTDFFamFsUzBqQnF1N3RFRHpVUVhTSWw?oc=5",
+   "gab_projetos": [
+    "GO-0010",
+    "GO-0018",
+    "GO-0023"
+   ],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Fieg promove debate sobre terras raras e futuro da mineração em Goiás - portalnoticiasgoias.com.br",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-09-23T21:14:48+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxNSVh2eUh5ZDVxamstaktEREpTcEhOUlVLeEZkWkZ3STAxT215b2s0Q2pIS281X2RIVVc1OUJZUXBUZ19iWXNVTGpkSmE0QmRjMzlHQlRnZE84WUlBS2RHZDRYY29MUTJ6SkJMelZWWnM3b1hVLTJXU0trd2xwRUtWZ0puWjd3dk12VEl1a1V4eGc2NllueHlPWDREVjB6QVp2eVdON3R3V0s?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Goiás defende acordo com EUA sobre minerais críticos em meio a críticas - Jornal de Brasília",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-27T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPT1dxMmlzVXAxUUNGcUJJQlhETW11TjYwQ0o1WVg2WC14ODNwemI0WVlJcHJMVktHRnREOW02MGZTb2k2RXMwUzdMRnRzMTdXdS0zZjFpZU1DLWFzN1drcmpVcmxqakJKUVNlWlpWNWFBQmlrR3BrU3VNWXFWaUhFbHo4Y1hFa2U5a0RXN2dKR3VKMDRqVlhrR3hIRXpIZE50RkRFR3pEdERMZUkwLUVvUlJnbVZPSEtUUWhCcWZyVQ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Mineradora identifica disprósio e térbio em projeto de terras raras em Goiás - boca.com.br",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-09-24T20:46:57+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxOOFNGTklHNl9nci1oWW0yeFNudTBpOFhVSnpkRFhrQUVwc1ZIcHB0NGlIak5DQzRIblpuSnZ4WU9ZOHRiM09SeGt4SEFCMXo4UGJYY002VDFDZi1HRzlFOG9obkotcndKcHk1M0JnRzl6MU5VZlQxZkJQVEJKNFBpZExYLWg?oc=5",
+   "gab_projetos": [
+    "GO-0022",
+    "GO-0027",
+    "GO-0028",
+    "GO-0029",
+    "GO-0033"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    1
+   ]
+  },
+  {
+   "title": "Acordo Goiás-Estados Unidos sobre terras raras é inconstitucional - Consultor Jurídico",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-26T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPS0lDdWNXQ2wydTBWQmcza3FLYWNPMVRwNWQ1YkNGU2x3aHdfQW1IaklmUm5ja3dCMUgyX3BVRWpxbGhKUEoxcmZNM3J6Q3lObWR4RWlBZ2p0cDZmVm1pRmNjSldKalpaVVhTSlBUeVR1cmpZYjlUWWpmZV9mUnk5RjMwOThnZEJrSFh5Ui1Bb3ZWOHVhZm56eDFiZEVBekQwQWpXNg?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Deputados do PSOL pedem à PGR anulação de venda de terras raras em Goiás",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-23T17:00:00+00:00",
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6aaed54effa44ed8a7cd8677eb9fc691&url=https%3a%2f%2ftribunahoje.com%2fnoticias%2fpolitica%2f2026%2f04%2f24%2f183352-deputados-do-psol-pedem-a-pgr-anulacao-de-venda-de-terras-raras-em-goias&c=7340897051136479187&mkt=pt-br",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Mineradora é investigada após moradores denunciarem contaminação por mercúrio e chumbo, em Alto Horizonte - O Popular",
+   "regional": 1,
+   "regiao_termo": "alto horizonte",
+   "published_at": "2026-07-22T15:30:36+00:00",
+   "fonte": "Busca · Niquelândia, Barro Alto e Alto Horizonte",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxOeGpuRUZwVGp5NDJ5SnBlMG9WQXI3cy02WGVaV05wSWdhcXh6V3FtWWFfb2ZvNzdFUHNXN3h4cVdwWE1FYmNFa3VCUC1tNDNuNnliRUljSU5vdkYwUkNGQVFFUVRyWmdOYWJfR0UzQU1wNDJjdVdQRURQS0NjRXVWVHVGVW5VcXhyNFJsM1ltMkFtcHhROWF6aC1wOW1UR1ZXWWFSeldLaHRxYWJKUUNSWGJSdEM1SmZMTm1Qd3k5VDAtT0dLQ3A2WklsNkNiTU8xdzgtSG41dXNTYmZrdWlR?oc=5",
+   "gab_projetos": [
+    "GO-0010",
+    "GO-0018",
+    "GO-0023"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Mineradora Serra Verde, de Goiás, exportava toda sua produção de terras raras para a China antes de venda aos EUA - Brasil 247",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-20T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQWklIODRGeXVNV0hGNHotQmNSZTFaMW9kbjFKS3FsLWsweGxnV2ZQMUI2aUdRZzB4VFBTQlQyY0h1UHhjUVhVOC0zNGhwdFdLeTU4UXl3WWZFNGVFQmkycXRZNXV3LVI1akpycnNoTlZtZmJzZzgzV1NyMlk1MG9DM1ZGRzdaTGhzZkxiVXluVElhZWFOMTAwaGV5cjhDbWlyX3lmQUxrUzBVdnRnSE9PazJfOWNCamcySktoUWxSQ0NzUkRkVkpvRUJCZXk5UXVkM3NqWjZ0SE9iZU04eHdYSQ?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0,
+    2,
+    5
+   ]
+  },
+  {
+   "title": "EUA investem US$ 565 milhões em terras raras extraídas em Goiás - TV Sim Brasil",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-10-28T05:59:05+00:00",
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxPX0prbXNoVTNfT0FOcTVXQjVST1dYUlNTSEktWVFEZFNDSWVZWHYtdE5aTS0zd2wzRVVuMkswZThhRzNuVFRxQ0tCcVBBMlh6UXZXYkE5QVNmZzhseFdHeVhmX3FtWHRyTks1bHF1ZjB3Q0lraGxlUkdQQWJEUlU3SWoxVF84VlYzb0Y0Q0tySGNZTjJSaWs0d2l1cUt4angxRzdJMkhuM1IweXZrMHJnMjhtYkoydnNVLWc?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    2,
+    3
+   ]
+  },
+  {
+   "title": "Da geração de empregos à violência contra a mulher: estudo mede o que muda nos municípios com a chegada da mineração estratégica",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-09-25T08:32:00+00:00",
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6ab743f53e5349be949ca98921c81029&url=https%3a%2f%2fwww.dm.com.br%2fdicas%2fda-geracao-de-empregos-a-violencia-contra-a-mulher-estudo-mede-o-que-muda-nos-municipios-com-a-chegada-da-mineracao-estrategica%2f&c=9037657213273103473&mkt=en-us",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Governo Lula deve rever venda da mina de terras raras em Minaçu para os EUA - Jornal Onze de Maio",
+   "regional": 1,
+   "regiao_termo": "minacu",
+   "published_at": "2026-08-26T07:00:00+00:00",
+   "fonte": "Busca · Mara Rosa e Serra Verde",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQZ0QzTks4Vm9HQWVRZG05azQ3NjNoLTd4X3dTUFBKa0tnLWxZX0Q4bEZOQXRMVzMwWmZOWnFrZXJtZnptQTBjV2YtdXJhRmVLbGFEc0t1LUV1aWZLZnI5TmMwem5ZcmdmNVB5d1V1dDJJeUZXQWZEZUVqT3lFRFRJSkZBQ2V1YmpTZG90cHlSZmtmbjRXbXc2YlNrdHhUdUNudXpZTg?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Terras raras: a mina em Goiás comprada por uma firma dos EUA - Nexo Jornal",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-23T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNLVVNM2pkRm9uUWFFUDhjRHhGdUNGdjdnSUtiR3dZaW5XanNFS3RYWGxRWDZFTnh1a0l1Vm5TTlFRZGdRY3k2OVpVVlBDVW5VU1VVUF9KNmJiaUEwMzNnS0FMSWUwVlp4UGtCbnVYZzUzYTJiVW5QYzZvaWZKbXptbXJMeU9sQzlkWjA3ejRkZ3BFQlhOQ3JoaUhOMnBZbEtySWxGbzIxaFZENzNvZGhxbF93?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0,
+    2
+   ]
+  },
+  {
+   "title": "“Estamos empenhados para que Goiás continue à frente da produção de minerais críticos”, diz Daniel Vilela - A Redação",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-05-22T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxNY0hLd1dFZDFFN3RkNTdTcUVQcFJDeVllMHV6ZHpqU1ZOREl5eWxBR2tFSUZQZjVJTG0xcTZwbm1tcDN3dl9MZGFxOU52YUhQSVp0bVlPWF9la01RTkctWnJON3BpeDZ0enI1M1Y5alczWTZYR2QtcExFQ1VOZ0tQT3hZT3Z5d29ERGpoUW5Ec0xFa2o4QTlFN3NWOXp6bC1VbmhGd0s4SFA0eTM3dS1ldnQ4ZHpVam83NU12SmF2TFpWeTJGaFE?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "ANM determina interdição da lavra do processo 861.162/2009, da Pilar de Goiás Desenvolvimento Mineral - atlaspublico.com.br",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-10-23T05:52:26+00:00",
+   "fonte": "Busca · ANM, lavra e outorga",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxOWXVOb1dsUVVKaWg2b0RCNndDUXJmaWhHODhTenRDaU4xdDZXRXkxUkZ1MkkzQUV6dG1EZ2hnbUZzV0JxQ082OHczeTBZdUd0Ty14ejFiV3Joa1ZKaXZydVV3N3RZYjhlWXZ0VU9DaGswN1BNbU5JU3hJVnJJVjhxQWV6U05yOVdYWHQySVFxQXV5LXBIWldpeXROVm1KZjVEQkI0?oc=5",
+   "gab_projetos": [
+    "GO-0020"
+   ],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "MINA DE TALENTOS 2026 – Anglo American abre vagas de estágio em Niquelândia e em Barro Alto - Excelência Notícias",
+   "regional": 1,
+   "regiao_termo": "barro alto",
+   "published_at": "2026-05-06T07:00:00+00:00",
+   "fonte": "Busca · Niquelândia, Barro Alto e Alto Horizonte",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi0AFBVV95cUxNMjFVZC02OFZFM1l0UDNCVGdqZEZxTl9SOUJvaU8xb2RWV1lpVmI0dmpLMGlyU1BqaURxN1VRS2RGVHlKV3NXRGNJNERVaFJPV0tWUDZlSjVJc21GeV92SW9HU1VtMXNRMmNfb2J5N3hsRmJ6SVFWUUFlOTJ0SEtZeWlRZ2Y4WkdZOVhJQ3F4Qmg2a2dzMy1qcnJIdmZMTjZLNW8zdFZXaV9tVkpCNE1ncmR2RVlXbWVBZXd3VWlVWFRPWWd4T3c1bnFYZXdCZVBC?oc=5",
+   "gab_projetos": [
+    "GO-0016",
+    "GO-0017"
+   ],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Grupo abandona garimpo e foge por mata durante confronto com policiais em Cavalcante - maisgoias.com.br",
+   "regional": 1,
+   "regiao_termo": "cavalcante",
+   "published_at": "2026-10-02T15:45:03+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxPdzFRSXJEUWM3LUVKS01PVTdkbDZMdXJjSHZrUE9MbUR4d3dtRTZNbDZCRjhNbU92cldYSFJCSFA3VjNoNWhMeHNJUE5OMlI3a1ltYzdLZHZIckJfNzlweHNtQ0FxYXNTTU5hX3c4X3VBNXQwNUQ1ZFE0blQtRkRJTFM5aEp1dkNiMllId2tKYmloeWJmY1FmNzF0NUowblp3Q3dZSEdzaHVzVzlybTdGcDlGTkJwUFZrRm4yVHNiTQ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Mineradora CMOC firma acordo de R$ 11 milhões por contaminação do solo em Catalão - Tribuna do Planalto",
+   "regional": 1,
+   "regiao_termo": "catalao",
+   "published_at": "2026-07-09T07:00:00+00:00",
+   "fonte": "Busca · Catalão e Ouvidor",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPNVpiSFpMWmIxLXpEWVZOeElNOHlkZ2JZX3c5dzRFd3otN2JCYm96blhvUjd6N09MeVh3U2ZRY09OekVrcEFMcXZGM0xGY0RTTHdPNVVJVWc3aXRnZ3FyZDlQNElsc3hoWktUMTdSNk5KWWtvcnJHN0E1MWZ2aWFLalRwdUZIZzdwVzV5TTFrVEN5SFM4djNjQWVpdVBYTzNLY2NhU1ZQQ2FHSW80UUxNb2xkOHY?oc=5",
+   "gab_projetos": [
+    "GO-0004",
+    "GO-0005",
+    "GO-0031"
+   ],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Política goiana para minerais críticos facilita investimentos, mas pode gerar disputas com a União - Agência eixos",
+   "regional": 1,
+   "regiao_termo": "goiana",
+   "published_at": "2026-06-16T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQWHJkTDJqd3F4NTRod1QxQmc5TEdGcG1SZVJ3cnZHR3B1bE9ILWN6UkVVeDBubVo3T0VwNGNhbGlndi0tRlpLRGpGUjA2T0ZzNTF2R2M5eVFremJla3BGV0xWZjhUaFQ5TmdDUnB1cm0wM0tjaFZhbkN3X1cxSnRLWXVtMFo1alByeDRMYUd2QW10ZWQteGdpREtVcnFjem1UaVpqS0p4UUFaQTFCOWVMNTdlX0FDOUcxY2tZRUxQczFXTERaU25Idmlucng2dFdWRko1VW04bw?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Deputados do PSOL acionam a PGR contra venda de mineradora de terras raras em Goiás e pedem investigação sobre Caiado - G1",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-23T07:00:00+00:00",
+   "fonte": "Busca · Mara Rosa e Serra Verde",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxPWUpPQUVpUU9QYTZpdllIWWx4V0dJXzcteFdWTk1BY1lCR2JNUlU4d1FfOG5VQVJkaExTaEpjS1A4c0NOSVdWazVCZ3QyODJrMU44OG5xd21HZEpIcndOeDV6RmNMNm5mcXlyUnl6SWlBLXVHQURGZlNTbm5aX1JFeEt2cmFYQ1ByV1FBUE1yb3hrOE80UTdGcVQ2NkjSAasBQVVfeXFMT3dVUHRMSXE1RlViOTRYUmp6SFFsMFVjR1hVWDJSY0ZnVlY4WnA1dThXblNtMHRabGxUSG5lUERGZS03RkpFQjgtZ3ZGMmFtcXkxczBQbVFDbEQyQkd6bzBvem81WnQ0bmVjenR6Wnpfajk2d1Zhd3BhS2kzSmIwcXp0QzUxS1V3Z1ptZHl2R19heXhuc1JUdXZqU3RfN0FOZU1Wd3ZleTVneU1n?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Venda de mineradora em Goiás garante preço mínimo por 15 anos e deve dar estabilidade à economia - CBN Goiânia",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-21T23:23:18+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxPbS1Bc0hZcFZhUl9wLWIzcm1qZW9DWmM0MmpiNU9pQWtCekRqSmZSZ1hFZlNqVUtRc3gxaWdmZFg3dUtVMGpnM2tPSUdEMzJEUk16RHFaem9wdUE2QkdOZFhvNnN1RHluZ1FDN25kVExvQlhXVm9ESVNVT1liWmhTbldxbm9DS1JJNUJRdm5UdnZ6a05NaVJmWWhUTGhHeEVXYlBuaUJPc1N2YWZSVFZ1cnExa3c5VTVqXzM1RkR0cFRSNEl5eFdmVFUtRlY3RFNiMW0yX3otZmJ5UQ?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    2
+   ]
+  },
+  {
+   "title": "Operação identifica garimpo irregular e aplica multas no interior de Goiás - Portal Agro2",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-23T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQNWkyU2ZCM1ZYOTBiSUZyZG1KczliZklfZXJlYW5kRXBCOHdpVGw1aWlPMWkybDBxdlV0dVpJUVhmNEdDQld5blFvaUVVdHZpZklScnNmZjI4ZHVINTZJSm42bjBrakdqUFZMNEVHZ2g4WkkyWmpBbEtJeGpiWDFxVDZxTXpMXzdBUUQ0Nk1kVGMzLUZNVlZSU3A2OVQwUE1qX01FU3N3dmdjUnNs?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Governo avalia rever exploração de terras raras em Goiás por empresa dos EUA - Agenda do Poder",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-08-26T07:00:00+00:00",
+   "fonte": "Busca · Mara Rosa e Serra Verde",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNU2xRMlItZk9FNFNlOTd4SWFoeWpVZ3p5MV9vV2VDbGIycUxmN2NQTngzeVJ4OGpQdkN3QUZSUV9qOVZWbHQ3RUhKMzdod1hYN3ZIVV9LTnF4c2ZQekN0NGFNODA3ck5EWi1hMjJ2aS1hUWJDOVdTR2VqcFlHREMtTGMxdVNWSkZyVFY1Tm5uUjlKV1FIRzYxczVaZVc4MjNRSnRsX0lBZFNKUQ?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Mineradora australiana propõe comprar fábrica da Mosaic em MG para avançar projeto de nióbio e terras raras - Zap Catalão",
+   "regional": 1,
+   "regiao_termo": "catalao",
+   "published_at": "2026-11-09T22:46:55+00:00",
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMivgJBVV95cUxQSG05ckxoU2VYbnZ5bzQ5WlNyVjR1emJqekRDNWpsakkyYTQtUDFSRWZXcGpIR1V5cjU1MkM3WWpmU0Z2dm5CUVBxLVJLdDZnZEd2MFFGdHlDWElZWjM4d3lRMnczMkxUTjJERVlGb19mYi1lM2tXaXUzMEQ3M2FYZWxLTVY2M1ZiOFlLYlJSRVc5UDh0Q0pvWG82SmNwQVBlVTFHZENpeTFmZ1JHb1o5MEdJbEVKTkNFX3hrRWJzTTFBMWpjWG5iNUZIVTNPME1CckVmLWlhLXlyUnh3bS1RNEFZYkNyZk5nS0dxQWwxUjdseHlNa0xCdjVSc2VoQzBIdXQ4X1JHczA3dlQ3endUd05sOEo1QTd4V0lvaXg2T0gxMGFkUmdHVnZNX09KU29CVGJCbmVRNUowMzdUN2c?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0,
+    2
+   ]
+  },
+  {
+   "title": "Deputados aprovam projeto que cria a política de mineração de terras raras em Goiás - G1",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-08-04T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi6AFBVV95cUxNX01scHVPbjN6SGZCeUJZYXlua0l5R1RwblpKSE1UcDhDUkhvN3RVRjFOTHhIMUtPN1hUd1doYnlKYmJNN3lITGlRNkFJSXF4SGpZV3Y2TnVBYlV6LUFMdjlKVGR0cW5nZVV0VUFfVVZLWHExSDN3Q2FIWURmOHZPcGxRMkxFRDNCaDhYdmNWczBzQUFHYlFRMkp4b3RlV1FhX2JDb3V5dXROajJmQ050aW9PdGZaMlAxX19oOXRRVWpsU08xQXlDT0lOVUtBbkg2NmlaNWZPbV9FcF9pNXhzb0I1a2czODZf0gH3AUFVX3lxTFBQY2FaNkpieDRvNjR4bDd5SUliUjN3V0FuN1FKM1RlMzlKaUtiTVR0RThrMGJwZnh2NGxpWnk3TzR3dUk4MEkzOHFsRnBDR2pmenJyeGk1TE5QaFk4SlgzWHFtYkR1WFpGbmNBVzFhUFBoRi1tNDROTURLWTVyb2NXODZNaUsxQzl5U2NYYmc2T09nMUNqUjJ3aFNuWEI2aDBTczIzcDBUZEQxSVVFQndWT2oyU0NVaDlhSWxIRUFENTZ0dVJUbmRIWUEzYzRaN0VvaDV0RmVPRU9kYXFtMnZMYUJENGdaY3ZaSnpvdzExMTB5WUZyTmc?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "USA Rare Earth conclui compra da Serra Verde, em Goiás - poder360.com.br",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-09-04T07:00:00+00:00",
+   "fonte": "Busca · Mara Rosa e Serra Verde",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNYW5EQ0Nhc1pmOGZ6bEtpZWlNSTRVNEFRY092QkZsb1NfSF9uc2taZDQ1alNpUFRFWVBjVjF1TXVCeFh1TDJSbXBPS29vZ29fRFB0Yktmank1UnRtdEo5U0tnN0JBRnNJZk01cFlZVGZkY3czbUg5WU8zT1NGdnZTZDZOZ0NULUU0ck1mM1p6ZUpfaTRkcHNuTm9nSE5qZw?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    2
+   ]
+  },
+  {
+   "title": "Governo Lula é contrário à exploração de terras raras em Goiás por empresa dos EUA e avalia rever negócio",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-08-26T14:53:00+00:00",
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6aaed54effa44ed8a7cd8677eb9fc691&url=https%3a%2f%2fwww.brasil247.com%2fbrasil%2fgoverno-lula-e-contrario-a-exploracao-de-terras-raras-em-goias-por-empresa-dos-eua-e-avalia-rever-negocio%2f&c=1560811796137846797&mkt=pt-br",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Lei de terras raras em Goiás gera tensão entre mineração e proteção do território Kalunga - O Hoje",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-09-04T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxNX0NCc0tUN3htNk13SDBfOXBKQXlWQVJUZjYxaGczNVNuSXlLc3l3Szh0STNxV0gtUzh2MFd2SWhQaGthYi1ySUNMMHlXWEJTYWtRcXJTRVV5ZElZMnFRaXVvSEdqMlhKTWl3QVItYU5vbmpjMkxaR3RTQ2dWbzREYjhRdVlqbUtlNFYxMTRyOV9ZaXR1SkRTY1hhUU82djNvbTNFTVFtSHg1cWtrRjd6d1lCSnhsdmg1SEtr?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Acordo assinado entre Goiás e governo dos EUA prevê compartilhar mapeamento de minerais críticos - Folha de S.Paulo",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-03-19T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxOeHhfQUt2UlA0RGhjc2ZMVGxmSDBleG8xS3J4UkFpaGRBbjRLYVZJRF93dDdoQ2sxckRBbXZDUUFBYXd1Z2NPazVLOWphV1VKTF9EaHByZC1KTlNCaXEyZGhOdnhXY1FoeDVGcnI1blpCbk5qSElXajF1MERIenpGZG1jX2VRSzhyNThYeGxraVlIbFg0ZVQwMlJKajlKakNBRlBzcDJwZzlaV0h5UV9aaTJnby1oUUdHczdqWktvbk5naHRacFRzcG1CNV9hSTBZQmNvTGZWdXlNWW95MGc4eWhB0gHnAUFVX3lxTE92TFpfblRDVmRhUjAxM2VBS1RSSHlfTzV1c2RnWkpqajhvdzZRNk9hLVp0UTFEcEpsNU1Wcng2TlNYUElSY2RkRlZkcmt0Q2NkaFpPWVJHSFB4Nnpic2hfTEQ0MWNpR3VrOFV3Z1N5XzVvcG5pRzZmbUZhNWNtODRIRDlkZWlJLUpKd0dzVXFPR1NfbUsxZWhCVllWLVMzOENvb09VQmNUX1E4bVNPclRaRExtRFF2UDNTZ0M1Rk5pN3N6a01OeFVxSng0OEp2MG9WNzhBb1B6dlVyS0p3SGNubGxQSWdwWQ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Terras raras em Goiás: exploração pode gerar mais de 12 mil empregos diretos - g1.globo.com",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-03-07T08:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxPTmdLRjFhOFI4N1dsaHM1TC13T18wNXQwcTNpWWdNczBfc2FXTEg0LU4xOVI4cnlRVmUzTkwtZG1yM0hrN29aVEJqQlBpT2pTNHpHY3U1ZUtFcXlPTTFfVmk4blEyMDdlNTdBdjZPZExEVEtEa2YxZ0ROVU9LMlBQQ29GdVF5NThNbG5sbGVhWjJVNzdTUWRuc3hyZG9tbzdtU1ZxNHZsdUdMN1o3TGhKdFBxanVueUtGczUwLUhWbUw0eGp1QUNBWTd30gHYAUFVX3lxTE1VazNHRllGa3NUQXBqZl91eDdnYURXSWp6ZC1xWV9fQmFtcnN2UV9JbHhRaWkzRUpndlpBOWdvaHBNMWJkLUExLWp2dWE0Ukk4VDFBb2UtZ3NCVk1ld1BQUkpKRWVDRlJQc3VsQmktcm9vWXdqeVZyaUVyM1JNX3F1X1ZISHNmeVU5WjVqY0tQRUNOT0lSbnpCVzR1MGNJWmt2VVZaWEJvVS1abEFWZnV5N0xXcVRkSjBNc3IwQWZULWNpZEU3TGE1TjJocGNtVkpCTDRFZEtocg?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "EUA e Goiás assinam memorando sobre terras raras nesta 4ª feira - poder360.com.br",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-03-18T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNbS01LXZEZFBvTVBvYzNDcy1iS2ZzQnhabVN2VG9VbGpoVDQ3bkFHRkRCM2dNdHU3R3VLYmxuRWJRNHhqMU5TX3h6U3RpRmtPcmRUbHlVLS1JVUJHVkJfRWFwWGJXY3RrT3Y3QnZtSDZBZEw3SE1JUlV5Z0JIdWE0U0lhbnEzczNKUmZJNUtCcG9PSklHejBoWFBhRzd6RTdGa1FPZTJZV2J0a2I0al9PQS1R?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Caiado se adianta a governo federal e vai assinar acordo de minerais críticos entre Goiás e EUA - Folha de S.Paulo",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-03-16T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxQdGltOU5hNGkzYy1xak1KYjh1Wk54dEl3LTZxNE1ncGpVRHNEdWNqYmNhNTQzMHdrS0VpZzlaaVpwWWtqdTROcVNMNnhRcWQwT2JjMDFHXzhacEFCNmdERzN6QmxCUlJzd0RmTFpvV0NrbDJQQnkzWkV5NURWOXowMGtiaS1OdVU5UnV6aEhrY1B5R3VxNEVYYTFtV244VXZ3X1h0eXpCSzltZWo1OFVlSjNlcUU4T3dQTHhmaGtwTXlCTW9WYXRpMFZ6cWM0ZURiakZtZ3I5UEQ3YzR6V3ZWME9uX1h5Z9IB6wFBVV95cUxQUGhRa1V3SHRpd29IOUs4Ujk2N1N5dzRaTmh2RmVpdk5KNUR5OFZGbkJJWGxyYVVOX1VnbThMbEtkRk1RTDR6bGJTbVhyQ2xUNlV6WUhJLXJGSXNMX285SUI5bkJHTFNmY3VHRWJLODYxTThwVGRNOExDUG1mM1BFMk5pQmhBWW1RSkJKaE5wY0tZUzNxbkxlNWJ2dUplRmlvVk41b2pWYXFkNXprWUNSSkRjbkxES1ladXpfZ0Fob3p3R1BVNjZCZngtVkR3SVhhR25zMy1iRWt2TmJWS205aTJOZGN2dTVIRHBF?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Mineração e proteção às mulheres entram no novo desenho do governo goiano - O Hoje",
+   "regional": 1,
+   "regiao_termo": "goiano",
+   "published_at": "2026-11-17T11:55:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxNN2ZIZlpvdEF4WGQzVjJxV09Wemt6OTFnZVRmODlNOXhha0JEYXF2blhqTVF2eHFFaFJZSFluMlViRkViOF9jT0FIZnRWNTVZcWVSeEhsOVZjcEdpT1hJRTdUX2lTOWVINmY1Umt6M0VLMkhZWVdYYnFlbklZZzR2akFleDBWYkxVbTFTWG5nVjNZMklJWVBDODhBNjRVcFhJcm1MdDN3?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Goiás aprova política para mineração sustentável e terras raras - Portal BE News",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-08-08T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPUC1tQk5tU28ySVhCYmNMQzRRMkxCNEFwbHAxRGRpQ0FkZ0l1Wkhkb1EwQVNyLTdfbndmQU9udU9XRGVNZzJYckNfOFh2aXRxbl9QendsV0JvN0wtWjQzc3ZHMWR0Sk52aFZpd1Q1RkhQdVV3bU5DWjJwMk5yUlhpdW9ZbUtfbjNLM01XdVQwdnNBeWplMDNr?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Única mineradora de terras raras do Brasil é autuada por poluir rios em Goiás; multa chega a R$ 12,5 milhões - Goiás 246",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-05-05T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi-gFBVV95cUxOWThmZDlaRkRVazVMeS1xZzNKaWRua05MdXp3cDBlRFVpOElsWjZQaFp3Yms3UEtFMm1OOUJxWHBpQUNtZ2RzY001T05HZ3RoZ0wwWFNuUlRsUzV0YllzSnZQSVpDV09faXlxNTVSdHVBS2ZNSDV5Ul9uYmdJTkFCTldDQXZRT1RhZ1d1d1BPVFRxa1Y1S3ZDa1haUWZPOUxtd2xobk9HTjc2N0t6YjJ6UWF2cHJoNnlRQmpvVTYyNFhVX0RGbzhzZWhMM2FfRkZCeWttdmZ2Y1JhazNSaHZHZFhvVVNWS1hyLXNJUXJ4YlRXMEprMVdWcHZ3?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Terras raras em Goiás: estado assina parceria com Japão para extrair minerais - g1.globo.com",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-03-09T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOYzZkRGM5SFhWZWprSnk5bWpVcEtKNjVGZEdsbk1SOU9GOGxQOWtkYjJCdzFudVFBT2NHZEYzOEhaMEd3bHI4NkFHaVNrcTBPQUpvMURyS1B4QzA3OTR4cDlxRllnRGU2RFZ4N0s4Y0p6Z1o2YzdSZ1ZIcFBMSjJoODJmenFXa1I5ZGUwbDdDcWNfTEE1eTlQMkdMTTNxbjlJRFlLbnBwcC12N2NXLXBwc2hCV0NHb1hfc3E4QWlHVk1nZXd5dE9TT2tLMNIB2gFBVV95cUxQQWQ5emVMZ0o4VGh5ZkZudjE0cU5WV3lXalljdU84QllvUjh6NFNzZ1R3SGVqT0RLMm1zdkRyMVJlMDZ2X2pWTVo4YS1mNm1PRVoyZ19NM0VGWUVWc05WTEZrUzRwbzAxc0Q2Nl9oWlZuLUpKY2lRdlduOEU2RVd2ZkVqaklwQkFqYnQzRk9JNl9UOUJpTnNJZHhDVk16aW1xT1N6RUNQYUJISS14OTU2clZoeklCTU0tRjRkWFpTblAwbmhYWlVsdTVjeWN5eUxRRHNHdU5WNWx3UQ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Terras raras, indenização milionária e uma fazenda em Goiás: entenda o caso em que produtor rural acusa a Serra Verde de ocupar sua propriedade enquanto disputa judicial se arrasta há anos - clickpetroleoegas.com.br",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-06-09T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPeGcwcU5ZQ1J4NThmTWJNcEJZY18tNkNJbkN4OXRZM2hKWDNSWnA5MjAyZEZRSkk2bUU3ZVdubnBlOVNmSG5WbFhwM0tGb3J5T1hPNUZHYnJDd0JBWTAtYk4tWVZLNDBvOTNtSmhEekd4ZmtNb2pkMV9FdDVJNDUzSTlhN0ZvaERUOHlYa3BQeF9Cd0VqQkRHS2N3?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Mineradora de Goiás é exemplo da disputa de terras raras entre China e EUA - BNC Amazonas",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-20T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxONlJPbWJtTmV5RHB6dGxNS3A4YjlUb0FDTnpCZmlhWDI1b01SN04yVk03U1M0SFNHZ1BDc1NLU2RYTktYQ0NVWjk2aFJESU5tV3NKcUh3c2lfVkN3S3BOTVFQcjdvWnVtVjNpY3FjMXhzV2Z4Q2JpMy1GLTJ2TG4yLU1UOFh0aEdZN3dRUEt5TmVhek5QbW1JM1BVVWh5TGdlTEFDemdZSTdvbXBh?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Trabalhadores das minas de níquel de Barro Alto e Niquelândia, em Goiás, dependem de uma garantia que a chinesa MMG ofereceu à União Europeia para salvar a compra de US$ 500 milhões",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-10-24T14:25:08+00:00",
+   "fonte": "Mineração Brasil",
+   "escopo": "setorial",
+   "link": "https://mineracaobrasil.com/mmg-garantia-uniao-europeia-niquel-anglo-american-goias/?utm_source=rss&utm_medium=rss&utm_campaign=mmg-garantia-uniao-europeia-niquel-anglo-american-goias",
+   "gab_projetos": [
+    "GO-0016",
+    "GO-0017"
+   ],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0,
+    2
+   ]
+  },
+  {
+   "title": "Governo define 27 minerais críticos e estratégicos para o Brasil; veja quais estão presentes em Goiás - Jornal Opção",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-11-05T21:56:00+00:00",
+   "fonte": "Busca · Catalão e Ouvidor",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxNaDh1MG9SNHlQZ0c4cTZqUTdGbnVJM01VYlFLdDdPMzhPMDBDdkp4LWlIdUdrM1M1d1l5NVhlM0NEMWJJWmdLYjlFdngxY0N5NDRpeXZaVkVRUVh1S3E2YVAyZGJIa3dqeUNEd3BNWHBPazdSNDRYNnBjM2ppbjVULVR1YmR4LUFMSXp3SlFnRmR3a2NHQnJIaEthUDhMR3dlYlRiMXRzQ2ZuOUVJYUpxMm1xbUE2WllJZ1hjcjN6bzhRUzQ0WFo2SWhvVWFPOW5lMUQ5aThRd3o5RFNhVTJVM3g4UUpJRmV4eUNnSg?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Corrida pelas terras raras: políticos de Goiás lideram ranking nacional de processos minerários na ANM; veja quem são os citados - Goiás 246",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-09-05T10:55:58+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMijgJBVV95cUxQZHQySkpqYnhIS09neXRtR2tQeHoxOGhGdzZ0aklTU240VlZtUFhKTmZLWFE5NDJWU1NqTWZ2Qy1UTFpzX19sZWJ5dTlFNm1SX1BXS0drbG0zQktSeTVtRk1YdjNldjI5eHhUVUJaNFNKc2dlMWNrVUVuQmhGNUdjcHMzUGl3Q0o2X0dwS3JGN01EVzZWQ1MxOF9nVE9qR0JPSGdrSkJuYzBrdzlGUEJVc2FqcG4wemg1alAyUjFmdzhvZy14dkxCNUdNYnRzeG9hWE15XzVybTNXZFdPSjQxb3JmdDk3dUNBQnFMUmVCc05RTjlYdm93TjdESkdmelRCSDJsZmRScjBrVmlkLUE?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Ministro diz que compra dos EUA de mineradora de terras raras em Goiás não deve avançar - OpiniãoCE",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-04-24T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOTzh5aTZxWEhfR0ZWUThvQlNQOWxwS0pUMk9JS1V0NmI2QzhmZTFxQzN1bDktN2pLM3lMNGwxZ0ZHUGNtTEJwT1pGZi1HM3BJUTVIRGFBTU9iMFBYZC05WDg0TnhEZ3kxTU4yT0lKdU1TQ2x1YkYzOF9pbUNDcDFZWC1TaktyeEJiZEYyYmpKV1R2aU4yeW1hcTBKZlNtRjFLMDBpREo5ZEZ6RzlNbHhIV2M2TW91eFFQZHR6WXNzZ1NMTWtwM1BGUEYyOXV2Sy0wVFhB?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "Governo Lula não quis regular venda de terras-raras em Goiás - poder360.com.br",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "published_at": "2026-05-06T07:00:00+00:00",
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxNamxvVy16a2xIb0Jsd3VNREF0YkIxU3E5NGVHZTRiLXJWRzJXRnhtRWNRblIwUlFoNGpPZ2VQcVZkT2lvZ1ZxZGtORzZyd3lGNW1LZ2ZCNnJhWFlvcnF1RTN4UTBIc3A0S01lM0ZOM2hyMWNWaUpKRXAtaXMxWGM0V3g4bGQ3LXRGZGdFaEdrcjBSRVJfMnF6d1lvZzFZbGZ6WHgw?oc=5",
+   "gab_projetos": [
+    "GO-0013",
+    "GO-0019"
+   ],
+   "gab_ligacao_opcional": true,
+   "gab_degraus": [
+    0
+   ]
+  },
+  {
+   "title": "How Australia and Brazil could set the terms on critical minerals - Lowy Institute",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-09-17T03:00:33+00:00",
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxQMllnajR4X0k0UXlEVEU5dHQyaHdMc3lEdFk5QWNfMXVBMmJ4dFV2VGxBdkVaOEVIVXlzeHE2YnNhRGMtbl9URTlqMGx3dHpNLThNUE9VT0hUdVBFdFh4SHpwb01FTWZNcE5HMThXZ1Y1dkxZcHVPNmhXZHBVOFFMdVBrMWljR243Y2phSmYzWWdiY2dZdmhUa21mTUVpYXR1ZDRBU1JqRjhrUlFWaEJ1ZA?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Trader known for big aluminum bets is back with wager on copper",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-10-21T00:07:48+00:00",
+   "fonte": "Mining.com · cobre",
+   "escopo": "internacional",
+   "link": "https://www.mining.com/web/trader-known-for-big-aluminum-bets-is-back-with-wager-on-copper/",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Congo removes boss of artisanal mining regulator amid crackdown",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-10-26T15:59:01+00:00",
+   "fonte": "Mining.com · cobre",
+   "escopo": "internacional",
+   "link": "https://www.mining.com/web/congo-removes-boss-of-artisanal-mining-regulator-amid-crackdown/",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Técnica inédita que separa terras raras funciona em laboratório da USP e deve ser testada em RR - g1.globo.com",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-09-23T07:00:00+00:00",
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMi5wFBVV95cUxQWlFkMjkxVlF3eGxPNHJJZzFqVmJvX0MwSWhqSWEzWHJWLURQQnhxSE5nY3NBdzkxU0taT2lwdEEtU1JKbWJtQWdvbHlKb21yQ3FZVzhkTncyaFJkOXB0cFRZeVllTzd0dWxsUDVCelhQdGFKUjM3V1lvSjlOZFN3aEQzYkJNU3piRHJtcmFjNnNSUzI5VGxDMFpyb2NYUm4yc1drQVNWTUFZeGI0ZFVCVFVaZUNkeUF2U0xqeEFodTk5ZGMzVDFJRlV6TDkyTUtZSjRhSXpFTXpVeFdQdGhKZk9KY0lSMFk?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Brazil’s Rare Earth Boom Faces A Billion-Dollar Question - Yahoo Finance",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-10-22T16:43:39+00:00",
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxQMUIwaEpHblB4UXZkRnBHeVFHMHhVeVF0eUZXR0JESldWRmJibFJYWWlfbi1QVjNqdlNGeXYyNkQ4RHBNUGJmZlJNYjRZY2VtZ1JlamZzV2dvb25RNHJSX0d6dU84WU9UeXk1d1ZaRGVJYmgxejFuNXpIcGJybUJYN1lFTjdINUkwYUNkNzNR?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Elysia BESS Copilot – managing more mine GWh with less effort",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-11-17T19:28:41+00:00",
+   "fonte": "International Mining",
+   "escopo": "internacional",
+   "link": "https://im-mining.com/2026/11/17/elysia-bess-copilot-managing-more-mine-gwh-with-less-effort/",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Inside Sprott’s Junior Uranium ETF: ASX stocks building the next supply wave",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-09-24T20:40:58+00:00",
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "link": "https://stockhead.com.au/resources/inside-sprotts-junior-uranium-etf-asx-stocks-building-the-next-supply-wave/",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Lula busca investimentos asiáticos para exploração e industrialização de minerais críticos no Brasil",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-11-16T15:05:42+00:00",
+   "fonte": "Minera Brasil",
+   "escopo": "setorial",
+   "link": "https://minerabrasil.com.br/lula-busca-investimentos-asiaticos-para-exploracao-e-industrializacao-de-minerais-criticos-no-brasil/2026/11/16/",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Taruga Minerals on target as first Weioko holes strike gold host rocks",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-11-16T01:56:18+00:00",
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "link": "https://stockhead.com.au/resources/taruga-minerals-on-target-as-first-weioko-holes-strike-gold-host-rocks/",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Objeto de disputa pelos principais governos do mundo, engenheira químia reúne 34 peças visuais sobre 17 elementos químicos e obra complementar de 138 páginas sobre terras raras, para estudantes e profissionais - PDNews",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-11-19T03:01:10+00:00",
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMivgFBVV95cUxNUXZwT2p3NDhPVFU0eExKYVZnNzhuaVBhaUQ2a2twN1QyZU1JcVlKd0U0YUhpUjJwbnYwRGQ1NEhKRnJUbE1UWmxyWUxacjZBTHpueWl5R2l3NnQ1S2NfaFNwbWVxd002c1l4QnBhX1dTMk56UDhCYkh5OTV6c1BYUDdETDBmYnVKS2JlM2hraFczdDlrVTFfODVFOWJGTl9IaFFjYmp5ckpxeEx0TExISTBSUGx3YjFfUHNHeUlB0gHDAUFVX3lxTE5BdUhvRnpkVElNYXJxRkltYV9icVJmZlNRU0dPYXFQMm11eThVbHlMZUR3QnZJQkFIVFZabG5ndms4dUduUng3Z2IzUVZnbmhZYk5mUHZ6M2RqN3NoeGJhaDNzbW50c3pfaTYwaktSWENrYUtmMkZNMlpZQk9NOVBtcWR0TWpGMVBkdUxsejIwM3p1bFR6QWI3Vkd6ZHhzT1FXYkdKd1RpVEk0eW14c2VLck1YaHAyVmJKTFY0RGxYbnVyQQ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Lula’s Reelection Complicates Trump’s Push for Access to Brazil’s Rare Earth Reserves - Tekedia",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-11-07T12:04:01+00:00",
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxPaFJvUnRYcHhtNUtNSFpaUVpqQ0tRZHlkd00tazlnQ0Z2TmRPQ0JqYmtyZXdOTU54ZGx6R3hhVVY3MHlnam5GM0dxVXNhS2UxcE55X3dLQW9MWGhaazZ0REc1N1Nsb1VrZ21XcUxUWjlaU2RKN1pGcGZPa2R1dHRDQ084QjBGUVZpd2VOYV9RSTAwU0NWVW9ENVFfT3Rud2ZqS2hTX1NqSDRtMnc?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Sigma Lithium tem licença de mina suspensa pela Justiça - InvestNews",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-09-06T10:48:24+00:00",
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMieEFVX3lxTE43WUctYU5rRVFTcmZiYjFIMmJKT3l0YlNPNnliZjVzdzV0OFQ2d2kwb0hzaUZ6eUUtUjh3S2FYSlh0VHR6amFLZDBGVEQ2c0U2ZVZkQW9aSC13cnlPZUNLRzNMbnB2U1ZKWDIwYTlNdlhpTllIRURteNIBfkFVX3lxTFBnQng4ZDRUUi1iS0hQYnJFUmFZeHVyYm54MmtSZG1zVmoyb0x0Sk5PcGJTSEdZX2lBTVVDUVl6MlJ4TVhLS3NRUzNEUVVBVzFvSVVTeXk3NzhkN3hSMU9YZmU1eC1mMHJEVUNnWTlkQ0NQTmdJeDktS2dPVnBiUQ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "AMC defende regras claras para evitar entraves a negócios com minerais críticos",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-11-05T11:29:30+00:00",
+   "fonte": "Minera Brasil",
+   "escopo": "setorial",
+   "link": "https://minerabrasil.com.br/amc-defende-regras-claras-para-evitar-entraves-a-negocios-com-minerais-criticos/2026/11/05/",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "FT: Envios de terras raras da China aos EUA diminuem antes do encontro entre Trump e Xi - Valor Econômico",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-09-21T15:02:25+00:00",
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQTXZsUlpXakNlYkxWLU4zbmhLYmNqMkZsb3BNeXpXOXhwZEFsclVKOW1YYU5aTk1pcU5QX1NYUEt0bHJ3RFo3SFh3M0U5ckdqbzhWUUdLSzVwWUw4aDBUY0ttem5JUHRBeVBBQ2xhOVJvWFNmbFhndXlOV1RlSlBqX2FCYlFOQ21YRFNxalJlU1ZvM2lqRDUxSzREbFhXZkZkcFRpWXJ5a281ZWtCdG5LeEpOd3Ryc3RzNGNYYnJLaFh2eTJONWRsZmVKRENGMUwwSHpEbkRYTnrSAecBQVVfeXFMUG9rQ0lkWmxMalE0Y05xQUkxU0tkUFBkVUc2dFpKby1nM2FGN1E5OHQyUXEybVgwMkIwbkRuclhXRGxxcjFvWmhRZFlRTmI4eXVCV3IxLXAxNjRhZ0tMeHRibVYzSm5QTXh2Tm1vcWt0T2FFVDl4bFJpVm1yV3Rsd2RteUM2TDRLY25BT1hkOGJsbEljUDh6Ty1QZG1wNzFCc0F5S29tNG4xYWFNSlpHczEtWW1zM05GSVRRQmFlNlFVeEZ0YzRmNFpuUG9LcUUyeWNYNm92VkhnY0VvRWZlOUlIMjlhaVJJ?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Atlantic Nickel avalia implantar caminhão híbrido em sua operação na BA",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-11-11T19:02:08+00:00",
+   "fonte": "Revista Minérios",
+   "escopo": "setorial",
+   "link": "https://revistaminerios.com.br/atlantic-nickel-caminhao-hibrido-operacao-bahia/",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Terras raras e minerais críticos: o que são e o acordo Brasil-Índia - G1",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-02-21T08:00:00+00:00",
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxQMWVtMFVyQjVRTHViSjZxa1hobmdnbkEyUkNQMGVuY2dzcjNURXQtbEFINmgzdmRCQnJ6dG1WdE9YXzJtS2lnNnYxOVhfLXZrbURjUGRNcVdkYnNXU0piVURVTE16bEdyZVZROXBJcWw2VXVsNUJIX2hEOTdyU3ZXeGczQ25kcFdvUldnNnhpUUVaQ0lqYS1EbUUzeVgwRmNRRmRScw?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Terras raras: a bateria geopolítica do Brasil no G20 – 2026 - Coluna Política",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-10-12T19:05:24+00:00",
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPQUQ0YVpmbklJZ1ZqOHgwdXM0bWVMc1otTjljS2lEbF9sZXNJci00ZS1hSXJrRzlCV1BTVFFFeS1CNUpWbXhIWHNlcHNsenRBOG9DZ2t1ZjIyRVU3MUVLdTl2Z24za2Mtd2ViakNBY1lsX0tZVlpQLUF1UWs1SC1HNkd6N1FDbjZKZk1HbVMyaWtmZ2ZKWUFWSUhjaw?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Mineradora canadense quer investir R$ 150 milhões em projeto de minerais críticos no Vale do Lítio - revistaforum.com.br",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-06-22T07:00:00+00:00",
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "link": "https://news.google.com/rss/articles/CBMizgFBVV95cUxOZ3l3ek9Sd2pLeVNNTmdBWDZvTXQxd1JwanR3Zmg3U0xGaFdpT0QxLXhlRWpHVExMeTByRUtqYWZ6bFlFeXR4NXBIWjJaby1FTDJQdkxyc0RnWS1DTnlPM1VPbGlVZVgtZTNUalloRlNNQTdBZ05xcjVsVVAyZUFsaGhUeG55eGxDTHdwb1BNR1g3VjNNYVVnWWhWamQtb1ViRGlqUTFfUXlIam5keUxtcVpzRlpsNkhPeVQ0TTVXa3ZyWmcxUEk2MWJSUTA0dw?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Gold Digger: Meeka grits teeth with $40m placement to fund WA gold ramp-up",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-09-25T07:15:16+00:00",
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "link": "https://stockhead.com.au/resources/gold-digger-meeka-grits-teeth-with-40m-placement-to-fund-wa-gold-ramp-up/",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  },
+  {
+   "title": "Rare Earth Americas sees leach recovery boost at Alpha project in Brazil - Mining.com",
+   "regional": 0,
+   "regiao_termo": null,
+   "published_at": "2026-11-03T23:32:57+00:00",
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "link": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNUW9Vb3JiR1oxUlQ3azlyTzA1dk9VTkpLMlpfb0NJUG40emtaV3RmT2JXOER3QWRvRjZ0ZG9uT0FXV0tZaEhJX1EzRHp4UHAyal93NU9QQkpmZ1MtZ3Zhc2dLdkl6Wm1uWE1yYmVSbVhfU3poUDAxd3BrWHRlRkNpOVoxUGktdVdVZEVjSVY0UVlUeDM0M1NTS0JoWko?oc=5",
+   "gab_projetos": [],
+   "gab_ligacao_opcional": false,
+   "gab_degraus": null
+  }
+ ]
+}
