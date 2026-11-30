@@ -491,3 +491,28 @@ node tests/js/analises_escopo.js > /dev/null
 node tests/js/cartografia.js > /dev/null
 node tests/js/municipios_origem.js > /dev/null
 ```
+
+## Relatórios (Frente 9)
+
+Implementação de 30/11/2026 do planejamento dos quatro relatórios. Página separada `public/relatorio.html`, aberta pelo item
+**Relatórios** do menu lateral (`#relatorios-nav` em `painel.html`/`painel.js`) e pelo botão "Relatório em PDF" das duas abas de
+Previsão (`/relatorio.html#estado`). Quatro tipos: **Estado** (previsão, CFEM, produção, empresas, impacto ambiental, radar),
+**Município** (quem atua, minérios, CFEM, impacto, radar, energia), **Empresa** (só as que têm produção e energia cruzadas: ficha,
+impacto, notícias) e **Minério** (nome em cada base, quantidade, produção beneficiada, municípios, impacto, empresas, energia
+projetada). O endereço guarda a escolha (`#municipio/5200555`, `#empresa/86902053`, `#minerio/niquel`). "Salvar como PDF" usa a
+impressão do navegador com a folha A4 de `relatorio.css`.
+
+- **Sem endpoint novo.** Lê `/api/atlas`, `/api/empresas`, `/api/empresas/atlas`, `/api/territorio/risco.geojson` e
+  `/api/previsao2` (atrás da sessão) e os dois arquivos que já eram públicos (`/data/previsao/previsao_v1.json`,
+  `/data/noticias/latest.json`). A página confere `/api/auth/me` antes de tudo.
+- **Arquivos.** `relatorio.js` (seletor, carga das bases, endereço, PDF), `relatorio-blocos.js` (contas puras em `CALC`, que rodam no
+  Node, e o desenho de cada bloco), `relatorio-catalogo.js` (chaves de ligação: nome normalizado, catálogo de minérios com o nome em
+  cada base, apelidos de empresa). Os apelidos da própria base (`alias` de `atlas_empresas.json`) entram sozinhos; o catálogo só
+  completa. Textos em `i18n.js`, chaves `rl.*`.
+- **Decisões aplicadas** (as sugestões do plano): "cvm" do Município = **CFEM** (a CVM segue fora, ver "Dados da CVM" acima);
+  página separada; catálogo com as 12 substâncias de maior CFEM + terras raras e lítio; lista de empresas lida da base.
+- **Limites declarados nos próprios blocos.** Radar do município: notícias recentes do radar e as que a aba Empresas ligou a empresas,
+  que citam o município. Impacto da empresa: só projetos cujo titular casa com o nome ou um apelido (o relatório lista quais). Série
+  beneficiada: os 5 minérios da previsão 1. Energia por minério: os minérios da previsão 2.
+- **Testes.** `tests/test_relatorios.py` (no `validate-web.yml` e no robô): acesso só pela API, catálogo contra cada base, somas do
+  Estado contra Atlas e Empresas, chaves de tradução montadas no código. `test_i18n.py` varre os três scripts.

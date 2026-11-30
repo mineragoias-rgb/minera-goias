@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex">
+<title data-i18n="title.relatorio">Relatórios | Minera Goiás</title>
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="apple-touch-icon" href="/icon.png">
+<link rel="stylesheet" href="/style.css?v=20261130r">
+<link rel="stylesheet" href="/relatorio.css?v=20261130a">
+</head>
+<body class="rl-body">
+<header class="app-header rl-top">
+  <a class="brand" href="/painel.html"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>minera goiás<small data-i18n="rl.marca">Relatórios</small></span></a>
+  <div class="rl-top-acoes">
+    <a class="btn outline" href="/painel.html" data-i18n="rl.voltar">← Voltar ao painel</a>
+    <button type="button" class="btn" id="rl-pdf" disabled data-i18n="rl.pdf">Salvar como PDF ↓</button>
+    <div class="lang-switch" role="group" data-i18n-attr="aria-label:lang.aria" aria-label="Selecionar idioma"><button type="button" data-lang="pt">PT</button><button type="button" data-lang="en">EN</button></div>
+  </div>
+</header>
+
+<main class="rl-main">
+  <section class="rl-controle" aria-labelledby="rl-controle-t">
+    <h1 id="rl-controle-t" data-i18n="rl.titulo">Relatórios</h1>
+    <p class="rl-sub" data-i18n="rl.sub">Escolha o tipo, escolha o que quer ver e salve em PDF. Cada bloco mostra a fonte e o período dos números.</p>
+    <div class="rl-tipos" role="tablist" data-i18n-attr="aria-label:rl.tiposAria" aria-label="Tipo de relatório">
+      <button type="button" role="tab" data-tipo="estado" aria-selected="true" data-i18n="rl.tipo.estado">Estado</button>
+      <button type="button" role="tab" data-tipo="municipio" aria-selected="false" data-i18n="rl.tipo.municipio">Município</button>
+      <button type="button" role="tab" data-tipo="empresa" aria-selected="false" data-i18n="rl.tipo.empresa">Empresa</button>
+      <button type="button" role="tab" data-tipo="minerio" aria-selected="false" data-i18n="rl.tipo.minerio">Minério</button>
+    </div>
+    <form class="rl-sel" id="rl-form">
+      <div class="rl-sel-campo" id="rl-sel-campo" hidden>
+        <label for="rl-item" id="rl-item-label"></label>
+        <select id="rl-item"></select>
+      </div>
+      <p class="rl-sel-estado" id="rl-sel-estado" data-i18n="rl.estadoSemEscolha">O relatório do Estado é sempre Goiás inteiro.</p>
+      <button type="submit" class="btn" id="rl-gerar" data-i18n="rl.gerar">Gerar relatório</button>
+    </form>
+    <p class="rl-dica" id="rl-dica"></p>
+  </section>
+
+  <div id="rl-erro" class="error" role="alert"></div>
+  <div id="rl-carregando" class="loading" role="status" hidden data-i18n="rl.carregando">Carregando as bases…</div>
+
+  <article class="rl-relatorio" id="rl-relatorio" hidden aria-live="polite">
+    <div class="rl-cab">
+      <div class="rl-cab-marca"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>minera goiás</span></div>
+      <p class="rl-cab-tipo" id="rl-cab-tipo"></p>
+      <h2 class="rl-cab-titulo" id="rl-cab-titulo"></h2>
+      <p class="rl-cab-meta" id="rl-cab-meta"></p>
+    </div>
+    <div id="rl-blocos"></div>
+    <div class="rl-rodape">
+      <h2 data-i18n="rl.rodapeT">Fontes e limites</h2>
+      <p data-i18n="rl.rodape1">Os números saem das mesmas bases das abas do painel, no estado em que estão no repositório. Nenhum número foi digitado à mão: cada bloco traz a fonte e o período.</p>
+      <p data-i18n="rl.rodape2">CFEM é arrecadação declarada à ANM, não produção. A produção das empresas é a que elas mesmas publicam. A energia é a carga na CCEE em Goiás. O impacto ambiental é potencial, do estudo Mineração e Cerrado do Squad 2. Dados ainda em validação técnica.</p>
+      <p data-i18n="rl.rodape3">Documento de uso interno: nomeia empresas, por isso fica atrás do login.</p>
+    </div>
+  </article>
+</main>
+
+<script src="/i18n.js?v=20261130r"></script>
+<script src="/relatorio-catalogo.js?v=20261130a"></script>
+<script src="/relatorio-blocos.js?v=20261130a"></script>
+<script src="/relatorio.js?v=20261130a"></script>
+</body>
+</html>
