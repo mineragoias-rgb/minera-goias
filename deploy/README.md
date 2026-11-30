@@ -34,6 +34,32 @@ As versões ficam em `/srv/minera-goias/releases/`; arquivos persistentes ficam 
 
 Os scripts e units deste diretório são instalados como arquivos de administração pertencentes a root. Mudá-los no GitHub **não** altera automaticamente a infraestrutura. Apenas código da aplicação, interface e dependências de execução acompanham a publicação.
 
+## Limpeza das versões antigas
+
+Cada commit no `main` vira uma versão nova em `/srv/minera-goias/releases/`: uma cópia inteira do repositório (≈ 280 MB em
+nov/2026) com o próprio venv. Sem limpeza, o disco enche e a VPS para de publicar sem avisar (a CI fica verde, mas o site segue
+na versão anterior). Desde 30/11/2026, `prepare-release.py` apaga as versões antigas antes de preparar a nova e guarda três
+(`MANTER_VERSOES`): a nova, a que estava no ar — para onde `deploy.sh` volta se a nova falhar depois da troca — e mais uma. Só
+apaga diretórios com nome de commit; a versão no ar nunca sai. O teste fica em `tests/test_deploy.py`.
+
+Como o script é instalado como arquivo de administração, a mudança só vale depois de reinstalado na VPS (como root). Copie do
+clone que o próprio deploy mantém, que já tem o `main` atualizado mesmo quando a publicação está parada:
+
+```sh
+git -C /srv/minera-goias/repository fetch origin main
+git -C /srv/minera-goias/repository show origin/main:deploy/prepare-release.py > /tmp/prepare-release.py
+sudo install -o root -g root -m 755 /tmp/prepare-release.py /usr/local/lib/minera-goias/prepare-release.py
+sudo systemctl start minera-goias-deploy.service      # roda já, sem esperar o timer
+journalctl -u minera-goias-deploy.service -n 30        # deve listar "Removed old release" e "Published"
+df -h /srv
+```
+
+Se o disco estiver tão cheio que nem o `fetch` funcione, apague antes, à mão, as versões que não são a do ar:
+
+```sh
+cd /srv/minera-goias/releases && ls -1t | grep -v "$(basename "$(readlink /srv/minera-goias/current)")" | tail -n +2 | xargs -r sudo rm -rf
+```
+
 ## DNS e HTTPS
 
 Configure no Registro.br:
