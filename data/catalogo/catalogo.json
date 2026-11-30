@@ -1,6 +1,6 @@
 {
  "meta": {
-  "built_on": "2026-11-27",
+  "built_on": "2026-11-30",
   "versao_base": "v1",
   "gerado_por": "scripts/build_catalogo_painel.py",
   "nota": "Última atualização de pacote gerado vem do built_on que o próprio pacote grava; a de arquivo bruto vem da data do último commit que o tocou. Volume e período são contados abrindo o arquivo, não digitados."
@@ -394,7 +394,7 @@
    "familia": "Monitoramento",
    "natureza": "coletada",
    "origem": "Coletor de notícias do projeto, lendo feeds de veículos do setor",
-   "atualizado_em": "2026-11-26",
+   "atualizado_em": "2026-11-29",
    "periodo": "Acervo por mês",
    "volume": "180 matérias na última coleta",
    "onde": "public/data/noticias/latest.json e meses/*.json",
@@ -419,7 +419,7 @@
      "public/data/noticias/meses/2026-11.json",
      "public/data/noticias/meses/anteriores.json"
     ],
-    "tamanho_mb": 4.2,
+    "tamanho_mb": 4.3,
     "formatos": [
      "json"
     ]
@@ -495,7 +495,7 @@
    "familia": "Produção e energia",
    "natureza": "derivada",
    "origem": "SIGMINE, CFEM e Cadastro Mineiro (ANM), carga da CCEE e radar de notícias",
-   "atualizado_em": "2026-11-26",
+   "atualizado_em": "2026-11-30",
    "volume": "2261 empresas · 2 processos",
    "onde": "data/empresas/mapa_empresas.json · API /api/empresas/mapa",
    "mede": "Ponto da empresa: o processo dela que mais recolheu CFEM em 2022–2026 (sem CFEM, o maior título de lavra; senão, o maior processo).",
