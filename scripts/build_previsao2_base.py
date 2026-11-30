@@ -284,6 +284,14 @@ if prev1:
 # ------------------------------------------------------------------------------------- etapa 2: projetos novos (scripts/previsao2_novos.py)
 PN = json.loads(PREMISSAS_NOVOS.read_text(encoding="utf-8"))
 novos = previsao2_novos.calcular(P, PN, REPO, nivel_a, media, por_mineral, ANOS, eficiencia, CENARIOS, ANO0)
+# projeção única: cada mineral com vigentes + projetos novos (curados pelo mineral do projeto, cauda pelo mineral do processo)
+por_mineral_geral = {}
+for cen in CENARIOS:
+    soma = {m: list(v) for m, v in por_mineral[cen].items()}
+    for m, v in novos["por_mineral"][cen].items():
+        base = soma.setdefault(m, [0.0] * len(ANOS))
+        soma[m] = [round(x + y, 1) for x, y in zip(base, v)]
+    por_mineral_geral[cen] = dict(sorted(soma.items(), key=lambda kv: -kv[1][0]))
 totais_geral = {c: [dict(ano=v["ano"], vigentes_mwh=v["energia_mwh"], provaveis_mwh=n["provaveis_mwh"], possiveis_mwh=n["possiveis_mwh"],
                          novos_mwh=n["energia_mwh"], curados_mwh=n["curados_mwh"], cauda_mwh=n["cauda_mwh"],
                          energia_mwh=round(v["energia_mwh"] + n["energia_mwh"], 1)) for v, n in zip(totais[c], novos["totais"][c])] for c in CENARIOS}
@@ -299,7 +307,7 @@ pacote = dict(
                     "Não inclui autoprodução (a CMOC gera parte da própria eletricidade).")),
     premissas=dict(cenarios=P["cenarios"], fontes_premissas=P["premissas_fontes"], regras=P["regras"], grupos=G),
     nivel_a=nivel_a, nivel_b=nivel_b, totais=totais, por_mineral=por_mineral, anos=ANOS, conciliacao_2025=conciliacao,
-    comparacao_previsao1=comparacao, novos=novos, totais_geral=totais_geral)
+    comparacao_previsao1=comparacao, novos=novos, totais_geral=totais_geral, por_mineral_geral=por_mineral_geral)
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 SAIDA.write_text(json.dumps(pacote, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

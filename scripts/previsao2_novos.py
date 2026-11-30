@@ -130,6 +130,7 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
     projetos = []
     curados = {c: [0.0] * len(anos) for c in cenarios}
     por_cat = {c: {k: [0.0] * len(anos) for k in CATEGORIAS} for c in cenarios}  # curados + cauda, por categoria
+    por_min = {c: defaultdict(lambda: [0.0] * len(anos)) for c in cenarios}       # curados + cauda, por mineral (entra na projeção única)
     for pr in PN["projetos"]:
         prod = {int(a): float(v) for a, v in pr["producao"]["anos"].items()}
         w = pesos[pr["maturidade"]]
@@ -140,6 +141,7 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
             for i, a in enumerate(anos):
                 e = bruto[a] * w[c] * (eficiencia(c, a) if a > ano0 else 1.0)
                 curados[c][i] += e
+                por_min[c][pr["mineral"]][i] += e
                 por_cat[c][categoria_mat(pr["maturidade"])][i] += e
                 pts.append(dict(ano=a, producao=round(prod.get(a, 0.0), 4), energia_mwh=round(e, 1)))
             serie[c] = pts
@@ -257,6 +259,7 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
                     cauda_cat[c][cat][i] += e
                     por_cat[c][cat][i] += e
                     e_m[(c, a)] += e
+                    por_min[c][m][i] += e
         por_mineral_cauda.append(dict(
             mineral=m, processos=sum(1 for c in cand if c["motivo"] == "soma" and c["mineral"] == m),
             inicios_ate_2028=round(sum(ent[a] for a in (2026, 2027, 2028)), 2), inicios_ate_2030=round(sum(ent[a] for a in range(2026, 2031)), 2),
@@ -303,4 +306,6 @@ def calcular(P, PN, REPO, nivel_a, media, por_mineral, anos, eficiencia, cenario
     totais = {c: [dict(ano=a, curados_mwh=round(curados[c][i], 1), cauda_mwh=round(cauda_serie[c][i], 1),
                        provaveis_mwh=round(por_cat[c]["provaveis"][i], 1), possiveis_mwh=round(por_cat[c]["possiveis"][i], 1),
                        energia_mwh=round(curados[c][i] + cauda_serie[c][i], 1)) for i, a in enumerate(anos)] for c in cenarios}
-    return dict(regras=PN["regras"], pesos_maturidade=pesos, projetos=projetos, acompanhados=acompanhados, cauda=cauda, totais=totais)
+    por_mineral_novos = {c: {m: [round(v, 1) for v in s] for m, s in sorted(por_min[c].items())} for c in cenarios}
+    return dict(regras=PN["regras"], pesos_maturidade=pesos, projetos=projetos, acompanhados=acompanhados, cauda=cauda, totais=totais,
+                por_mineral=por_mineral_novos)

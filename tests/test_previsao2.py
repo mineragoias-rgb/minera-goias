@@ -107,6 +107,10 @@ class Previsao2Tests(unittest.TestCase):
                 cd = nv['cauda']['serie'][cen][i]
                 self.assertAlmostEqual(cd['provaveis_mwh'] + cd['possiveis_mwh'], cd['energia_mwh'], delta=1)
             self.assertEqual(nv['totais'][cen][0]['energia_mwh'], 0.0)  # 2025 é observado: nada novo
+        # projeção única: por mineral, vigentes + novos fecha com o total de cada cenário e ano
+        for cen in ('baixo', 'referencia', 'alto'):
+            for i, g in enumerate(self.d['totais_geral'][cen]):
+                self.assertAlmostEqual(sum(v[i] for v in self.d['por_mineral_geral'][cen].values()), g['energia_mwh'], delta=5)
         cat = {p['id']: p['categoria'] for p in nv['projetos']}
         self.assertEqual(cat['NOV_SURUCA'], 'possiveis')
         self.assertEqual({cat[k] for k in ('NOV_SAUVA', 'NOV_CARINA', 'NOV_PILAR')}, {'provaveis'})

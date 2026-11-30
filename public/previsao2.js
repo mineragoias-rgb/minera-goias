@@ -13,10 +13,9 @@ const COR_P1='#57768b';
 const COR_SEG=['#0f6fb0','#c2681b','#0d9488','#b03a55','#8250c4','#d7a43a','#3f8f3f','#a0522d'];
 const COR_OUTROS='#9fb3c2';
 const COR_NOVOS={curados:'#1f7a4d',cauda:'#8cc9a1'};
-const COR_CAT={vigentes:'#cfdde8',provaveis:'#4fae7f',possiveis:'#b5e0c4'};
 const COR_PROJ=['#1f7a4d','#2b6cb0','#9c4221','#6b46c1','#b7791f'];
 const FONT=12,CHAR=FONT*.58,TOP_SEG=7;
-let d=null,loaded=false,aba='previsao',cenario='referencia',quebra='mineral',opSel=null,escopo='todos';
+let d=null,loaded=false,aba='previsao',cenario='referencia',quebra='mineral',opSel=null;
 
 const fmt=(v,c=0)=>v==null||!Number.isFinite(v)?'—':I18N.num(v,{maximumFractionDigits:c,minimumFractionDigits:c});
 const twh=v=>fmt(v/1e6,2);
@@ -29,11 +28,9 @@ const nomeModelo=m=>({proporcional:t('p2.mod.proporcional'),fixo_variavel:t('p2.
 const tip=(...p)=>p.filter(x=>x!=null&&x!=='').map(E).join('&#10;');
 const largura=id=>Math.max(280,Math.round((el(id).clientWidth||860)));
 const vigDe=(c,a)=>d.totais[c].find(r=>r.ano===a);
-const comNovos=()=>escopo!=='vigentes'&&!!d.totais_geral;
-const comPossiveis=()=>escopo==='todos'&&!!d.totais_geral;
-const geralDe=(c,a)=>d.totais_geral[c].find(r=>r.ano===a);
-const totalDe=(c,a)=>{if(!comNovos())return vigDe(c,a);const g=geralDe(c,a),poss=comPossiveis()?g.possiveis_mwh:0;
- return {...g,possiveis_mwh:poss,novos_mwh:g.provaveis_mwh+poss,energia_mwh:g.vigentes_mwh+g.provaveis_mwh+poss}};
+// Uma projeção só: em cada cenário, vigentes + prováveis + possíveis (o detalhe dos novos fica na sub-aba Projetos novos).
+const comNovos=()=>!!d.totais_geral;
+const totalDe=(c,a)=>(comNovos()?d.totais_geral:d.totais)[c].find(r=>r.ano===a);
 const novoDe=(c,a)=>d.novos.totais[c].find(r=>r.ano===a);
 const nomeMat=m=>({'EXPANSÃO':t('p2.mat.expansao'),'PROVÁVEL':t('p2.mat.provavel'),'POSSÍVEL':t('p2.mat.possivel'),'SINAL':t('p2.mat.sinal'),'OPERAÇÃO':t('p2.mat.operacao')}[m]||m);
 const nomeMotivo=m=>({soma:t('p2.mot.soma'),mercado:t('p2.mot.mercado'),titular_contado:t('p2.mot.titular'),amianto:t('p2.mot.amianto'),sem_coeficiente:t('p2.mot.semCoef'),sem_mineral:t('p2.mot.semMineral')}[m]||m);
@@ -106,48 +103,31 @@ function metricas(){
   m(t('p2.k.base',{a:ano(a0)}),twh(r0.energia_mwh)+' TWh',t('p2.k.baseSub',{m:fmt(vigDe('referencia',a0).metalurgia_mwh/r0.energia_mwh*100,0)}))
   +m(t('p2.k.fim',{a:ano(a1)}),twh(r1.energia_mwh)+' TWh',t('p2.k.fimSub',{lo:twh(b1.energia_mwh),hi:twh(h1.energia_mwh)}))
   +m(t('p2.k.cagr'),(cagr>=0?'+':'')+fmt(cagr*100,2)+'% '+t('p2.k.aa'),t('p2.k.cagrSub',{a:ano(a0),b:ano(a1)}))
-  +(comNovos()?(()=>{const pico=d.anos.map(a=>totalDe('referencia',a)).reduce((x,y)=>y.novos_mwh>x.novos_mwh?y:x);
-    return m(t(comPossiveis()?'p2.k.novos':'p2.k.novosProv',{a:ano(pico.ano)}),gwh(pico.novos_mwh)+' GWh',(comPossiveis()?t('p2.k.novosSub',{p:gwh(pico.provaveis_mwh),q:gwh(pico.possiveis_mwh)}):t('p2.k.novosProvSub')))})()
+  +(comNovos()?m(t('p2.k.projecao'),fmt(d.nivel_a.length+d.nivel_b.reduce((s,g)=>s+g.empresas,0))+' + '+fmt(d.novos.projetos.length),
+     t('p2.k.projecaoSub',{n:fmt(d.novos.projetos.length),p:fmt((d.novos.cauda.por_motivo.soma||{processos:0}).processos)}))
    :m(t('p2.k.ops'),fmt(d.nivel_a.length)+' + '+fmt(d.nivel_b.reduce((s,g)=>s+g.empresas,0)),t('p2.k.opsSub',{n:fmt(d.nivel_a.length)})))}
 function graficoTotal(){
  const A=d.anos,w=largura('p2-total'),p1=d.comparacao_previsao1&&d.comparacao_previsao1.total.referencia||{};
  const series=CEN.map(c=>({nome:nomeCen(c),cor:COR_CEN[c],largura:c===cenario?3:2,pontos:A.map(a=>({x:a,y:totalDe(c,a).energia_mwh/1e6}))}));
  const pp=A.filter(a=>p1[String(a)]!=null).map(a=>({x:a,y:p1[String(a)]/1e6}));
  if(pp.length)series.push({nome:t('p2.c.p1'),cor:COR_P1,tracejado:true,pontos:pp});
- const cn=nomeCen(cenario),areas=[{nome:t('p2.c.areaVig',{c:cn}),cor:COR_CAT.vigentes,campo:'vigentes'}];
- if(comNovos())areas.push({nome:t('p2.c.areaProv',{c:cn}),cor:COR_CAT.provaveis,campo:'provaveis'});
- if(comPossiveis())areas.push({nome:t('p2.c.areaPoss',{c:cn}),cor:COR_CAT.possiveis,campo:'possiveis'});
- const val=(campo,a)=>{const r=totalDe(cenario,a);return campo==='vigentes'?vigDe(cenario,a).energia_mwh:r[campo+'_mwh']};
- for(const ar of areas)ar.valores=Object.fromEntries(A.map(a=>[a,val(ar.campo,a)/1e6]));
- el('p2-total').innerHTML=linhas(w,series,{aria:t('p2.c.totalT'),fy:v=>fmt(v,1),areas,
-  tipAno:a=>[ano(a),...areas.map(ar=>`${ar.nome}: ${twh(val(ar.campo,a))} TWh`),...CEN.map(c=>`${t('p2.c.totalCen',{c:nomeCen(c)})}: ${twh(totalDe(c,a).energia_mwh)} TWh`),
-   p1[String(a)]!=null?`${t('p2.c.p1')}: ${twh(p1[String(a)])} TWh`:null]})
-  +legenda([...areas.map(ar=>[ar.nome,ar.cor]),...CEN.map(c=>[t('p2.c.totalCen',{c:nomeCen(c)}),COR_CEN[c],true]),...(pp.length?[[t('p2.c.p1'),COR_P1,true]]:[])]);
- tabelaCategorias()}
-function tabelaCategorias(){
- if(!d.totais_geral){el('p2-cat').innerHTML='';return}
- const A=[2030,2040],g=geralDe;
- el('p2-cat').innerHTML=tabela([t('p2.h.cenario'),...A.flatMap(a=>[t('p2.h.vigAno',{a:ano(a)}),t('p2.h.provAno',{a:ano(a)}),t('p2.h.possAno',{a:ano(a)})])],
-  CEN.map(c=>[E(nomeCen(c)),...A.flatMap(a=>{const r=g(c,a);return [twh(r.vigentes_mwh),twh(r.vigentes_mwh+r.provaveis_mwh),twh(r.vigentes_mwh+r.provaveis_mwh+r.possiveis_mwh)]})]),
-  [1,2,3,4,5,6])+`<p class="mk-note">${E(t('p2.t.catNota'))}</p>`}
-function segNovos(){
- if(!comNovos())return [];
- const A=d.anos,v=k=>Object.fromEntries(A.map(a=>[a,novoDe(cenario,a)[k]]));
- const w=a=>totalDe(cenario,a);
- return [{nome:t('p2.c.provaveis'),cor:COR_CAT.provaveis,valores:Object.fromEntries(A.map(a=>[a,w(a).provaveis_mwh]))},
-  ...(comPossiveis()?[{nome:t('p2.c.possiveis'),cor:COR_CAT.possiveis,valores:Object.fromEntries(A.map(a=>[a,w(a).possiveis_mwh]))}]:[])]}
-function segmentos(){return [...segVigentes(),...segNovos()]}
-function segVigentes(){
+ el('p2-total').innerHTML=linhas(w,series,{aria:t('p2.c.totalT'),fy:v=>fmt(v,1),
+  tipAno:a=>[ano(a),...CEN.map(c=>`${nomeCen(c)}: ${twh(totalDe(c,a).energia_mwh)} TWh`),p1[String(a)]!=null?`${t('p2.c.p1')}: ${twh(p1[String(a)])} TWh`:null]})
+  +legenda([...CEN.map(c=>[nomeCen(c),COR_CEN[c]]),...(pp.length?[[t('p2.c.p1'),COR_P1,true]]:[])])}
+function segmentos(){return segProjecao()}
+function segProjecao(){
  const A=d.anos;
  if(quebra==='operacao'){
   const segs=d.nivel_a.map(o=>({nome:o.nome+(o.metalurgia?' ⚙':''),valores:Object.fromEntries(o.serie[cenario].map(p=>[p.ano,p.energia_mwh]))}));
+  if(d.novos){for(const pr of d.novos.projetos)segs.push({nome:pr.nome,valores:Object.fromEntries(pr.serie[cenario].map(p=>[p.ano,p.energia_mwh]))});
+   segs.push({nome:t('p2.c.caudaOp'),valores:Object.fromEntries(d.novos.cauda.serie[cenario].map(p=>[p.ano,p.energia_mwh]))})}
   const b={};for(const g of d.nivel_b)for(const p of g.serie[cenario])b[p.ano]=(b[p.ano]||0)+p.energia_mwh;
-  segs.sort((x,y)=>(y.valores[A[0]]||0)-(x.valores[A[0]]||0));
+  const peso=g=>Math.max(...A.map(a=>g.valores[a]||0));segs.sort((x,y)=>peso(y)-peso(x));
   const top=segs.slice(0,TOP_SEG).map((g,i)=>({...g,cor:COR_SEG[i]})),resto={};
   for(const g of segs.slice(TOP_SEG))for(const a of A)resto[a]=(resto[a]||0)+(g.valores[a]||0);
   for(const a of A)resto[a]=(resto[a]||0)+(b[a]||0);
   return [...top,{nome:t('p2.c.outrasOps'),cor:COR_OUTROS,valores:resto}]}
- const pm=d.por_mineral[cenario],ms=Object.keys(pm).sort((x,y)=>pm[y][0]-pm[x][0]);
+ const pm=(d.por_mineral_geral||d.por_mineral)[cenario],ms=Object.keys(pm).sort((x,y)=>Math.max(...pm[y])-Math.max(...pm[x]));
  const top=ms.slice(0,TOP_SEG).map((m,i)=>({nome:m,cor:COR_SEG[i],valores:Object.fromEntries(A.map((a,j)=>[a,pm[m][j]]))}));
  const resto={};for(const m of ms.slice(TOP_SEG))A.forEach((a,j)=>{resto[a]=(resto[a]||0)+pm[m][j]});
  return [...top,{nome:t('p2.c.outrosMin'),cor:COR_OUTROS,valores:resto}]}
@@ -158,10 +138,9 @@ function graficoComposicao(){
   +legenda(segs.map(g=>[g.nome,g.cor]))}
 function tabelaAnos(){
  if(comNovos()){
-  const cp=comPossiveis();
-  el('p2-anos').innerHTML=tabela([t('p2.h.ano'),...CEN.map(nomeCen),t('p2.h.vigentes'),t('p2.h.provaveis'),...(cp?[t('p2.h.possiveis')]:[])],
-   d.anos.map(a=>{const g=totalDe(cenario,a);return [ano(a),...CEN.map(c=>twh(totalDe(c,a).energia_mwh)),twh(g.vigentes_mwh),gwh(g.provaveis_mwh),...(cp?[gwh(g.possiveis_mwh)]:[])]}),[1,2,3,4,5,6])
-   +`<p class="mk-note">${E(t('p2.t.anosNotaNovos',{c:nomeCen(cenario)}))}</p>`;return}
+  el('p2-anos').innerHTML=tabela([t('p2.h.ano'),...CEN.map(nomeCen),t('p2.h.metalurgia'),t('p2.h.nivelA'),t('p2.h.nivelB'),t('p2.h.novos')],
+   d.anos.map(a=>{const v=vigDe(cenario,a),g=totalDe(cenario,a);return [ano(a),...CEN.map(c=>twh(totalDe(c,a).energia_mwh)),twh(v.metalurgia_mwh),twh(v.nivel_a_mwh),twh(v.nivel_b_mwh),twh(g.novos_mwh)]}),[1,2,3,4,5,6,7])
+   +`<p class="mk-note">${E(t('p2.t.anosNotaUnica',{c:nomeCen(cenario)}))}</p>`;return}
  el('p2-anos').innerHTML=tabela([t('p2.h.ano'),...CEN.map(nomeCen),t('p2.h.metalurgia'),t('p2.h.nivelA'),t('p2.h.nivelB')],
   d.anos.map(a=>[ano(a),...CEN.map(c=>twh(vigDe(c,a).energia_mwh)),twh(vigDe(cenario,a).metalurgia_mwh),twh(vigDe(cenario,a).nivel_a_mwh),twh(vigDe(cenario,a).nivel_b_mwh)]),[1,2,3,4,5,6])
   +`<p class="mk-note">${E(t('p2.t.anosNota',{c:nomeCen(cenario)}))}</p>`}
@@ -182,7 +161,7 @@ function exportar(){
    for(const p of d.novos.cauda.serie[c]){ls.push([p.ano,c,'provavel','novo_cauda','cauda (modelo de precursores)','','','nao','',p.provaveis_mwh]);
     ls.push([p.ano,c,'possivel','novo_cauda','cauda (modelo de precursores)','','','nao','',p.possiveis_mwh])}}}
  csv('minera-goias-previsao2.csv',cab,ls)}
-function desenharPrevisao(){metricas();el('p2-nota').textContent=t(comNovos()?'p2.notaNovos':'p2.nota');graficoTotal();graficoComposicao();tabelaAnos();tabelaComparacao()}
+function desenharPrevisao(){metricas();el('p2-nota').textContent=t(comNovos()?'p2.notaUnica':'p2.nota');graficoTotal();graficoComposicao();tabelaAnos();tabelaComparacao()}
 
 /* ---------- sub-tab 2: operations ---------- */
 const serieDe=(o,c,a)=>o.serie[c].find(p=>p.ano===a);
@@ -343,10 +322,7 @@ async function load(){
   d=await api('/previsao2');tooltip();
   el('p2-cen').innerHTML=CEN.map(c=>`<option value="${c}">${E(nomeCen(c))}</option>`).join('');el('p2-cen').value=cenario;
   el('p2-quebra').innerHTML=`<option value="mineral">${E(t('p2.f.porMineral'))}</option><option value="operacao">${E(t('p2.f.porOperacao'))}</option>`;
-  if(!d.novos){escopo='vigentes';document.querySelector('#p2-tabs [data-p2="novos"]').hidden=true}
-  el('p2-escopo').innerHTML=`<option value="todos">${E(t('p2.f.escopoTodos'))}</option><option value="provaveis">${E(t('p2.f.escopoProvaveis'))}</option>`
-   +`<option value="vigentes">${E(t('p2.f.escopoVigentes'))}</option>`;
-  el('p2-escopo').value=escopo;el('p2-escopo').disabled=!d.novos;el('p2-escopo').onchange=()=>{escopo=el('p2-escopo').value;desenhar()};
+  if(!d.novos)document.querySelector('#p2-tabs [data-p2="novos"]').hidden=true;
   el('p2-cen').onchange=()=>{cenario=el('p2-cen').value;desenhar()};el('p2-quebra').onchange=()=>{quebra=el('p2-quebra').value;desenhar()};
   el('p2-export').onclick=exportar;
   document.querySelectorAll('#p2-tabs [data-p2]').forEach(b=>b.onclick=()=>mostrarAba(b.dataset.p2));
