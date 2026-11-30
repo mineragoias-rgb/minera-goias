@@ -33,7 +33,8 @@ const vigDe=(c,a)=>d.totais[c].find(r=>r.ano===a);
 const comNovos=()=>!!d.totais_geral;
 const totalDe=(c,a)=>(comNovos()?d.totais_geral:d.totais)[c].find(r=>r.ano===a);
 const novoDe=(c,a)=>d.novos.totais[c].find(r=>r.ano===a);
-const nomeMat=m=>({'EXPANSÃO':t('p2.mat.expansao'),'PROVÁVEL':t('p2.mat.provavel'),'POSSÍVEL':t('p2.mat.possivel'),'SINAL':t('p2.mat.sinal'),'OPERAÇÃO':t('p2.mat.operacao')}[m]||m);
+const nomeMat=m=>({'EXPANSÃO':t('p2.mat.expansao'),'PROVÁVEL':t('p2.mat.provavel'),'POSSÍVEL':t('p2.mat.possivel'),'SINAL':t('p2.mat.sinal'),'OPERAÇÃO':t('p2.mat.operacao'),
+ 'CONSTRUÇÃO':t('p2.mat.construcao'),'DEFINIDO':t('p2.mat.definido')}[m]||m);
 const nomeMotivo=m=>({soma:t('p2.mot.soma'),mercado:t('p2.mot.mercado'),titular_contado:t('p2.mot.titular'),amianto:t('p2.mot.amianto'),sem_coeficiente:t('p2.mot.semCoef'),sem_mineral:t('p2.mot.semMineral')}[m]||m);
 const nomeAco=m=>({ja_vigente:t('p2.aco.jaVigente'),mercado:t('p2.aco.mercado'),sem_capacidade:t('p2.aco.semCapacidade')}[m]||m);
 const nomeGml=g=>({metal_critico:t('p2.mlg.metal'),calcario:t('p2.mlg.calcario'),agregado:t('p2.mlg.agregado'),agua:t('p2.mlg.agua'),outro:t('p2.mlg.outro')}[g]||g);
@@ -296,6 +297,11 @@ function desenharPremissas(){
   return E(pts.map(p=>`${ano(p.ano)}: ${fmt(p.indice,2)}`).join(' · '))});
  el('p2-pr-curvas').innerHTML=tabela([t('p2.h.operacao'),...CEN.map(nomeCen)],d.nivel_a.map(o=>[E(o.nome),...ancoras(o)]));
  el('p2-pr-regras').innerHTML=Object.values(pr.regras).map(r=>`<li>${E(r)}</li>`).join('');
+ const MAT=[['p2.mat.operacao','p2.cl.operacao'],['p2.mat.expansao','p2.cl.expansao'],['p2.mat.construcao','p2.cl.construcao'],['p2.mat.definido','p2.cl.definido'],
+  ['p2.mat.provavel','p2.cl.provavelD'],['p2.mat.possivel','p2.cl.possivelD'],['p2.mat.sinal','p2.cl.sinal']];
+ el('p2-pr-mat').innerHTML=tabela([t('p2.h.maturidade'),t('p2.cl.exige')],MAT.map(([n,dsc])=>[`<b>${E(t(n))}</b>`,E(t(dsc))]));
+ el('p2-pr-anm').innerHTML=['p2.cl.anm1','p2.cl.anm2','p2.cl.anm3','p2.cl.anm4'].map(k=>`<li>${E(t(k))}</li>`).join('');
+ el('p2-pr-uso').innerHTML=['p2.cl.uso1','p2.cl.uso2','p2.cl.uso3','p2.cl.uso4'].map(k=>`<li>${E(t(k))}</li>`).join('');
  if(!d.novos)return;
  const pm=d.novos.pesos_maturidade;
  el('p2-pr-pesos').innerHTML=tabela([t('p2.h.maturidade'),...CEN.map(nomeCen)],Object.keys(pm).map(k=>[E(nomeMat(k)),...CEN.map(c=>fmt(pm[k][c],2))]),[1,2,3]);
