@@ -1,6 +1,6 @@
 {
  "mes": "2026-10",
- "materias": 1830,
+ "materias": 1831,
  "itens": [
   {
    "title": "Moradores de Caetité, na Bahia, veem a mina de ferro da Bamin, a ferrovia Fiol e o Porto Sul a caminho da portuguesa Mota-Engil, mas a troca depende de o TCU aceitar mudar o contrato e de R$ 7 bilhões da Vale",
@@ -5772,6 +5772,22 @@
    "setorial": 1,
    "fonte": "Busca · terras raras",
    "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Win for Lula boosts China’s foothold and gives Brazil rare earths leverage - South China Morning Post",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxOaHNESHVGdlBpTlhYNVpBdndnTmhCQlh1alFpUDBvUWNyNm9ZWkVDVm00OE9nd0UzbmVGZ2hKanpYTzQzVTE3X2hmTnY5MlhFSy1vV2ZzZldDWVJFem1KRU1PS3hoemlpWjZidkdTS3lnVGFlNEhsZkswMV96Nnp0bXRWQXVsZkQwdnU5X05vWVR3a045c09YR2hjSGxXaGQ5TDRta3o3Mmg0RXJXYVhCMlpPU3k2Z3Q3NThVVF9vVGVWZXZOQXc?oc=5",
+   "published_at": "2026-10-26T07:00:00+00:00",
+   "first_seen": "2026-11-30T14:41:34.539503+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
    "tema": "mineracao",
    "substancias": [
     "terras_raras"
