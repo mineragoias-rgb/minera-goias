@@ -173,6 +173,13 @@
   "CFEM_2026": {
    "nome": "ANM — CFEM de Goiás, jan–out/2026 (recolhimento mensal por empresa)",
    "url": "Squad 1/Dados brutos/ANM - CFEM/CFEM_Arrecadacao_2022_2026_GO.csv"
+  },
+  "SQUAD2_PREVISAO1": {
+   "nome": "Squad 2 — previsão 1: tendência do níquel (crescimento composto de 2010–2025)",
+   "url": "public/data/previsao/previsao_v1.json",
+   "trechos": [
+    "Níquel: crescimento_historico 0.0334, janela [2010, 2025]"
+   ]
   }
  },
  "operacoes": [
@@ -184,7 +191,7 @@
     "Níquel"
    ],
    "metalurgia": true,
-   "curva": "platô",
+   "curva": "tendência do Squad 2 (+3,3% a.a.)",
    "indice": {
     "baixo": {
      "2026": 1.0,
@@ -198,14 +205,16 @@
      "2026": 1.0
     }
    },
-   "justificativa": "Produção estável em 2024–2025 (39,4 mil t e 37–39 mil t de Ni) e CFEM de 2026 no mesmo ritmo de 2025. Barro Alto tem vida útil até 2041 (PERM) ou ~18 anos a partir de 2025 (Industrial Info): passa de 2040. No cenário baixo, Codemin (Niquelândia), com reservas em esgotamento segundo o PERM, deixa de operar em 2031 (−20% da produção, peso assumido). A venda para a MMG, travada na UE, não muda a curva.",
+   "justificativa": "Padrão desde 01/12/2026: a produção cresce na taxa da previsão 1 do Squad 2 (crescimento composto de 2010–2025, +3,34% a.a.) nos três cenários. A taxa inclui a entrada de Barro Alto em 2011; de 2015 a 2025 o níquel cresceu 1,3% a.a. e desde 2020 cai, então seguir esse ritmo até 2040 supõe outra operação de ferroníquel do porte de Barro Alto. A curva curada anterior (platô: produção estável em 2024–2025, 39,4 mil t e 37–39 mil t de Ni; Barro Alto com vida útil até 2041 pelo PERM; no baixo, Codemin sai em 2031, −20%) fica registrada em \"indice\" e aparece na aba como sensibilidade.",
    "fontes": [
+    "SQUAD2_PREVISAO1",
     "ANGLO_NIQUEL_2025",
     "PERM_GO_4_2",
     "IIR_NIQUEL",
     "MMG_UE_2026",
     "CFEM_2026"
-   ]
+   ],
+   "tendencia_previsao1": true
   },
   {
    "id": "VIG_CHAPADA",

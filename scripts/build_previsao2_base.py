@@ -39,6 +39,9 @@ BASE = REPO / "Squad 1" / "Bases consolidadas" / "documentacao" / "base_producao
 PREMISSAS = REPO / "previsao2" / "premissas_vigentes.json"
 PREMISSAS_NOVOS = REPO / "previsao2" / "premissas_novos.json"
 PREVISAO1 = REPO / "public" / "data" / "previsao" / "previsao_v1.json"
+# taxa de tendência de cada mineral na previsão 1 (Squad 2): o níquel usa a dele como padrão (premissas_vigentes, tendencia_previsao1)
+TAXA_PREVISAO1 = ({m["nome"]: float(m["crescimento_historico"]) for m in json.loads(PREVISAO1.read_text(encoding="utf-8"))["minerais"]
+                   if m.get("crescimento_historico") not in (None, "")} if PREVISAO1.exists() else {})
 SAIDA = REPO / "data" / "previsao2" / "previsao2.json"
 ORDEM_BASE = ("beneficiada", "conteudo_mineral", "ROM")
 CENARIOS = ("baixo", "referencia", "alto")
@@ -149,6 +152,8 @@ for op in P["operacoes"]:
     serie = {}
     for cen in CENARIOS:
         idx = indice_serie(op["indice"][cen])
+        if op.get("tendencia_previsao1"):  # padrão desde 01/12/2026: a taxa da previsão 1 do Squad 2 (a curva curada vira sensibilidade)
+            idx = {ano: (1 + TAXA_PREVISAO1[op["minerais"][0]]) ** (ano - ANO0) for ano in ANOS}
         idx_e = indice_serie(op["energia_segue_minerio"]["indice"][cen]) if modelo == "segue_minerio" else None
         pts = []
         for ano in ANOS:
@@ -327,6 +332,8 @@ sensibilidade_niquel = None
 op_ni = next((o for o in nivel_a if o["id"] == "VIG_NIQUEL_BARRO_ALTO"), None)
 ni_p1 = next((m for m in (prev1 or {}).get("minerais", []) if m["nome"] == "Níquel"), None)
 if op_ni and ni_p1 and op_ni["energia_modelo"] == "proporcional":
+    op_ni_p = next(o for o in P["operacoes"] if o["id"] == "VIG_NIQUEL_BARRO_ALTO")
+    indice_curado = {cen: indice_serie(op_ni_p["indice"][cen]) for cen in CENARIOS}
     g = float(ni_p1["crescimento_historico"])
     t25, b = op_ni["base_2025"]["producao_t"], op_ni["energia_variavel_mwh_t"]
     serie_s = {}
@@ -335,7 +342,7 @@ if op_ni and ni_p1 and op_ni["energia_modelo"] == "proporcional":
         pts = []
         for i, (v, n, p) in enumerate(zip(totais[cen], novos["totais"][cen], op_ni["serie"][cen])):
             a = v["ano"]
-            t_s = t25 * (1 + g) ** (a - ANO0)
+            t_s = t25 * indice_curado[cen][a]  # a alternativa é a curva curada (platô de Barro Alto)
             delta = (b * com_ganho(cen, a, t25, t_s) - p["energia_mwh"]) if a > ANO0 else 0.0
             sem_rep = v["energia_mwh"] + n["energia_mwh"] - n["reposicao_mwh"] + delta
             rep = RP["fator"][cen] * max(0.0, e25 - sem_rep) * eficiencia(cen, a) if a >= RP["inicio"] else 0.0
@@ -345,9 +352,9 @@ if op_ni and ni_p1 and op_ni["energia_modelo"] == "proporcional":
     sensibilidade_niquel = dict(
         taxa_anual=round(g, 6), fonte="public/data/previsao/previsao_v1.json — Níquel, crescimento_historico (" + str(ni_p1.get("janela_tendencia")) + ", "
         + str(ni_p1.get("metodo_tendencia")) + ")",
-        nota=("Sensibilidade, não cenário oficial: o níquel cresce na taxa da previsão 1 (Squad 2) em vez da curva curada de Barro Alto. "
-              "A taxa vem de 2010–2025 e inclui a entrada de Barro Alto em 2011; de 2015 a 2025 o níquel cresceu 1,3% a.a. e desde 2020 cai. "
-              "Supor esse ritmo até 2040 equivale a supor que entra outra operação de ferroníquel do porte de Barro Alto."),
+        nota=("Desde 01/12/2026, a projeção usa para o níquel a taxa da previsão 1 do Squad 2 (+3,3% a.a., composta de 2010–2025). "
+              "A sensibilidade mostra a curva curada anterior: Barro Alto no platô de 2025 (no baixo, Codemin sai em 2031). A taxa do "
+              "Squad 2 inclui a entrada de Barro Alto em 2011; de 2015 a 2025 o níquel cresceu 1,3% a.a. e desde 2020 cai."),
         serie=serie_s)
 
 pacote = dict(

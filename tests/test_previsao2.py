@@ -186,7 +186,11 @@ class Previsao2Tests(unittest.TestCase):
             self.assertAlmostEqual(pts[0]['energia_mwh'], self.d['totais_geral'][cen][0]['energia_mwh'], delta=1)  # 2025 igual
             for p, g in zip(pts, self.d['totais_geral'][cen]):
                 self.assertAlmostEqual(p['diferenca_mwh'], p['energia_mwh'] - g['energia_mwh'], delta=1)
-            self.assertGreater(pts[-1]['energia_mwh'], self.d['totais_geral'][cen][-1]['energia_mwh'])
+            # a projeção usa a tendência do Squad 2; a sensibilidade (curva curada, platô) fica abaixo dela
+            self.assertLess(pts[-1]['energia_mwh'], self.d['totais_geral'][cen][-1]['energia_mwh'])
+        ni = next(o for o in self.d['nivel_a'] if o['id'] == 'VIG_NIQUEL_BARRO_ALTO')
+        for cen in ('baixo', 'referencia', 'alto'):
+            self.assertAlmostEqual(ni['serie'][cen][-1]['indice'], (1 + sn['taxa_anual']) ** 15, delta=0.002)
 
     def test_fica_atras_do_login(self):
         self.assertFalse((ROOT / 'public' / 'data' / 'previsao2').exists())
