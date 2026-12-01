@@ -56,12 +56,15 @@ function tooltip(){
  addEventListener('scroll',()=>{box.hidden=true},true)}
 
 /* ---------- charts (inline SVG, one y axis each) ---------- */
-function eixoY(max){const passo=niceStep(max/4),topo=Math.ceil(max/passo)*passo||1,ticks=[];for(let v=0;v<=topo+1e-9;v+=passo)ticks.push(v);return{topo,ticks}}
+function eixoY(max,min){min=min>0?min:0;const passo=niceStep((max-min)/(min?5:4)),lo=min?Math.floor(min/passo)*passo:0,topo=Math.ceil(max/passo)*passo||1,ticks=[];
+ for(let v=lo;v<=topo+1e-9;v+=passo)ticks.push(+v.toFixed(10));return{lo,topo,ticks}}
 function linhas(w,series,o){
  const H=o.altura||600,L=58,R=16,T=14,B=30,xs=[...new Set(series.flatMap(s=>s.pontos.map(p=>p.x)))].sort((a,b)=>a-b);
  const areas=o.areas||[],topoAreas=xs.map(x=>areas.reduce((s,ar)=>s+(ar.valores[x]||0),0));
- const ey=eixoY(Math.max(...series.flatMap(s=>s.pontos.map(p=>p.y)),...topoAreas,1e-9)*1.06),x0=xs[0],x1=xs[xs.length-1];
- const X=v=>L+(w-L-R)*(x1===x0?0.5:(v-x0)/(x1-x0)),Y=v=>T+(H-T-B)*(1-v/ey.topo);
+ // o.zoom: o eixo vertical começa perto do menor valor das linhas (as áreas ficam cortadas embaixo, e a aba avisa)
+ const ys=series.flatMap(s=>s.pontos.map(p=>p.y)),maxY=Math.max(...ys,...topoAreas,1e-9),minY=Math.min(...ys);
+ const ey=o.zoom?eixoY(maxY+(maxY-minY)*.08,Math.max(0,minY-(maxY-minY)*.25)):eixoY(maxY*1.06),x0=xs[0],x1=xs[xs.length-1];
+ const X=v=>L+(w-L-R)*(x1===x0?0.5:(v-x0)/(x1-x0)),Y=v=>T+(H-T-B)*(1-(Math.max(v,ey.lo)-ey.lo)/(ey.topo-ey.lo));
  let s=`<svg width="${w}" height="${H}" viewBox="0 0 ${w} ${H}" font-size="${FONT}" role="img" aria-label="${E(o.aria)}">`;
  for(const v of ey.ticks)s+=`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8eef2"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" fill="#637787">${E(o.fy(v))}</text>`;
  const passo=Math.max(1,Math.ceil(xs.length/Math.max(2,Math.floor((w-L-R)/(4*CHAR+14)))));
@@ -75,6 +78,7 @@ function linhas(w,series,o){
   const ult=se.pontos[se.pontos.length-1];s+=`<circle cx="${X(ult.x)}" cy="${Y(ult.y)}" r="3.5" fill="${se.cor}" stroke="#fff" stroke-width="2"/>`}
  const meia=(w-L-R)/Math.max(1,xs.length-1)/2;
  for(const v of xs){const lt=o.tipAno(v);if(lt)s+=`<rect x="${X(v)-meia}" y="${T}" width="${meia*2}" height="${H-T-B}" fill="transparent" data-tip="${tip(...lt)}" class="pv-hit"/>`}
+ for(const r of o.rotulos||[])s+=`<text x="${X(r.x)}" y="${Y(r.y)-9}" text-anchor="${r.x===x0?'start':r.x===x1?'end':'middle'}" font-weight="600" fill="#24384a">${E(r.texto)}</text>`;
  return s+'</svg>'}
 function colunas(w,anosL,segs,o){
  const H=600,L=58,R=12,T=14,B=30,tot=anosL.map(a=>segs.reduce((s,g)=>s+(g.valores[a]||0),0));
@@ -118,9 +122,11 @@ function graficoTotal(){
  let acc=A.map(()=>0);
  const series=camadas.map(k=>{acc=acc.map((v,i)=>v+valor(k.id,A[i])/1e6);return {nome:k.nome,cor:k.cor.linha,largura:2.5,pontos:A.map((a,i)=>({x:a,y:acc[i]}))}});
  el('p2-totalT').textContent=t('p2.c.empilhadoT',{c:cn});
- el('p2-total').innerHTML=linhas(w,series,{aria:el('p2-totalT').textContent,fy:v=>fmt(v,1),areas,
+ const zoom=!el('p2-zero').checked,topo=series[series.length-1].pontos,pico=topo.reduce((x,y)=>y.y>x.y?y:x);
+ const rot=[topo[0],pico,topo[topo.length-1]].filter((p,k,arr)=>arr.findIndex(q=>q.x===p.x)===k).map(p=>({x:p.x,y:p.y,texto:`${ano(p.x)}: ${fmt(p.y,2)} TWh`}));
+ el('p2-total').innerHTML=linhas(w,series,{aria:el('p2-totalT').textContent,fy:v=>fmt(v,zoom?2:1),areas,zoom,rotulos:rot,
   tipAno:a=>[`${ano(a)} · ${cn}`,...camadas.map(k=>`${k.nome}: ${twh(valor(k.id,a))} TWh`),`${t('p2.c.total')}: ${twh(totalDe(cenario,a).energia_mwh)} TWh`]})
-  +legenda(camadas.map(k=>[k.nome,k.cor.linha]))}
+  +legenda(camadas.map(k=>[k.nome,k.cor.linha]))+(zoom?`<p class="mk-note">${E(t('p2.c.eixoNota'))}</p>`:'')}
 function segmentos(){return segProjecao()}
 function segProjecao(){
  const A=d.anos;
@@ -338,7 +344,8 @@ async function load(){
   el('p2-cen').innerHTML=CEN.map(c=>`<option value="${c}">${E(nomeCen(c))}</option>`).join('');el('p2-cen').value=cenario;
   el('p2-quebra').innerHTML=`<option value="mineral">${E(t('p2.f.porMineral'))}</option><option value="operacao">${E(t('p2.f.porOperacao'))}</option>`;
   if(!d.novos)document.querySelector('#p2-tabs [data-p2="novos"]').hidden=true;
-  el('p2-cen').onchange=()=>{cenario=el('p2-cen').value;desenhar()};el('p2-quebra').onchange=()=>{quebra=el('p2-quebra').value;desenhar()};
+  el('p2-cen').onchange=()=>{cenario=el('p2-cen').value;desenhar()};
+  el('p2-zero').onchange=()=>desenhar();el('p2-quebra').onchange=()=>{quebra=el('p2-quebra').value;desenhar()};
   el('p2-export').onclick=exportar;
   document.querySelectorAll('#p2-tabs [data-p2]').forEach(b=>b.onclick=()=>mostrarAba(b.dataset.p2));
   el('p2-fontes').textContent=t('p2.fontes',{d:d.meta.built_on});

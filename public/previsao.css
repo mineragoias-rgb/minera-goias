@@ -31,3 +31,4 @@
 .pv-det{border-top:1px solid #edf1f4;padding:10px 0;font-size:13px;line-height:1.55}
 .pv-det summary{cursor:pointer;font-weight:600}
 .pv-det p{margin:8px 0}
+.pv-check{display:flex;align-items:center;gap:8px;min-height:42px;font-size:13px;cursor:pointer}
