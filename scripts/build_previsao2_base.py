@@ -117,6 +117,12 @@ def eficiencia(cen, ano):
     return (1 - P["cenarios"][cen]["eficiencia_anual"]) ** (ano - ANO0)
 
 
+def com_ganho(cen, ano, base, atual):
+    """Quantidade equivalente em energia: a produção até o nível de 2025 fica com o coeficiente medido; só o que passa dele
+    (expansão, mercado que cresce) ganha a eficiência do cenário — o ganho vem com equipamento novo, não com a planta que já roda."""
+    return min(atual, base) + max(0.0, atual - base) * eficiencia(cen, ano)
+
+
 # ------------------------------------------------------------------------------------------------------- nível A (curados)
 ops25 = {(cid, m): x for (ano, cid, m), x in par.items() if ano == str(ANO0)}
 usados, nivel_a = set(), []
@@ -150,11 +156,11 @@ for op in P["operacoes"]:
             if ano == ANO0:
                 e = e25
             elif modelo == "segue_minerio":
-                e = e25 * idx_e[ano] * eficiencia(cen, ano) if idx[ano] > 0 else 0.0
+                e = e25 * com_ganho(cen, ano, 1.0, idx_e[ano]) if idx[ano] > 0 else 0.0
             elif modelo == "fixo_variavel":
-                e = (a_fixo + b_var * t) * eficiencia(cen, ano) if idx[ano] > 0 else 0.0
+                e = (a_fixo + b_var * com_ganho(cen, ano, x25["t"], t)) if idx[ano] > 0 else 0.0
             else:
-                e = b_var * t * eficiencia(cen, ano)
+                e = b_var * com_ganho(cen, ano, x25["t"], t)
             pts.append(dict(ano=ano, indice=round(idx[ano], 4), producao_t=round(t, 3), energia_mwh=round(e, 1)))
         serie[cen] = pts
     nivel_a.append(dict(
@@ -227,7 +233,7 @@ for (cid, m), x in sorted(ops25.items()):
         for ano in ANOS:
             i = indice_grupo(g, cen, ano)
             G_["serie"][cen][ano][0] += x["t"] * i
-            G_["serie"][cen][ano][1] += e25 * i * (eficiencia(cen, ano) if ano > ANO0 else 1.0)
+            G_["serie"][cen][ano][1] += e25 * (com_ganho(cen, ano, 1.0, i) if ano > ANO0 else 1.0)
 
 nivel_b = []
 for (g, m, b), v in sorted(grupos.items(), key=lambda kv: -kv[1]["e"]):
@@ -284,6 +290,23 @@ if prev1:
 # ------------------------------------------------------------------------------------- etapa 2: projetos novos (scripts/previsao2_novos.py)
 PN = json.loads(PREMISSAS_NOVOS.read_text(encoding="utf-8"))
 novos = previsao2_novos.calcular(P, PN, REPO, nivel_a, media, por_mineral, ANOS, eficiencia, CENARIOS, ANO0)
+# Reposição (projetos ainda não identificados): no histórico, a energia implícita na produção ficou em ~3 TWh de 2016 a 2025 —
+# o que entrou compensou o que saiu. A partir de RP["inicio"], repõe-se a fração RP["fator"][cenário] do que falta para os
+# vigentes + projetos novos voltarem ao nível de 2025; entra como possível, com o ganho de eficiência de produção nova.
+RP = PN["reposicao"]
+reposicao = {}
+for cen in CENARIOS:
+    e25 = totais[cen][0]["energia_mwh"]
+    reposicao[cen] = [round(RP["fator"][cen] * max(0.0, e25 - v["energia_mwh"] - n["energia_mwh"]) * eficiencia(cen, v["ano"]), 1)
+                      if v["ano"] >= RP["inicio"] else 0.0 for v, n in zip(totais[cen], novos["totais"][cen])]
+    for i, n in enumerate(novos["totais"][cen]):
+        r = reposicao[cen][i]
+        n["reposicao_mwh"] = r
+        n["possiveis_mwh"] = round(n["possiveis_mwh"] + r, 1)
+        n["energia_mwh"] = round(n["energia_mwh"] + r, 1)
+    novos["por_mineral"][cen][RP["rotulo"]] = reposicao[cen]
+novos["reposicao"] = dict(regra=PN["regras"]["reposicao"], inicio=RP["inicio"], fator=RP["fator"], rotulo=RP["rotulo"],
+                          fonte=RP["fonte"], serie={c: [dict(ano=a, energia_mwh=v) for a, v in zip(ANOS, reposicao[c])] for c in CENARIOS})
 # projeção única: cada mineral com vigentes + projetos novos (curados pelo mineral do projeto, cauda pelo mineral do processo)
 por_mineral_geral = {}
 for cen in CENARIOS:
@@ -293,7 +316,7 @@ for cen in CENARIOS:
         soma[m] = [round(x + y, 1) for x, y in zip(base, v)]
     por_mineral_geral[cen] = dict(sorted(soma.items(), key=lambda kv: -kv[1][0]))
 totais_geral = {c: [dict(ano=v["ano"], vigentes_mwh=v["energia_mwh"], provaveis_mwh=n["provaveis_mwh"], possiveis_mwh=n["possiveis_mwh"],
-                         novos_mwh=n["energia_mwh"], curados_mwh=n["curados_mwh"], cauda_mwh=n["cauda_mwh"],
+                         novos_mwh=n["energia_mwh"], curados_mwh=n["curados_mwh"], cauda_mwh=n["cauda_mwh"], reposicao_mwh=n["reposicao_mwh"],
                          energia_mwh=round(v["energia_mwh"] + n["energia_mwh"], 1)) for v, n in zip(totais[c], novos["totais"][c])] for c in CENARIOS}
 
 pacote = dict(

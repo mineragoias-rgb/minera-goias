@@ -10,7 +10,8 @@
   "sem_dupla_contagem": "Não somam: (a) expansões já na curva de uma operação vigente (Serra Verde para 6.500 t); (b) projetos de minerais de mercado — calcário e outros insumos agrícolas, agregados, argila, cimento —, porque a curva do grupo no nível B já segue a demanda (área plantada, PIB) e quem entra atende esse crescimento ou substitui quem sai; (c) projetos sem capacidade nem cronograma publicados (leilões do SGB, urânio, terras raras em pesquisa), que ficam listados com a nota do modelo.",
   "cauda_quem_entra": "Entram na cauda os processos de Goiás ainda sem produção em 2025 com substância de mineral de oferta (o grupo 'demais' do nível B: metais, críticos, fosfato, gemas etc.). Saem: amianto (proibido), titulares com curva própria no nível A ou com projeto curado (o plano deles já está contado) e minerais sem coeficiente energético na base.",
   "cauda_quando_entra": "P(começar em até 3 anos) e P(em até 5 anos), recalibradas, viram uma chance por ano: risco constante em 2026–2028 e outro em 2029–2030. Depois de 2030 o modelo não diz nada sobre o estoque de 2025; no cenário de referência o fluxo anual de entradas fica igual à média de 2026–2030 (novos requerimentos repõem o estoque, como no passado); no baixo não há entradas depois de 2030; no alto o fluxo continua como na referência. Baixo e alto multiplicam as entradas pela menor e pela maior razão entre inícios observados e previstos nos anos de teste dos dois modelos (3 e 5 anos); o de 5 anos previu acima do observado no teste, e o cenário baixo carrega isso.",
-  "cauda_quanto_produz": "Quem entra produz como quem entrou no passado: para cada processo que começou a recolher CFEM em 2006–2022 (titulares fora do nível A e dos curados), a fatia dele na CFEM de Goiás do mesmo mineral em cada ano depois do início; a média dessas fatias por ano de vida (abandono incluso, como zero) vezes a energia do mineral nos vigentes (o maior ano de 2025–2030 na referência, para não medir pelo ano de rampa da Serra Verde) dá a energia esperada de um entrante. Entrante que chegou a mais de 10% da CFEM do mineral não serve de análogo: é projeto grande, e projeto grande entra pela curadoria. Mineral com menos de 8 entrantes observados usa a fatia média dos minerais de oferta (vezes a energia dele). Depois do último ano de vida com amostra, a fatia fica constante. No níquel, a energia do mineral inclui o ferroníquel de Barro Alto, então um entrante de níquel fica com a energia de quem também faz metalurgia."
+  "cauda_quanto_produz": "Quem entra produz como quem entrou no passado: para cada processo que começou a recolher CFEM em 2006–2022 (titulares fora do nível A e dos curados), a fatia dele na CFEM de Goiás do mesmo mineral em cada ano depois do início; a média dessas fatias por ano de vida (abandono incluso, como zero) vezes a energia do mineral nos vigentes (o maior ano de 2025–2030 na referência, para não medir pelo ano de rampa da Serra Verde) dá a energia esperada de um entrante. Entrante que chegou a mais de 10% da CFEM do mineral não serve de análogo: é projeto grande, e projeto grande entra pela curadoria. Mineral com menos de 8 entrantes observados usa a fatia média dos minerais de oferta (vezes a energia dele). Depois do último ano de vida com amostra, a fatia fica constante. No níquel, a energia do mineral inclui o ferroníquel de Barro Alto, então um entrante de níquel fica com a energia de quem também faz metalurgia.",
+  "reposicao": "Reposição de projetos ainda não identificados: no histórico, a produção de Goiás convertida em energia pelos coeficientes de 2025 ficou em torno de 3 TWh de 2016 a 2025 — minas novas compensaram as que caíram ou fecharam (o amianto, por exemplo). A partir de 2028, quando acaba o horizonte do que já se conhece, a previsão repõe o que falta para vigentes + projetos novos voltarem ao nível de 2025: 100% na referência e no alto, 50% no baixo. Entra como projeto possível, com o ganho de eficiência de produção nova, e não tem mineral nem empresa: é premissa, não projeto."
  },
  "projetos": [
   {
@@ -21,11 +22,28 @@
    "cnpj_raiz": "86902053",
    "mineral": "Cobre",
    "maturidade": "EXPANSÃO",
-   "producao": {"unidade": "t de cobre contido", "anos": {"2029": 15000, "2030": 15000, "2031": 15000, "2032": 15000}},
+   "producao": {
+    "unidade": "t de cobre contido",
+    "anos": {
+     "2029": 15000,
+     "2030": 15000,
+     "2031": 15000,
+     "2032": 15000
+    }
+   },
    "coproduto": "≈ 45 mil oz de ouro por ano no concentrado",
-   "energia": {"regra": "coeficiente_da_operacao", "operacao": "VIG_CHAPADA", "producao_publicada_2025": 43974, "unidade_publicada": "t de cobre"},
+   "energia": {
+    "regra": "coeficiente_da_operacao",
+    "operacao": "VIG_CHAPADA",
+    "producao_publicada_2025": 43974,
+    "unidade_publicada": "t de cobre"
+   },
    "justificativa": "A Lundin aprovou em jun/2026 um moinho de bolas adicional em Chapada (até o fim de 2027) e prevê o primeiro minério de Saúva no início de 2029, com ~15 mil t de cobre e ~45 mil oz de ouro por ano por quatro anos (estudo, não capacidade anunciada). O mesmo projeto está no pipeline do Squad 2 (chapada-sauva, 2029–2032). Energia: o coeficiente da Chapada em 2025 (carga inteira da empresa na CCEE ÷ 43.974 t de cobre). A usina já opera na capacidade e o moinho novo é para recuperação; a carga do moinho e da lavra de Saúva não foi publicada, então o coeficiente da operação é a premissa.",
-   "fontes": ["LUNDIN_CMD_2026", "SQUAD2_PIPELINE", "LUNDIN_AIF_2025"]
+   "fontes": [
+    "LUNDIN_CMD_2026",
+    "SQUAD2_PIPELINE",
+    "LUNDIN_AIF_2025"
+   ]
   },
   {
    "id": "NOV_CARINA",
@@ -35,10 +53,34 @@
    "cnpj_raiz": "48057659",
    "mineral": "Monazita e Terras-Raras",
    "maturidade": "PROVÁVEL",
-   "producao": {"unidade": "t de óxidos de terras raras (TREO)", "anos": {"2029": 2189, "2030": 4378, "2031": 4378, "2032": 4378, "2033": 4378, "2034": 4378, "2035": 4378, "2036": 4378, "2037": 4378, "2038": 4378, "2039": 4378, "2040": 4378}},
-   "energia": {"regra": "fixo_variavel_da_operacao", "operacao": "VIG_SERRA_VERDE"},
+   "producao": {
+    "unidade": "t de óxidos de terras raras (TREO)",
+    "anos": {
+     "2029": 2189,
+     "2030": 4378,
+     "2031": 4378,
+     "2032": 4378,
+     "2033": 4378,
+     "2034": 4378,
+     "2035": 4378,
+     "2036": 4378,
+     "2037": 4378,
+     "2038": 4378,
+     "2039": 4378,
+     "2040": 4378
+    }
+   },
+   "energia": {
+    "regra": "fixo_variavel_da_operacao",
+    "operacao": "VIG_SERRA_VERDE"
+   },
    "justificativa": "Estudo de viabilidade de abr/2026: 4.378 t/ano de TREO por ~18 anos (a pré-viabilidade de nov/2025 dava 4.265 t), CAPEX de US$ 680,5 milhões, comissionamento no 2º semestre de 2028; EIA protocolado na Semad em mai/2025. No Radar segue PROVÁVEL (sem licença nem decisão de investimento confirmadas). Premissa: 2029 com metade da capacidade (rampa) e capacidade plena de 2030 em diante. A energia não foi publicada em MW (só a linha dedicada de 230 kV e ~100 km); usa-se a reta fixo + variável da Serra Verde, a única operação de argila iônica em produção.",
-   "fontes": ["ACLARA_FS_2026", "ACLARA_PFS_2025", "CARINA_PROJETO", "SERRA_VERDE_DFC_2026"]
+   "fontes": [
+    "ACLARA_FS_2026",
+    "ACLARA_PFS_2025",
+    "CARINA_PROJETO",
+    "SERRA_VERDE_DFC_2026"
+   ]
   },
   {
    "id": "NOV_PILAR",
@@ -48,10 +90,29 @@
    "cnpj_raiz": "21823063",
    "mineral": "Ouro",
    "maturidade": "PROVÁVEL",
-   "producao": {"unidade": "t de ouro (40 mil oz/ano)", "anos": {"2027": 0.6221, "2028": 1.2441, "2029": 1.2441, "2030": 1.2441, "2031": 1.2441, "2032": 1.2441, "2033": 1.2441, "2034": 1.2441, "2035": 1.2441, "2036": 1.2441}},
-   "energia": {"regra": "media_do_mineral"},
+   "producao": {
+    "unidade": "t de ouro (40 mil oz/ano)",
+    "anos": {
+     "2027": 0.6221,
+     "2028": 1.2441,
+     "2029": 1.2441,
+     "2030": 1.2441,
+     "2031": 1.2441,
+     "2032": 1.2441,
+     "2033": 1.2441,
+     "2034": 1.2441,
+     "2035": 1.2441,
+     "2036": 1.2441
+    }
+   },
+   "energia": {
+    "regra": "media_do_mineral"
+   },
    "justificativa": "Mina que produzia ~40 mil oz/ano quando foi vendida pela Equinox (2021); em recuperação judicial desde set/2024, com acordo de credores (2025) que prevê a retomada. A CFEM não registra ouro em Pilar de Goiás de 2022 a jul/2026, por isso PROVÁVEL e não vigente. Premissas: retomada em 2027 com metade, 40 mil oz de 2028 a 2036 (vida de 10 anos; não há reserva recente publicada). Energia: coeficiente médio do ouro em 2025.",
-   "fontes": ["PILAR_RETOMADA", "RADAR_CURADORIA"]
+   "fontes": [
+    "PILAR_RETOMADA",
+    "RADAR_CURADORIA"
+   ]
   },
   {
    "id": "NOV_SURUCA",
@@ -61,35 +122,187 @@
    "cnpj_raiz": "86902053",
    "mineral": "Ouro",
    "maturidade": "POSSÍVEL",
-   "producao": {"unidade": "t de ouro (50 mil oz/ano)", "anos": {"2033": 1.5552, "2034": 1.5552, "2035": 1.5552, "2036": 1.5552, "2037": 1.5552}},
-   "energia": {"regra": "media_do_mineral"},
+   "producao": {
+    "unidade": "t de ouro (50 mil oz/ano)",
+    "anos": {
+     "2033": 1.5552,
+     "2034": 1.5552,
+     "2035": 1.5552,
+     "2036": 1.5552,
+     "2037": 1.5552
+    }
+   },
+   "energia": {
+    "regra": "media_do_mineral"
+   },
    "justificativa": "A Lundin descrevia em 2019 uma zona oxidada para 50 mil oz/ano por cinco anos; no fim de 2024 o depósito saiu das reservas (fora do plano de vida da mina) e ficou como recurso. Sem cronograma público: o início em 2033, depois de Saúva (2029–2032), é premissa. Só entra no cenário alto, com peso 0,5.",
-   "fontes": ["SURUCA", "RADAR_CURADORIA"]
+   "fontes": [
+    "SURUCA",
+    "RADAR_CURADORIA"
+   ]
   }
  ],
  "acompanhados": [
-  {"id": "ACO_SERRA_VERDE_6500", "nome": "Serra Verde — otimização para 6.500 t/ano de TREO", "empresa": "Serra Verde Pesquisa e Mineração Ltda.", "cnpj_raiz": "08842895", "mineral": "Monazita e Terras-Raras", "maturidade": "EXPANSÃO", "motivo": "ja_vigente", "nota": "Já está na curva da operação vigente (3.000 t em 2027 e 6.450 t de 2028 em diante)."},
-  {"id": "ACO_VERMICULITA", "nome": "Brasil Minérios — expansão da vermiculita (80 → 100 mil t/ano)", "empresa": "Brasil Minérios S.A.", "cnpj_raiz": "02683365", "mineral": "Vermiculita e Perlita", "maturidade": "PROVÁVEL", "motivo": "mercado", "nota": "Insumo agrícola: a curva do grupo agro (+1,45% a.a. na referência, +24% até 2040) já cobre uma expansão desse tamanho (+25%)."},
-  {"id": "ACO_EDEALINA", "nome": "Votorantim Cimentos — Edealina para 2 Mt/ano de cimento", "empresa": "Votorantim Cimentos S.A.", "cnpj_raiz": "01637895", "mineral": "Calcário", "maturidade": "OPERAÇÃO", "motivo": "mercado", "nota": "Fábrica de cimento: só a lavra entra na previsão, e o calcário de cimenteira segue a curva da construção."},
-  {"id": "ACO_NIQUEL_SANTA_FE", "nome": "Níquel de Santa Fé — leilão do SGB", "empresa": "Serviço Geológico do Brasil (CPRM)", "processos": ["806228/1970", "806229/1970", "806230/1970"], "mineral": "Níquel", "maturidade": "POSSÍVEL", "motivo": "sem_capacidade", "nota": "Direitos em leilão; vencedor, capacidade e cronograma não publicados."},
-  {"id": "ACO_NIQUEL_MORRO_ENGENHO", "nome": "Níquel do Morro do Engenho — leilão do SGB", "empresa": "Serviço Geológico do Brasil (CPRM)", "processos": ["804866/1970", "804867/1970", "804868/1970", "804880/1970"], "mineral": "Níquel", "maturidade": "POSSÍVEL", "motivo": "sem_capacidade", "nota": "Direitos em leilão; vencedor, capacidade e cronograma não publicados."},
-  {"id": "ACO_URANIO_AMORINOPOLIS", "nome": "Urânio de Amorinópolis (INB, Pró-Urânio)", "empresa": "Indústrias Nucleares do Brasil (INB)", "mineral": "Urânio e outros Radioativos", "maturidade": "POSSÍVEL", "motivo": "sem_capacidade", "nota": "Modelo de parceria em estruturação (BNDES, RFI 11/2025); sem capacidade nem cronograma."},
-  {"id": "ACO_PCH", "nome": "PCH (Cachoeirinha) — terras raras em argila iônica (Appia)", "empresa": "Appia Rare Earths & Uranium Corp.", "mineral": "Monazita e Terras-Raras", "maturidade": "POSSÍVEL", "motivo": "sem_capacidade", "nota": "Recurso inicial (2024), sem estudo econômico publicado."},
-  {"id": "ACO_AZIMUTH", "nome": "Azimuth / Piracanjuba North — terras raras (Magnum)", "empresa": "Magnum Mining and Exploration Ltd.", "mineral": "Monazita e Terras-Raras", "maturidade": "POSSÍVEL", "motivo": "sem_capacidade", "nota": "Alvo de exploração conceitual (2026), sem recurso."},
-  {"id": "ACO_HOMER", "nome": "Homer — terras raras e nióbio em carbonatito (Rare Earths Americas)", "empresa": "Rare Earths Americas, Inc.", "mineral": "Monazita e Terras-Raras", "maturidade": "POSSÍVEL", "motivo": "sem_capacidade", "nota": "Sondagem em curso, sem recurso definido."},
-  {"id": "ACO_NIQUELANDIA", "nome": "Níquel de Niquelândia (CBA) — paralisada desde 2016", "empresa": "Companhia Brasileira de Alumínio (CBA)", "cnpj_raiz": "61409892", "mineral": "Níquel", "maturidade": "SINAL", "motivo": "sem_capacidade", "nota": "Venda à Wave Nickel desfeita; sem plano de retomada publicado (peso 0 em todos os cenários)."}
+  {
+   "id": "ACO_SERRA_VERDE_6500",
+   "nome": "Serra Verde — otimização para 6.500 t/ano de TREO",
+   "empresa": "Serra Verde Pesquisa e Mineração Ltda.",
+   "cnpj_raiz": "08842895",
+   "mineral": "Monazita e Terras-Raras",
+   "maturidade": "EXPANSÃO",
+   "motivo": "ja_vigente",
+   "nota": "Já está na curva da operação vigente (3.000 t em 2027 e 6.450 t de 2028 em diante)."
+  },
+  {
+   "id": "ACO_VERMICULITA",
+   "nome": "Brasil Minérios — expansão da vermiculita (80 → 100 mil t/ano)",
+   "empresa": "Brasil Minérios S.A.",
+   "cnpj_raiz": "02683365",
+   "mineral": "Vermiculita e Perlita",
+   "maturidade": "PROVÁVEL",
+   "motivo": "mercado",
+   "nota": "Insumo agrícola: a curva do grupo agro (+1,45% a.a. na referência, +24% até 2040) já cobre uma expansão desse tamanho (+25%)."
+  },
+  {
+   "id": "ACO_EDEALINA",
+   "nome": "Votorantim Cimentos — Edealina para 2 Mt/ano de cimento",
+   "empresa": "Votorantim Cimentos S.A.",
+   "cnpj_raiz": "01637895",
+   "mineral": "Calcário",
+   "maturidade": "OPERAÇÃO",
+   "motivo": "mercado",
+   "nota": "Fábrica de cimento: só a lavra entra na previsão, e o calcário de cimenteira segue a curva da construção."
+  },
+  {
+   "id": "ACO_NIQUEL_SANTA_FE",
+   "nome": "Níquel de Santa Fé — leilão do SGB",
+   "empresa": "Serviço Geológico do Brasil (CPRM)",
+   "processos": [
+    "806228/1970",
+    "806229/1970",
+    "806230/1970"
+   ],
+   "mineral": "Níquel",
+   "maturidade": "POSSÍVEL",
+   "motivo": "sem_capacidade",
+   "nota": "Direitos em leilão; vencedor, capacidade e cronograma não publicados."
+  },
+  {
+   "id": "ACO_NIQUEL_MORRO_ENGENHO",
+   "nome": "Níquel do Morro do Engenho — leilão do SGB",
+   "empresa": "Serviço Geológico do Brasil (CPRM)",
+   "processos": [
+    "804866/1970",
+    "804867/1970",
+    "804868/1970",
+    "804880/1970"
+   ],
+   "mineral": "Níquel",
+   "maturidade": "POSSÍVEL",
+   "motivo": "sem_capacidade",
+   "nota": "Direitos em leilão; vencedor, capacidade e cronograma não publicados."
+  },
+  {
+   "id": "ACO_URANIO_AMORINOPOLIS",
+   "nome": "Urânio de Amorinópolis (INB, Pró-Urânio)",
+   "empresa": "Indústrias Nucleares do Brasil (INB)",
+   "mineral": "Urânio e outros Radioativos",
+   "maturidade": "POSSÍVEL",
+   "motivo": "sem_capacidade",
+   "nota": "Modelo de parceria em estruturação (BNDES, RFI 11/2025); sem capacidade nem cronograma."
+  },
+  {
+   "id": "ACO_PCH",
+   "nome": "PCH (Cachoeirinha) — terras raras em argila iônica (Appia)",
+   "empresa": "Appia Rare Earths & Uranium Corp.",
+   "mineral": "Monazita e Terras-Raras",
+   "maturidade": "POSSÍVEL",
+   "motivo": "sem_capacidade",
+   "nota": "Recurso inicial (2024), sem estudo econômico publicado."
+  },
+  {
+   "id": "ACO_AZIMUTH",
+   "nome": "Azimuth / Piracanjuba North — terras raras (Magnum)",
+   "empresa": "Magnum Mining and Exploration Ltd.",
+   "mineral": "Monazita e Terras-Raras",
+   "maturidade": "POSSÍVEL",
+   "motivo": "sem_capacidade",
+   "nota": "Alvo de exploração conceitual (2026), sem recurso."
+  },
+  {
+   "id": "ACO_HOMER",
+   "nome": "Homer — terras raras e nióbio em carbonatito (Rare Earths Americas)",
+   "empresa": "Rare Earths Americas, Inc.",
+   "mineral": "Monazita e Terras-Raras",
+   "maturidade": "POSSÍVEL",
+   "motivo": "sem_capacidade",
+   "nota": "Sondagem em curso, sem recurso definido."
+  },
+  {
+   "id": "ACO_NIQUELANDIA",
+   "nome": "Níquel de Niquelândia (CBA) — paralisada desde 2016",
+   "empresa": "Companhia Brasileira de Alumínio (CBA)",
+   "cnpj_raiz": "61409892",
+   "mineral": "Níquel",
+   "maturidade": "SINAL",
+   "motivo": "sem_capacidade",
+   "nota": "Venda à Wave Nickel desfeita; sem plano de retomada publicado (peso 0 em todos os cenários)."
+  }
  ],
  "fontes": {
-  "LUNDIN_CMD_2026": {"nome": "Lundin Mining — Capital Markets Day (17/06/2026): moinho de bolas em Chapada e depósito Saúva", "url": "https://news.cision.com/lundin-mining-corporation/r/correction---lundin-mining-capital-markets-day-highlights-strategic-vision-for-leading-growth-and-sh,c4365056"},
-  "SQUAD2_PIPELINE": {"nome": "Squad 2 — pipeline de projetos (chapada-sauva, 15 mil t de cobre/ano, 2029–2032)", "url": "Squad 2/modello_reale/parameters/project_pipeline.csv"},
-  "SQUAD2_PESOS": {"nome": "Squad 2 — pesos por maturidade e cenário", "url": "Squad 2/modello_reale/parameters/project_maturity_weights.csv"},
-  "ACLARA_FS_2026": {"nome": "Mining Weekly (13/04/2026) — Aclara confirma 18 anos de produção de terras raras pesadas em Carina (viabilidade)", "url": "https://www.miningweekly.com/article/aclara-confirms-18-year-high-purity-heavy-rare-earth-production-viability-at-carina-2026-04-13"},
-  "ACLARA_PFS_2025": {"nome": "Mining Journal — pré-viabilidade de Carina (nov/2025)", "url": "https://www.mining-journal.com/energy-minerals/news-analysis/4522816/aclara-posts-carina-ree-pfs"},
-  "CARINA_PROJETO": {"nome": "Mining Technology — Carina Rare Earth Project (linha de transmissão de 230 kV)", "url": "https://www.mining-technology.com/projects/carina-rare-earth-project-brazil/"},
-  "SERRA_VERDE_DFC_2026": {"nome": "Mining Weekly (06/02/2026) — DFC financia a otimização da Serra Verde para 6.500 t de TREO", "url": "https://www.miningweekly.com/article/us-dfc-backs-serra-verde-with-565m-for-rare-earths-expansion-2026-02-06"},
-  "PILAR_RETOMADA": {"nome": "Click Petróleo e Gás — Pilar Gold retoma mineração em Goiás", "url": "https://en.clickpetroleoegas.com.br/pilar-gold-retoma-mineracao-goias-ouro-hl1402/"},
-  "SURUCA": {"nome": "Mining Data Online — Suruca Project", "url": "https://miningdataonline.com/property/4609/Suruca-Project.aspx"},
-  "RADAR_CURADORIA": {"nome": "Squad 1 — Radar de Projetos, curadoria na web (maturidade, evidência e fontes de cada projeto)", "url": "Squad 1/Radar de Projetos/curadoria_web.json"},
-  "PRECURSORES": {"nome": "Squad 1 — modelo de precursores do início da produção (validação, métricas e probabilidades de 2025)", "url": "Squad 1/Precursores de projetos/validacao.md"}
+  "LUNDIN_CMD_2026": {
+   "nome": "Lundin Mining — Capital Markets Day (17/06/2026): moinho de bolas em Chapada e depósito Saúva",
+   "url": "https://news.cision.com/lundin-mining-corporation/r/correction---lundin-mining-capital-markets-day-highlights-strategic-vision-for-leading-growth-and-sh,c4365056"
+  },
+  "SQUAD2_PIPELINE": {
+   "nome": "Squad 2 — pipeline de projetos (chapada-sauva, 15 mil t de cobre/ano, 2029–2032)",
+   "url": "Squad 2/modello_reale/parameters/project_pipeline.csv"
+  },
+  "SQUAD2_PESOS": {
+   "nome": "Squad 2 — pesos por maturidade e cenário",
+   "url": "Squad 2/modello_reale/parameters/project_maturity_weights.csv"
+  },
+  "ACLARA_FS_2026": {
+   "nome": "Mining Weekly (13/04/2026) — Aclara confirma 18 anos de produção de terras raras pesadas em Carina (viabilidade)",
+   "url": "https://www.miningweekly.com/article/aclara-confirms-18-year-high-purity-heavy-rare-earth-production-viability-at-carina-2026-04-13"
+  },
+  "ACLARA_PFS_2025": {
+   "nome": "Mining Journal — pré-viabilidade de Carina (nov/2025)",
+   "url": "https://www.mining-journal.com/energy-minerals/news-analysis/4522816/aclara-posts-carina-ree-pfs"
+  },
+  "CARINA_PROJETO": {
+   "nome": "Mining Technology — Carina Rare Earth Project (linha de transmissão de 230 kV)",
+   "url": "https://www.mining-technology.com/projects/carina-rare-earth-project-brazil/"
+  },
+  "SERRA_VERDE_DFC_2026": {
+   "nome": "Mining Weekly (06/02/2026) — DFC financia a otimização da Serra Verde para 6.500 t de TREO",
+   "url": "https://www.miningweekly.com/article/us-dfc-backs-serra-verde-with-565m-for-rare-earths-expansion-2026-02-06"
+  },
+  "PILAR_RETOMADA": {
+   "nome": "Click Petróleo e Gás — Pilar Gold retoma mineração em Goiás",
+   "url": "https://en.clickpetroleoegas.com.br/pilar-gold-retoma-mineracao-goias-ouro-hl1402/"
+  },
+  "SURUCA": {
+   "nome": "Mining Data Online — Suruca Project",
+   "url": "https://miningdataonline.com/property/4609/Suruca-Project.aspx"
+  },
+  "RADAR_CURADORIA": {
+   "nome": "Squad 1 — Radar de Projetos, curadoria na web (maturidade, evidência e fontes de cada projeto)",
+   "url": "Squad 1/Radar de Projetos/curadoria_web.json"
+  },
+  "PRECURSORES": {
+   "nome": "Squad 1 — modelo de precursores do início da produção (validação, métricas e probabilidades de 2025)",
+   "url": "Squad 1/Precursores de projetos/validacao.md"
+  }
+ },
+ "reposicao": {
+  "inicio": 2028,
+  "fator": {
+   "baixo": 0.5,
+   "referencia": 1.0,
+   "alto": 1.0
+  },
+  "rotulo": "Reposição (projetos não identificados)",
+  "fonte": "Anuário Mineral (Squad 1/Bases consolidadas/documentacao/base_producao/base_producao_estado_ano.csv) × coeficientes de 2025: energia implícita de 3,19 TWh em 2016, 3,08 em 2019, 2,93 em 2022 e 3,00 em 2025."
  }
 }

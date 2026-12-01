@@ -103,6 +103,12 @@ class Previsao2Tests(unittest.TestCase):
                 self.assertGreaterEqual(n['energia_mwh'], 0)
                 # prováveis + possíveis = novos; vigentes + prováveis + possíveis = total
                 self.assertAlmostEqual(n['provaveis_mwh'] + n['possiveis_mwh'], n['energia_mwh'], delta=1)
+                self.assertAlmostEqual(n['curados_mwh'] + n['cauda_mwh'] + n['reposicao_mwh'], n['energia_mwh'], delta=1)
+                if g['ano'] < self.d['novos']['reposicao']['inicio']:
+                    self.assertEqual(n['reposicao_mwh'], 0.0)
+                # a reposição nunca leva o total acima do nível de 2025
+                if n['reposicao_mwh'] > 0:
+                    self.assertLessEqual(g['energia_mwh'], self.d['totais'][cen][0]['energia_mwh'] + 1)
                 self.assertAlmostEqual(g['vigentes_mwh'] + g['provaveis_mwh'] + g['possiveis_mwh'], g['energia_mwh'], delta=1)
                 cd = nv['cauda']['serie'][cen][i]
                 self.assertAlmostEqual(cd['provaveis_mwh'] + cd['possiveis_mwh'], cd['energia_mwh'], delta=1)
@@ -116,7 +122,8 @@ class Previsao2Tests(unittest.TestCase):
         self.assertEqual({cat[k] for k in ('NOV_SAUVA', 'NOV_CARINA', 'NOV_PILAR')}, {'provaveis'})
 
     def test_novos_cenarios_ordenados(self):
-        nv = self.d['novos']['totais']
+        # o total (vigentes + novos + reposição) fica ordenado; os novos sozinhos não, porque o baixo repõe o que os vigentes perdem
+        nv = self.d['totais_geral']
         for i in range(len(self.d['anos'])):
             b, r, a = (nv[c][i]['energia_mwh'] for c in ('baixo', 'referencia', 'alto'))
             self.assertLessEqual(b, r + 1)
