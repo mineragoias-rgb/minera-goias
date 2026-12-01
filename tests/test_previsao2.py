@@ -192,6 +192,15 @@ class Previsao2Tests(unittest.TestCase):
         for cen in ('baixo', 'referencia', 'alto'):
             self.assertAlmostEqual(ni['serie'][cen][-1]['indice'], (1 + sn['taxa_anual']) ** 15, delta=0.002)
 
+    def test_consumo_medido_bate_com_a_base(self):
+        # o consumo medido de 2025 (CCEE das empresas da projeção, sem cimenteiras) fica perto do modelo de 2025
+        co = self.d['consumo_observado']
+        s = {p['ano']: p for p in co['serie']}
+        self.assertEqual(s[2025]['meses'], 12)
+        self.assertAlmostEqual(s[2025]['energia_mwh'], self.d['conciliacao_2025']['modelo_2025_mwh'], delta=150_000)
+        for p in co['serie']:
+            self.assertAlmostEqual(p['energia_mwh'], p['observado_mwh'] / p['meses'] * 12, delta=1)
+
     def test_fica_atras_do_login(self):
         self.assertFalse((ROOT / 'public' / 'data' / 'previsao2').exists())
         rota = (ROOT / 'Squad 3' / 'backend' / 'previsao2.py').read_text(encoding='utf-8')

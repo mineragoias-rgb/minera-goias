@@ -14377,5 +14377,143 @@
     }
    ]
   }
+ },
+ "consumo_observado": {
+  "escopo": "Carga na CCEE das 42 empresas da projeção com carga própria em 2025 (CNPJ raiz), sem as fábricas de cimento; ano incompleto anualizado pela média dos meses observados.",
+  "fonte": "Squad 1/dados/CCEE/parcela_carga_consumo_*_GO.csv",
+  "serie": [
+   {
+    "ano": 2024,
+    "energia_mwh": 2708608.5,
+    "observado_mwh": 2031456.4,
+    "meses": 9
+   },
+   {
+    "ano": 2025,
+    "energia_mwh": 2919548.3,
+    "observado_mwh": 2919548.3,
+    "meses": 12
+   },
+   {
+    "ano": 2026,
+    "energia_mwh": 2828624.3,
+    "observado_mwh": 1650030.9,
+    "meses": 7
+   }
+  ],
+  "mensal": [
+   {
+    "mes": 202404,
+    "energia_mwh": 49085.7
+   },
+   {
+    "mes": 202405,
+    "energia_mwh": 238833.7
+   },
+   {
+    "mes": 202406,
+    "energia_mwh": 250791.4
+   },
+   {
+    "mes": 202407,
+    "energia_mwh": 254770.4
+   },
+   {
+    "mes": 202408,
+    "energia_mwh": 259383.2
+   },
+   {
+    "mes": 202409,
+    "energia_mwh": 232668.1
+   },
+   {
+    "mes": 202410,
+    "energia_mwh": 252851.1
+   },
+   {
+    "mes": 202411,
+    "energia_mwh": 240269.1
+   },
+   {
+    "mes": 202412,
+    "energia_mwh": 252803.8
+   },
+   {
+    "mes": 202501,
+    "energia_mwh": 245928.6
+   },
+   {
+    "mes": 202502,
+    "energia_mwh": 230319.4
+   },
+   {
+    "mes": 202503,
+    "energia_mwh": 260593.2
+   },
+   {
+    "mes": 202504,
+    "energia_mwh": 245631.7
+   },
+   {
+    "mes": 202505,
+    "energia_mwh": 236288.9
+   },
+   {
+    "mes": 202506,
+    "energia_mwh": 246131.3
+   },
+   {
+    "mes": 202507,
+    "energia_mwh": 245535.8
+   },
+   {
+    "mes": 202508,
+    "energia_mwh": 255153.8
+   },
+   {
+    "mes": 202509,
+    "energia_mwh": 225779.4
+   },
+   {
+    "mes": 202510,
+    "energia_mwh": 248412.6
+   },
+   {
+    "mes": 202511,
+    "energia_mwh": 233568.1
+   },
+   {
+    "mes": 202512,
+    "energia_mwh": 246205.6
+   },
+   {
+    "mes": 202601,
+    "energia_mwh": 228580.9
+   },
+   {
+    "mes": 202602,
+    "energia_mwh": 227767.1
+   },
+   {
+    "mes": 202603,
+    "energia_mwh": 247708.2
+   },
+   {
+    "mes": 202604,
+    "energia_mwh": 235748.6
+   },
+   {
+    "mes": 202605,
+    "energia_mwh": 234603.4
+   },
+   {
+    "mes": 202606,
+    "energia_mwh": 231300.9
+   },
+   {
+    "mes": 202607,
+    "energia_mwh": 244321.8
+   }
+  ]
  }
 }

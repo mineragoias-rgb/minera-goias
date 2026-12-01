@@ -324,6 +324,28 @@ totais_geral = {c: [dict(ano=v["ano"], vigentes_mwh=v["energia_mwh"], provaveis_
                          novos_mwh=n["energia_mwh"], curados_mwh=n["curados_mwh"], cauda_mwh=n["cauda_mwh"], reposicao_mwh=n["reposicao_mwh"],
                          energia_mwh=round(v["energia_mwh"] + n["energia_mwh"], 1)) for v, n in zip(totais[c], novos["totais"][c])] for c in CENARIOS}
 
+# ------------------------------------------------------------------ consumo medido (CCEE) das empresas da projeção, para o gráfico
+# Mesmo recorte da projeção: as empresas da base de produção com carga na CCEE em 2025, pelo CNPJ raiz, sem as cimenteiras (a
+# projeção conta só a lavra delas, estimada). Mês a mês, com o ano anualizado quando incompleto (2024 começa em abril; 2026 vai até
+# o último mês publicado).
+CCEE_DIR = REPO / "Squad 1" / "dados" / "CCEE"
+raizes_proj = {r["cnpj_raiz"] for r in csv.DictReader(open(BASE / "base_producao_empresa_ano.csv", encoding="utf-8-sig"), delimiter=";")
+               if r["ano"] == str(ANO0) and r["energia_ccee_empresa_mwh"] and r["cnpj_raiz"] and not cimenteira(r["empresa"])}
+mensal = defaultdict(float)
+for arq in sorted(CCEE_DIR.glob("parcela_carga_consumo_*_GO.csv")):
+    for r in csv.DictReader(open(arq, encoding="utf-8-sig"), delimiter=";"):
+        if r["CNPJ_CARGA"][:8] in raizes_proj:
+            mensal[int(r["MES_REFERENCIA"])] += float(r["CONSUMO_TOTAL"] or 0)
+por_ano = defaultdict(list)
+for m, v in sorted(mensal.items()):
+    por_ano[m // 100].append(v)
+consumo_observado = dict(
+    escopo=(f"Carga na CCEE das {len(raizes_proj)} empresas da projeção com carga própria em {ANO0} (CNPJ raiz), sem as fábricas de cimento; "
+            "ano incompleto anualizado pela média dos meses observados."),
+    fonte="Squad 1/dados/CCEE/parcela_carga_consumo_*_GO.csv",
+    serie=[dict(ano=a, energia_mwh=round(sum(v) / len(v) * 12, 1), observado_mwh=round(sum(v), 1), meses=len(v)) for a, v in sorted(por_ano.items())],
+    mensal=[dict(mes=m, energia_mwh=round(v, 1)) for m, v in sorted(mensal.items())])
+
 # ------------------------------------------------------------------ sensibilidade: níquel no ritmo da tendência do Squad 2
 # A previsão 1 (Squad 2) projeta o níquel pela taxa composta histórica de 2010–2025 (+3,3% a.a., que inclui a entrada de Barro
 # Alto em 2011). Aqui ela substitui a curva curada do níquel em cada cenário, sobre a base medida; o resto não muda. A reposição
@@ -369,7 +391,7 @@ pacote = dict(
     premissas=dict(cenarios=P["cenarios"], fontes_premissas=P["premissas_fontes"], regras=P["regras"], grupos=G),
     nivel_a=nivel_a, nivel_b=nivel_b, totais=totais, por_mineral=por_mineral, anos=ANOS, conciliacao_2025=conciliacao,
     comparacao_previsao1=comparacao, novos=novos, totais_geral=totais_geral, por_mineral_geral=por_mineral_geral,
-    sensibilidade_niquel=sensibilidade_niquel)
+    sensibilidade_niquel=sensibilidade_niquel, consumo_observado=consumo_observado)
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 SAIDA.write_text(json.dumps(pacote, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

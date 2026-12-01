@@ -69,13 +69,15 @@ function linhas(w,series,o){
  for(const v of ey.ticks)s+=`<line x1="${L}" x2="${w-R}" y1="${Y(v)}" y2="${Y(v)}" stroke="#e8eef2"/><text x="${L-8}" y="${Y(v)+4}" text-anchor="end" fill="#637787">${E(o.fy(v))}</text>`;
  const passo=Math.max(1,Math.ceil(xs.length/Math.max(2,Math.floor((w-L-R)/(4*CHAR+14)))));
  xs.forEach((v,i)=>{const fim=xs.length-1;if(i===fim||(i%passo===0&&fim-i>=passo))s+=`<text x="${X(v)}" y="${H-10}" text-anchor="middle" fill="#637787">${E(ano(v))}</text>`});
- const base=xs.map(()=>0);
- for(const ar of areas){const topo=xs.map((x,i)=>base[i]+(ar.valores[x]||0));
-  s+=`<path d="M${xs.map((x,i)=>X(x)+','+Y(topo[i])).join('L')}L${xs.map((x,i)=>X(x)+','+Y(base[i])).reverse().join('L')}Z" fill="${ar.cor}" stroke="none"/>`;
-  xs.forEach((x,i)=>{base[i]=topo[i]})}
+ // as áreas cobrem só os anos em que têm valor (o consumo medido pode começar antes da projeção)
+ const xa=xs.filter(x=>areas.some(ar=>ar.valores[x]!=null)),base=xa.map(()=>0);
+ for(const ar of areas){const topo=xa.map((x,i)=>base[i]+(ar.valores[x]||0));
+  s+=`<path d="M${xa.map((x,i)=>X(x)+','+Y(topo[i])).join('L')}L${xa.map((x,i)=>X(x)+','+Y(base[i])).reverse().join('L')}Z" fill="${ar.cor}" stroke="none"/>`;
+  xa.forEach((x,i)=>{base[i]=topo[i]})}
  for(const se of series){if(!se.pontos.length)continue;
   s+=`<path d="M${se.pontos.map(p=>X(p.x)+','+Y(p.y)).join('L')}" fill="none" stroke="${se.cor}" stroke-width="${se.largura||2}" stroke-linejoin="round"${se.tracejado?' stroke-dasharray="6 4"':''}/>`;
-  const ult=se.pontos[se.pontos.length-1];s+=`<circle cx="${X(ult.x)}" cy="${Y(ult.y)}" r="3.5" fill="${se.cor}" stroke="#fff" stroke-width="2"/>`}
+  if(se.marcadores)for(const p of se.pontos)s+=`<circle cx="${X(p.x)}" cy="${Y(p.y)}" r="5" fill="${p.parcial?'#fff':se.cor}" stroke="${se.cor}" stroke-width="2.5"/>`;
+  else{const ult=se.pontos[se.pontos.length-1];s+=`<circle cx="${X(ult.x)}" cy="${Y(ult.y)}" r="3.5" fill="${se.cor}" stroke="#fff" stroke-width="2"/>`}}
  const meia=(w-L-R)/Math.max(1,xs.length-1)/2;
  for(const v of xs){const lt=o.tipAno(v);if(lt)s+=`<rect x="${X(v)-meia}" y="${T}" width="${meia*2}" height="${H-T-B}" fill="transparent" data-tip="${tip(...lt)}" class="pv-hit"/>`}
  for(const r of o.rotulos||[])s+=`<text x="${X(r.x)}" y="${Y(r.y)-9}" text-anchor="${r.x===x0?'start':r.x===x1?'end':'middle'}" font-weight="600" fill="#24384a">${E(r.texto)}</text>`;
@@ -122,14 +124,18 @@ function graficoTotal(){
  let acc=A.map(()=>0);
  const series=camadas.map(k=>{acc=acc.map((v,i)=>v+valor(k.id,A[i])/1e6);return {nome:k.nome,cor:k.cor.linha,largura:2.5,pontos:A.map((a,i)=>({x:a,y:acc[i]}))}});
  el('p2-totalT').textContent=t('p2.c.empilhadoT',{c:cn});
+ const obs=d.consumo_observado?d.consumo_observado.serie:[];
  const sn=d.sensibilidade_niquel&&el('p2-sens').checked?d.sensibilidade_niquel.serie[cenario]:null;
  if(sn)series.push({nome:t('p2.c.sensNi',{p:fmt(d.sensibilidade_niquel.taxa_anual*100,1)}),cor:'#6b46c1',tracejado:true,largura:2.5,pontos:sn.map(p=>({x:p.ano,y:p.energia_mwh/1e6}))});
+ if(obs.length)series.push({nome:t('p2.c.medido'),cor:'#24384a',largura:2.5,marcadores:true,pontos:obs.map(p=>({x:p.ano,y:p.energia_mwh/1e6,parcial:p.meses<12}))});
  const zoom=!el('p2-zero').checked,topo=series[camadas.length-1].pontos,pico=topo.reduce((x,y)=>y.y>x.y?y:x);
  const rot=[topo[0],pico,topo[topo.length-1]].filter((p,k,arr)=>arr.findIndex(q=>q.x===p.x)===k).map(p=>({x:p.x,y:p.y,texto:`${ano(p.x)}: ${fmt(p.y,2)} TWh`}));
  el('p2-total').innerHTML=linhas(w,series,{aria:el('p2-totalT').textContent,fy:v=>fmt(v,zoom?2:1),areas,zoom,rotulos:rot,
-  tipAno:a=>[`${ano(a)} · ${cn}`,...camadas.map(k=>`${k.nome}: ${twh(valor(k.id,a))} TWh`),`${t('p2.c.total')}: ${twh(totalDe(cenario,a).energia_mwh)} TWh`,
-   sn?`${t('p2.c.sensNiCurto')}: ${twh(sn.find(p=>p.ano===a).energia_mwh)} TWh`:null]})
-  +legenda([...camadas.map(k=>[k.nome,k.cor.linha]),...(sn?[[series[series.length-1].nome,'#6b46c1',true]]:[])])
+  tipAno:a=>[`${ano(a)}${a>=A[0]?' · '+cn:''}`,...(a<A[0]?[]:[...camadas.map(k=>`${k.nome}: ${twh(valor(k.id,a))} TWh`),`${t('p2.c.total')}: ${twh(totalDe(cenario,a).energia_mwh)} TWh`,
+   sn?`${t('p2.c.sensNiCurto')}: ${twh(sn.find(p=>p.ano===a).energia_mwh)} TWh`:null]),
+   ...obs.filter(p=>p.ano===a).map(p=>p.meses<12?t('p2.c.medidoParcial',{v:twh(p.energia_mwh),n:p.meses,o:twh(p.observado_mwh)}):`${t('p2.c.medido')}: ${twh(p.energia_mwh)} TWh`)]})
+  +legenda([...camadas.map(k=>[k.nome,k.cor.linha]),...(obs.length?[[t('p2.c.medido'),'#24384a',true]]:[]),...(sn?[[series[series.length-1].nome,'#6b46c1',true]]:[])])
+  +(obs.length?`<p class="mk-note">${E(t('p2.c.medidoNota'))} ${E(d.consumo_observado.escopo)}</p>`:'')
   +(sn?`<p class="mk-note">${E(t('p2.c.sensNiNota',{a:twh(sn.find(p=>p.ano===2030).energia_mwh),b:twh(sn.find(p=>p.ano===2040).energia_mwh),c:twh(totalDe(cenario,2040).energia_mwh)}))} ${E(d.sensibilidade_niquel.nota)}</p>`:'')
   +(zoom?`<p class="mk-note">${E(t('p2.c.eixoNota'))}</p>`:'')}
 function segmentos(){return segProjecao()}
