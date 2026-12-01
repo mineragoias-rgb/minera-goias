@@ -1,7 +1,7 @@
 # -*- coding: utf-8 -*-
 """Atualiza o atlas (data/atlas/atlas.json e processes.json) com a base consolidada do Squad 1 / Estudante 1.
 
-Mantém exatamente o formato lido por public/atlas.js. Vêm da base consolidada (v17):
+Mantém exatamente o formato lido por public/atlas.js. Vêm da base consolidada (v19):
   municipalities   malha IBGE 2025 (camada municipios_go da Base 4), processos do SIGMINE que tocam cada município e CFEM 2022–2026
   cfem             CFEM por município e ano para os 246 municípios (aba 08 da planilha; 2026 até o último mês do arquivo)
   production       quantidade comercializada em t e CFEM por substância × município em 2025 — é CFEM declarada, não produção
@@ -18,7 +18,7 @@ Continuam do retrato anterior (eliel.html), porque a base consolidada não os co
 
 Uso, fora da VPS (precisa de geopandas/pyogrio, shapely >= 2.1 e openpyxl):
     python scripts/build_atlas_base.py --base "<pasta do projeto do Squad 1>"
-A pasta do projeto contém outputs/mapas/minera_goias_mapas_v1.gpkg, documentacao/prototipo_bases_consolidadas_v17.xlsx e
+A pasta do projeto contém outputs/mapas/minera_goias_mapas_v1.gpkg, documentacao/prototipo_bases_consolidadas_v19.xlsx e
 dados/ANM/investimento_pesquisa/InvestimentoPesquisaMineralUf.csv — é o que o pipeline de
 Squad 1/Bases consolidadas/ gera e lê.
 """
@@ -48,7 +48,7 @@ GRUPO_DA_FASE = {  # a mesma divisão do retrato anterior; public/atlas.js tem u
     "REQUERIMENTO DE LICENCIAMENTO": 2, "REQUERIMENTO DE PESQUISA": 2, "REQUERIMENTO DE REGISTRO DE EXTRAÇÃO": 2,
     "APTO PARA DISPONIBILIDADE": 3, "DISPONIBILIDADE": 3,
 }
-MANTIDAS = ["energy", "energy_months", "dams"]
+MANTIDAS = ["energy", "energy_months", "dams", "coef"]
 
 
 def sha256(path):
@@ -70,13 +70,11 @@ def ler_planilha(caminho):
     ix = {c: i for i, c in enumerate(next(linhas))}
     cfem_mun_ano, cfem_ano, jan_jul, cfem_sub_ano = defaultdict(int), defaultdict(int), defaultdict(int), defaultdict(int)  # centavos: somas exatas
     registros, muns_ano, titulares_ano = Counter(), defaultdict(set), defaultdict(set)
-    producao = defaultdict(lambda: [0.0, 0, set()])  # (SUBSTÂNCIA, município) em 2025 -> [t, centavos, titulares]
     venda, subs_venda, periodos = defaultdict(float), defaultdict(set), set()
     for r in linhas:
         fonte, metrica = r[ix["source_id"]], r[ix["metrica"]]
         if fonte == "SRC_ANM_CFEM":
             ano, mun, periodo = int(r[ix["year"]]), str(r[ix["municipality_id"]]), str(r[ix["periodo_referencia"]])
-            substancia = str(r[ix["mineral_name"]] or "NÃO CLASSIFICADO").upper()
             nome_mineral = r[ix["mineral_name"]] or "Não classificado"
             if metrica == "cfem_recolhido":
                 c = round(float(r[ix["valor_tratado"]] or 0) * 100)
@@ -89,12 +87,6 @@ def ler_planilha(caminho):
                 titulares_ano[ano].add(r[ix["company_id"]])
                 if int(periodo[5:7]) <= 7:
                     jan_jul[ano] += c
-                if ano == 2025:
-                    producao[(substancia, mun)][1] += c
-                    producao[(substancia, mun)][2].add(r[ix["company_id"]])
-            elif (metrica == "quantidade_comercializada_cfem" and ano == 2025 and r[ix["unidade_padrao"]] == "t"
-                  and r[ix["status_validacao"]] != "quantidade_excluida_da_soma_09b"):  # a mesma exclusão da aba 09b
-                producao[(substancia, mun)][0] += float(r[ix["valor_tratado"]] or 0)
         elif fonte == "SRC_ANM_PROD_BENEF" and metrica == "valor_venda_beneficiada" and r[ix["uf"]] == "GO":
             v, ano = float(r[ix["valor_tratado"]] or 0), int(r[ix["year"]])
             venda[ano] += v
@@ -117,7 +109,7 @@ def ler_planilha(caminho):
                                 "12_interface_squad1_squad2", "13_mapas_camadas")}
     wb.close()
     return dict(cfem_mun_ano=cfem_mun_ano, cfem_ano=cfem_ano, jan_jul=jan_jul, cfem_sub_ano=cfem_sub_ano, registros=registros,
-                muns_ano=muns_ano, titulares_ano=titulares_ano, producao=producao, venda=venda, subs_venda=subs_venda,
+                muns_ano=muns_ano, titulares_ano=titulares_ano, venda=venda, subs_venda=subs_venda,
                 periodos=sorted(periodos), data_sigmine=sigmine["data_arquivo_local"],
                 data_recmin=fontes07.get("SRC_SGB_RECMIN", {}).get("data_arquivo_local"), total10=total10, abas=abas)
 
@@ -222,7 +214,9 @@ def graficos(dados, projects, occurrences):
                                     decimals=1, params={"pct": round(100 * sem_titular / total25)})
 
     # 4) produção bruta (ROM) de Goiás por mineral no ano mais recente do AMB (aba 09); co-produtos não se somam
-    go = [r for r in abas["09_cons_mineral_ano"] if r["uf"] == "GO" and (r["production_t_rom"] or 0) > 0]
+    # ROM de minério associado (bário, cobalto, prata com a massa do minério de outro mineral) não é produção do mineral
+    go = [r for r in abas["09_cons_mineral_ano"] if r["uf"] == "GO" and (r["production_t_rom"] or 0) > 0
+          and "rom_minerio_associado" not in str(r.get("status_validacao") or "")]
     ano_rom = max(r["year"] for r in go)
     rom = sorted(((r["mineral_name"], float(r["production_t_rom"])) for r in go if r["year"] == ano_rom), key=lambda x: -x[1])[:12]
     ch["rom_minerals"] = dict(type="hbar", labels=[m for m, _ in rom], groups=["valor"], values=[[round(t / 1e6, 4) for _, t in rom]],
@@ -234,6 +228,10 @@ def graficos(dados, projects, occurrences):
         if r["production_basis"] != "ROM":
             continue
         e, t = cob[r["year"]], float(r["production_t"] or 0)
+        if r["status_validacao"] == "rom_minerio_associado":
+            if r["nivel_agregacao"] == "operacao":  # parte do ROM (minério da Chapada no ouro) que já está no ROM de outro mineral
+                e[2] -= t
+            continue
         if r["nivel_agregacao"] == "estado":
             e[2] += t
         elif not _vazio(r["latitude"]):
@@ -361,12 +359,12 @@ def processos(gpkg, tolerancia):
 def main():
     ap = argparse.ArgumentParser(description=__doc__.split("\n")[0])
     ap.add_argument("--base", required=True, help="pasta do projeto do Squad 1 (com outputs/, documentacao/ e dados/)")
-    ap.add_argument("--planilha", help="planilha consolidada (padrão: <base>/documentacao/prototipo_bases_consolidadas_v17.xlsx)")
+    ap.add_argument("--planilha", help="planilha consolidada (padrão: <base>/documentacao/prototipo_bases_consolidadas_v19.xlsx)")
     ap.add_argument("--tolerancia-municipios", type=float, default=0.003, help="graus; padrão 0,003 (~330 m)")
     ap.add_argument("--tolerancia-processos", type=float, default=0.0004, help="graus; padrão 0,0004 (~45 m)")
     args = ap.parse_args()
     base = Path(args.base)
-    planilha = Path(args.planilha) if args.planilha else base / "documentacao" / "prototipo_bases_consolidadas_v17.xlsx"
+    planilha = Path(args.planilha) if args.planilha else base / "documentacao" / "prototipo_bases_consolidadas_v19.xlsx"
     gpkg = base / "outputs" / "mapas" / "minera_goias_mapas_v1.gpkg"
     invest = base / "dados" / "ANM" / "investimento_pesquisa" / "InvestimentoPesquisaMineralUf.csv"
     if not invest.exists():  # arranjo do GitHub: Squad 1/Dados brutos/<fonte>/, ao lado de Squad 1/Bases consolidadas/
@@ -393,35 +391,55 @@ def main():
                 assert -19.51 < lat < -12.38 and -53.26 < lon < -45.89, (m["code"], lat, lon)
     por_nome = {m["code"]: m["name"] for m in mun}
 
-    prod, agregado = defaultdict(dict), defaultdict(lambda: [0.0, 0, set()])
-    for (sub, code), (t, c, titulares) in dados["producao"].items():
-        if c <= 0 and t <= 0:
+    # Produção por município (21/11/2026): a base de produção do Squad 1 — o total do estado do AMB dividido por operação pela CFEM em R$
+    # (aba 12, nível operação) —, e não a quantidade declarada na CFEM, que troca unidade e base entre declarações. Ano: o último do AMB.
+    # Por mineral, uma base só: beneficiada (ou o contido, no nióbio) quando existe; senão o ROM. A parte do ROM que é minério de outro
+    # mineral já contado (rom_minerio_associado: Chapada no ROM de ouro) fica fora. CFEM e empresas são as das operações somadas.
+    ops = [r for r in dados["abas"]["12_interface_squad1_squad2"] if r["nivel_agregacao"] == "operacao"
+           and r["status_validacao"] != "rom_minerio_associado" and r["municipality_id"] not in (None, "")]
+    ano_prod = max(int(r["year"]) for r in ops if int(r["year"]) <= 2025)
+    ops = [r for r in ops if int(r["year"]) == ano_prod]
+    bases_de = defaultdict(set)
+    for r in ops:
+        bases_de[r["mineral_name"]].add(r["production_basis"])
+    base_de = {m: next(b for b in ("beneficiada", "conteudo_mineral", "ROM") if b in bs) for m, bs in bases_de.items()}
+    acum = defaultdict(lambda: [0.0, 0.0, set()])
+    for r in ops:
+        if r["production_basis"] != base_de[r["mineral_name"]]:
             continue
-        prod[sub][code] = [round(t, 2), round(c / 100, 2), len(titulares)]
+        a = acum[(r["mineral_name"], str(int(float(r["municipality_id"]))))]
+        a[0] += float(r["production_t"] or 0)
+        a[1] += float(r["cfem_brl_operacao"] or 0)
+        a[2].add(r["company_id"])
+    prod, agregado = defaultdict(dict), defaultdict(lambda: [0.0, 0.0, set()])
+    for (sub, code), (t, c, empresas) in acum.items():
+        if t <= 0:
+            continue
+        prod[sub][code] = [round(t, 3), round(c, 2), len(empresas)]
         agregado[sub][0] += t
         agregado[sub][1] += c
         agregado[sub][2].add(code)
-    subs = sorted(({"sub": s, "ton": round(v[0], 2), "cfem": round(v[1] / 100, 2), "municipios": len(v[2])} for s, v in agregado.items()),
-                  key=lambda x: (-x["municipios"], -x["cfem"]))
+    subs = sorted(({"sub": s, "base": base_de[s], "ton": round(v[0], 3), "cfem": round(v[1], 2), "municipios": len(v[2])}
+                   for s, v in agregado.items()), key=lambda x: (-x["municipios"], -x["cfem"]))
     data_sigmine = "/".join(reversed(str(dados["data_sigmine"]).split("-")))
     ultimo = dados["periodos"][-1]
     packet = {
         "meta": {
-            "artifact": "base consolidada do Squad 1 / Estudante 1 — prototipo_bases_consolidadas_v17.xlsx",
+            "artifact": "base consolidada do Squad 1 / Estudante 1 — prototipo_bases_consolidadas_v19.xlsx",
             "sha256": sha256(planilha),
             "integrated_on": date.today().isoformat(),
             "status": "snapshot_unvalidated",
-            "note": ("Retrato da base consolidada do Squad 1 (v17), gerado por scripts/build_atlas_base.py; não é consulta em tempo real à ANM. "
+            "note": ("Retrato da base consolidada do Squad 1 (v19), gerado por scripts/build_atlas_base.py; não é consulta em tempo real à ANM. "
                      "Energia (CCEE) e barragens (SIGBM) seguem do retrato anterior (eliel.html). Geometrias simplificadas e quantizadas para "
                      "o mapa: não usar como limite cadastral."),
             "sources": ["ANM / CFEM", "Anuário Mineral Brasileiro", "Cadastro Mineiro", "SIGMINE", "SGB — RECMIN", "IBGE — malha municipal 2025",
                         "SIGBM (retrato anterior)", "CCEE (retrato anterior)"],
-            "periods": {"cfem": f"{dados['periodos'][0]} a {ultimo}", "production": "2025 — quantidade comercializada declarada na CFEM",
+            "periods": {"cfem": f"{dados['periodos'][0]} a {ultimo}", "production": f"{ano_prod} — produção estimada por operação (AMB × CFEM, aba 12)",
                         "energy": retido["periods"]["energy"], "dams": retido["periods"]["dams"],
                         "processes": f"arquivo do SIGMINE de {data_sigmine}",
                         "projects": f"situação dos processos no arquivo do SIGMINE de {data_sigmine} (aba 04)",
                         "occurrences": "RECMIN do SGB baixado em " + "/".join(reversed(str(dados["data_recmin"] or "")[:10].split("-"))) + " (aba 06)"},
-            "base": {"planilha": "Squad 1/Bases consolidadas/documentacao/prototipo_bases_consolidadas_v17.xlsx",
+            "base": {"planilha": "Squad 1/Bases consolidadas/documentacao/prototipo_bases_consolidadas_v19.xlsx",
                      "sha256_planilha": sha256(planilha), "sha256_gpkg": sha256(gpkg), "sha256_investimento": sha256(invest)},
             "retained_from_artifact": retido,
         },
@@ -430,6 +448,7 @@ def main():
                                           for m in mun]},
         "production": {"subs": subs, "dados": {s["sub"]: prod[s["sub"]] for s in subs}},
         "energy": anterior["energy"],
+        "coef": anterior["coef"],
         "dams": anterior["dams"],
         "cfem_years": [{"Ano": a, "valor": dados["cfem_ano"][a] / 100, "registros": dados["registros"][a],
                         "municipios": len(dados["muns_ano"][a]), "empresas": len(dados["titulares_ano"][a])} for a in anos],

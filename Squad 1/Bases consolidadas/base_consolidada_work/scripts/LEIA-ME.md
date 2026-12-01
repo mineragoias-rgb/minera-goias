@@ -1,6 +1,6 @@
 # Pipeline da planilha consolidada — MINERA Goiás (Squad 1 / Estudante 1)
 
-Gera `documentacao/prototipo_bases_consolidadas_v17.xlsx` e as camadas de mapa em `outputs/mapas/` a partir dos arquivos
+Gera `documentacao/prototipo_bases_consolidadas_v19.xlsx` e as camadas de mapa em `outputs/mapas/` a partir dos arquivos
 em `dados/`. Nenhum número é digitado: tudo sai destes scripts.
 
 ## O que precisa existir
@@ -64,8 +64,9 @@ python "Squad 1/Bases consolidadas/base_consolidada_work/scripts/rodar_pipeline.
 | 7 | `build_projetos_04` | projetos: camada ANM do Radar de Projetos |
 | 8 | `build_ocorrencias_06` | ocorrências minerais do RECMIN |
 | 9 | `build_mapas_04_06` | camadas de mapa dos projetos (04) e das ocorrências (06), no GeoPackage e em GeoJSON |
-| 10–17 | `write_base1` … `write_fato_08` | montam a planilha aba por aba a partir do modelo v0, passando pelos arquivos intermediários `v1_base1`, `v3`, `v4`, `v5`, `v5a_ocorrencias`, `v5b_projetos`, `v5c_interface` e `v5d_fato` em `documentacao/` |
-| 18 | `write_governanca_into_workbook` | nomes do Contrato de Dados, catálogo de fontes (07), dicionário (14), validações (14b), 00_LEIA-ME e o arquivo final |
+| 10–17 | `write_base1` … `write_fato_08` | montam a planilha aba por aba a partir do modelo v0, passando pelos arquivos intermediários `v1_base1`, `v3`, `v4`, `v5`, `v5a_ocorrencias`, `v5b_projetos`, `v5c_interface`, `v5d_fato` e `v5e_erros` em `documentacao/` |
+| 18 | `write_repositorio_erros_into_workbook` | abas 15a–15f (repositório de erros: catálogo ERR_###, bário × nióbio, contido × bruto, tonelagens repetidas, AMB × CFEM) e as checagens dos erros para a 14b (`erros_conhecidos.json`); grava o intermediário `v5e_erros` |
+| 19 | `write_governanca_into_workbook` | nomes do Contrato de Dados, catálogo de fontes (07), dicionário (14), validações (14b), 00_LEIA-ME e o arquivo final |
 
 ## Conferir o resultado
 
@@ -84,6 +85,24 @@ Três scripts resumem a planilha em documentos, sem digitar número (rode depois
   a produção estimada por operação que não tem coordenadas na aba 12;
 - `gerar_pacote_squad2.py` grava `documentacao/pacote_squad2/`: a aba 12 em CSV no formato dos exemplos do Squad 2, o dicionário dos
   campos com a correspondência para o contrato do motor, um LEIA-ME e o rascunho da mensagem pedindo a confirmação do formato.
+
+## Fora do pipeline
+
+- `gerar_repositorio_erros.py` (+ `repositorio_erros_analises.py`): repositório de erros das bases em
+  `Squad 1/Auditoria e qualidade/repositorio_erros.xlsx` e `REPOSITORIO_ERROS.md`. Só lê os brutos e a planilha; rodar depois do pipeline.
+- `regras_series.py`: regras de série decididas pelo grupo (v18: o nióbio beneficiado vale pelo contido em Nb2O5), usadas pela Base 1, pela 12 e pela governança.
+
+## Travas da atualização (rodam junto com o `rodar_pipeline.py`)
+
+Passo a passo para atualizar com dados novos: [`../../ATUALIZACAO.md`](../../ATUALIZACAO.md).
+
+- `manifesto_brutos.py`: manifesto dos brutos (fonte, arquivo, data de acesso, tamanho, sha256) em `documentacao/manifesto_brutos.json`.
+  O pipeline confere antes da 1ª etapa (trava se um arquivo mudou de bytes sem nova data de acesso, ERR_040) e grava no fim, se nada travou.
+- `travas.py`: nível de cada verificação da 14b (`bloqueia` ou `avisa`) e de cada erro do repositório; os alertas aceitos ficam em
+  `erros_conhecidos.json` → `alertas_aceitos`. No fim do pipeline, ALERTA de nível `bloqueia` acima do aceito → código de saída 3.
+  O robô (`robo_bases.py --conferir-planilha`) usa a mesma regra. `python travas.py --tabela` imprime o nível de cada ERR_###.
+- `relatorio_diferencas.py`: planilha anterior × nova (brutos que mudaram, linhas por aba, IDs que entraram e saíram, totais das abas 09
+  e 12 acima de um limiar, 14b). O pipeline grava `documentacao/relatorio_diferencas.md` no fim.
 
 ## Cuidados ao mexer nos scripts
 

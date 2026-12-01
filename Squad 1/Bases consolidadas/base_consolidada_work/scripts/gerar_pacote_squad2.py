@@ -61,7 +61,7 @@ MAPA = {
     "project_id": ("projects.project_id", "vazio até o Radar de Projetos (Estudante 2)"),
     "year": ("production_history.year", ""),
     "production_t": ("production_history.production_t", ""),
-    "production_basis": ("production_history.production_basis", "ROM e beneficiada; o motor escreve rom, beneficiada, conteudo_mineral"),
+    "production_basis": ("production_history.production_basis", "ROM e beneficiada (no nióbio, conteudo_mineral = contido em Nb2O5, desde a v18); o motor escreve rom, beneficiada, conteudo_mineral"),
     "valor_observado_estimado": ("production_history.data_nature", "observado no nível estado; estimado no nível operação"),
     "source_id": ("production_history.source_id", "uma fonte no nível estado; várias, separadas por ';', no nível operação"),
     "source_url": ("sources.source_url", "catálogo completo na aba 07"),
@@ -181,7 +181,7 @@ vazios ficam vazios (nada foi preenchido com zero).
 
 | `nivel_agregacao` | Linhas | Anos | `valor_observado_estimado` | O que é |
 |---|---:|---|---|---|
-| `estado` | {inteiro(len(est))} | {anos(est)} | {nat(est)} | produção de Goiás no AMB por mineral, ano e base (ROM ou beneficiada), em t |
+| `estado` | {inteiro(len(est))} | {anos(est)} | {nat(est)} | produção de Goiás no AMB por mineral, ano e base (ROM, beneficiada ou, no nióbio, conteudo_mineral), em t |
 | `operacao` | {inteiro(len(ope))} | {anos(ope)} | {nat(ope)} | o total do estado rateado entre {inteiro(len(proc_ope))} processos pela participação de cada um na CFEM recolhida (R$) do mineral no ano |
 
 - {fechamento}
@@ -260,3 +260,10 @@ Eliel — Squad 1 / Estudante 1
 """
 open(os.path.join(PASTA, "rascunho_mensagem_squad2.md"), "w", encoding="utf-8", newline="\n").write(mensagem)
 print(f"SALVO: {PASTA} (interface_squad1_squad2.csv, dicionario_interface_squad1_squad2.csv, LEIA-ME.md, rascunho_mensagem_squad2.md)")
+
+# Rateio da energia entre coprodutos (Frente 1): refeito junto com o pacote, porque lê a aba 12 que acabou de ser gravada.
+import runpy  # noqa: E402
+
+runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gerar_coprodutos.py"), run_name="__main__")
+# Estimativa de 2026 pela CFEM do período já fechado (também lê a aba 12 recém-gravada).
+runpy.run_path(os.path.join(os.path.dirname(os.path.abspath(__file__)), "gerar_estimativa_2026.py"), run_name="__main__")

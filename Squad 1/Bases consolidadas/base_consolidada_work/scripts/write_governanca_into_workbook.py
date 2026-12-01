@@ -22,10 +22,13 @@ from openpyxl.worksheet.table import Table, TableStyleInfo
 
 warnings.filterwarnings("ignore")
 sys.stdout.reconfigure(encoding="utf-8")
-from caminhos import ARRANJO, BASE, arquivo, arquivos_brutos, data_acesso  # caminhos relativos ao projeto — ver caminhos.py
-SRC = f"{BASE}/documentacao/prototipo_bases_consolidadas_v5d_fato.xlsx"  # v5 + 06/06b + 04/04b + 12 + 08 (write_ocorrencias_06 → write_projetos_04 → write_interface_12 → write_fato_08)
-OUT = f"{BASE}/documentacao/prototipo_bases_consolidadas_v17.xlsx"
-VERSAO = "v17"
+from caminhos import ARRANJO, BASE, TMP, arquivo, arquivos_brutos, data_acesso  # caminhos relativos ao projeto — ver caminhos.py
+import qualidade_cfem
+SRC = f"{BASE}/documentacao/prototipo_bases_consolidadas_v5e_erros.xlsx"  # v5 + 06/06b + 04/04b + 12 + 08 + 15a–15f (… → write_fato_08 → write_repositorio_erros)
+OUT = f"{BASE}/documentacao/prototipo_bases_consolidadas_v19.xlsx"
+VERSAO = "v19"
+from repositorio_erros_dicionario import ABA_DESC as ABA_DESC_ERROS, CAMPOS as CAMPOS_ERROS  # v19: abas 15a–15f
+from regras_series import NOMES_SERIE_CONTIDO  # v18: série do beneficiado pelo contido (nióbio)
 NAVY, TEAL, LBLUE, WHITE, AMBER = "17365D", "1F6D7A", "DCE6F1", "FFFFFF", "C65911"
 HDR = 4
 
@@ -33,7 +36,7 @@ ABAS_REAIS = ["01_dim_minerais", "02_dim_empresas", "03_dim_operacoes", "04_dim_
               "09_cons_mineral_ano", "10_cons_municipio_ano", "11_cons_empresa_ano_mineral", "12_interface_squad1_squad2", "13_mapas_camadas"]
 ABAS_AUDITORIA = ["01b_crosswalk_pente_fino", "01c_rochas_por_tipo_de_uso", "02b_crosswalk_empresas", "04b_eventos_anm_classificados", "05b_crosswalk_municipios",
                   "06b_crosswalk_recmin",
-                  "09b_auditoria_cfem_quantidade", "09c_alertas_cfem_processo", "13b_auditoria_mapas"]
+                  "09b_auditoria_cfem_quantidade", "09c_alertas_cfem_processo", "13b_auditoria_mapas"] + list(ABA_DESC_ERROS)
 ABAS_MAQUETE = []  # desde a v11 todas as abas são reais
 
 # ---------------------------------------------------------------------------
@@ -290,6 +293,28 @@ try:
     periodo_cfem = f"{_comp.min() // 100}-{_comp.min() % 100:02d} a {_comp.max() // 100}-{_comp.max() % 100:02d} (registros criados até {_dc.max():%Y-%m-%d})"
 except Exception as e:
     _cf, periodo_cfem = None, f"(não calculado: {e})"
+# qualidade do CPF_CNPJ contada no arquivo em uso (a ANM passou a publicar o CNPJ completo em out/2026) e cobertura da ponte do
+# processo (build_base3): os textos da fonte SRC_ANM_CFEM e o aviso das contagens de titulares saem daqui
+_q_cfem = qualidade_cfem.contar(_cf["CPF_CNPJ"]) if _cf is not None else None
+try:
+    _q_ponte = json.load(open(f"{TMP}/_cfem_qualidade.json", encoding="utf-8"))
+except (OSError, ValueError):
+    _q_ponte = None
+_cob = qualidade_cfem.cobertura_ponte(_q_ponte)
+if _q_cfem is None:
+    _lim_cpf, _conf_cfem, AVISO_CNPJ = "CPF_CNPJ não verificado", "alta (oficial) para valores", "Contado pelo CPF_CNPJ da CFEM."
+else:
+    _lim_cpf, AVISO_CNPJ = qualidade_cfem.limitacao_catalogo(_q_cfem), qualidade_cfem.aviso_titulares(_q_cfem)
+    _conf_cfem = "alta (oficial) para valores; " + ("baixa para identificação do titular" if qualidade_cfem.corrompido(_q_cfem)
+                                                   else "média para identificação do titular (CNPJ completo, sem nome)")
+
+
+def ano_sidra(p):
+    """O ano do arquivo do SIDRA (o robô das bases baixa o último publicado): entra na URL da consulta que reproduz o arquivo."""
+    try:
+        return json.load(open(arquivo(p), encoding="utf-8"))[1]["D3N"]
+    except Exception:
+        return "?"
 
 
 def periodo_json(p):
@@ -321,8 +346,9 @@ try:  # RECMIN: URL exata da requisição e período vêm do próprio download (
     _ano_top, _n_top = Counter(x[:4] for x in _dts).most_common(1)[0]
     periodo_recmin = (f"cadastros no GeoSGB de {_dts[0]} a {_dts[-1]} ({100 * _n_top / len(_dts):.0f}% em {_ano_top}, carga do banco); "
                       f"baixado em {_META_RECMIN['data_download_utc'][:10]}")
+    _data_recmin = "/".join(reversed(_META_RECMIN["data_download_utc"][:10].split("-")))
 except Exception as e:
-    _META_RECMIN, periodo_recmin = {}, f"(não calculado: {e})"
+    _META_RECMIN, periodo_recmin, _data_recmin = {}, f"(não calculado: {e})", "(data não encontrada)"
 
 
 def periodo_imb():
@@ -433,10 +459,11 @@ FONTES = [
          metadados_oficiais="https://dadosabertos.anm.gov.br/CFEM/metadados-cfem.ods (cópia em dados/ANM/cfem/)",
          padroes=["dados/ANM/cfem/CFEM_Arrecadacao_2022_2026_GO.csv"], granularidade="mês × processo × substância × município × titular",
          formato_declarado="CSV separado por ponto e vírgula; Windows-1252", frequencia_atualizacao="diária (metadados ANM)",
-         periodo=lambda: periodo_cfem, confiabilidade="alta (oficial) para valores; baixa para identificação do titular",
+         periodo=lambda: periodo_cfem, confiabilidade=_conf_cfem,
          limitacoes="Recorte UF=GO do arquivo nacional feito antes de chegar em dados/ (passo não documentado — registrar no GitHub). "
-                    "CPF_CNPJ IRRECUPERÁVEL: 88% das linhas em notação científica ('9,69944E+11'); CPF de pessoa física mascarado por LGPD; sem nome do titular. "
-                    "Empresa só pela ponte do número do processo (93,1% das linhas; 90,1% do valor). Quantidade comercializada ≠ produção. 2026 parcial."),
+                    f"{_lim_cpf}; sem nome do titular. "
+                    "Empresa pela ponte do número do processo (titular no Cadastro Mineiro) e, para processo fora das bases de título, pela raiz do CNPJ pagador" + (f" ({_cob.replace(' das linhas e ', ' das linhas; ')})" if _cob else "")
+                    + ". Quantidade comercializada ≠ produção. 2026 parcial."),
     dict(source_id="SRC_ANM_CADASTRO", nome_fonte="ANM — Cadastro Mineiro (SCM): títulos e requerimentos", orgao="ANM", tipo_fonte="oficial",
          url_catalogo="https://dadosabertos.anm.gov.br/SCM/",
          url_recurso="https://dadosabertos.anm.gov.br/SCM/<arquivo>.csv — 13 arquivos (Alvara_de_Pesquisa, Cessoes_de_Direitos, Guia_de_Utilizacao_Autorizada, Licenciamento, PLG, Portaria_de_Lavra, …)",
@@ -468,22 +495,24 @@ FONTES = [
          limitacoes="O uso implica aceitar a nota metodológica do IBGE (condição do leia-me). O centro da caixa envolvente cai fora do município em 20 casos — usar representative_point."),
     dict(source_id="SRC_IBGE_POP", nome_fonte="IBGE — Estimativas de população (SIDRA, tabela 6579, variável 9324)", orgao="IBGE", tipo_fonte="oficial",
          url_catalogo="https://sidra.ibge.gov.br/tabela/6579",
-         url_recurso="https://apisidra.ibge.gov.br/values/t/6579/n6/all/v/9324/p/2025 (consulta equivalente ao arquivo local)",
+         url_recurso=f"https://apisidra.ibge.gov.br/values/t/6579/n6/all/n3/52/v/9324/p/{ano_sidra('dados/IBGE/populacao_municipal_goias_ultimo_ano.json')} (consulta equivalente ao arquivo local)",
          metadados_oficiais="https://apisidra.ibge.gov.br/desctabapi.aspx?c=6579",
          padroes=["dados/IBGE/populacao_municipal_goias_ultimo_ano.json"], granularidade="município × ano",
          formato_declarado="JSON da API SIDRA (1ª linha = cabeçalho)", frequencia_atualizacao="anual",
          periodo=lambda: periodo_json("dados/IBGE/populacao_municipal_goias_ultimo_ano.json"), confiabilidade="alta (oficial; estimativa)",
          limitacoes="Apesar do nome, o arquivo traz todos os municípios do Brasil e ainda uma linha da UF de Goiás (código 52) — filtrar código de 7 dígitos começando com 52, "
-                    "senão a soma de Goiás dobra. A tabela 6579 já publica 2026: o arquivo local está um ano defasado. "
+                    "senão a soma de Goiás dobra. O robô das bases (robo/) baixa o último ano publicado uma vez por mês. "
                     "Estimativa, não contagem censitária."),
     dict(source_id="SRC_IBGE_PIB", nome_fonte="IBGE — PIB dos Municípios (SIDRA, tabela 5938, variável 37)", orgao="IBGE", tipo_fonte="oficial",
          url_catalogo="https://sidra.ibge.gov.br/tabela/5938",
-         url_recurso="https://apisidra.ibge.gov.br/values/t/5938/n6/all/v/37/p/2023 (consulta equivalente ao arquivo local)",
+         url_recurso=f"https://apisidra.ibge.gov.br/values/t/5938/n6/all/n3/52/v/37/p/{ano_sidra('dados/IBGE/pib_municipal_goias_ultimo_ano.json')} (consulta equivalente ao arquivo local)",
          metadados_oficiais="https://apisidra.ibge.gov.br/desctabapi.aspx?c=5938",
          padroes=["dados/IBGE/pib_municipal_goias_ultimo_ano.json"], granularidade="município × ano",
          formato_declarado="JSON da API SIDRA (1ª linha = cabeçalho)", frequencia_atualizacao="anual (defasagem de ~2 anos)",
          periodo=lambda: periodo_json("dados/IBGE/pib_municipal_goias_ultimo_ano.json"), confiabilidade="alta (oficial)",
-         limitacoes="Unidade = MIL REAIS (convertida para R$ na Base 2 desde a v5; antes estava rotulada como R$). 2023 é o último ano da tabela (2002–2023). "
+         limitacoes="Unidade = MIL REAIS (convertida para R$ na Base 2 desde a v5; antes estava rotulada como R$). "
+                    f"{ano_sidra('dados/IBGE/pib_municipal_goias_ultimo_ano.json')} é o último ano baixado (a tabela começa em 2002; o robô das bases "
+                    "baixa o mais recente uma vez por mês). "
                     "Arquivo com todos os municípios do Brasil e ainda uma linha da UF de Goiás (código 52) — filtrar código de 7 dígitos começando com 52."),
     dict(source_id="SRC_SGB_GEOSGB", nome_fonte="SGB — GeoSGB: pacotes de geoquímica (Oeste de Goiás, Noroeste de Goiás/Bonópolis, Folha Goiás PLGB)", orgao="SGB", tipo_fonte="oficial",
          url_catalogo="https://geosgb.sgb.gov.br/", url_recurso="não verificável automaticamente (o portal é uma aplicação JavaScript) — registrar o link de download à mão",
@@ -500,7 +529,8 @@ FONTES = [
          padroes=["dados/SGB_GeoSGB/recmin/ocorrencias_recursos_minerais_GO.geojson"], granularidade="ponto por ocorrência (id_ocorrencia do GeoSGB)",
          formato_declarado="WFS 2.0 (GeoServer): GeoJSON, SHAPE-ZIP ou CSV; baixado em GeoJSON (WGS84)", frequencia_atualizacao="contínua (base corporativa do GeoSGB)",
          periodo=lambda: periodo_recmin, confiabilidade="alta (oficial) — evidência geológica, não projeto; posição por carta 1:250.000 na maioria dos pontos",
-         limitacoes="Baixado em 12/09/2026 com autorização do Eliel, pela caixa de Goiás com folga (inclui pontos de MG, MT, DF, TO e MS, recortados pela malha do IBGE). "
+         limitacoes=f"Baixado em {_data_recmin} pela caixa de Goiás com folga (download só de Goiás autorizado pelo Eliel em 12/09/2026; inclui pontos de "
+                    "MG, MT, DF, TO e MS, recortados pela malha do IBGE). "
                     "Evidência geológica (ocorrência, depósito, mina, garimpo), não lista de projetos (guia, seção 9). data_cadastro é a data de carga no banco, não a de "
                     "descoberta: 'Mina Ativo(a)' é a situação daquele cadastro, não a atual. Maioria dos pontos posicionada em carta 1:250.000. Status e importância "
                     "'Indeterminado' na maior parte. Campos sem informação: localizacao_mina ('Mina subterrânea (GPS sem sinal)' em quase tudo), situacao_garimpo "
@@ -512,10 +542,12 @@ FONTES = [
          periodo=lambda: periodo_ano("dados/ANM/agua_mineral/Agua_Mineral_Producao.csv"), confiabilidade="alta (oficial), declaratória",
          limitacoes="Água mineral aparece no Cadastro Mineiro e na CFEM, mas esta produção ainda não foi integrada à Base 1.", status_padrao="disponível em dados/, ainda não usada"),
     dict(source_id="SRC_ANM_INVEST_PESQUISA", nome_fonte="ANM — Investimento em pesquisa mineral por UF", orgao="ANM", tipo_fonte="oficial",
-         url_catalogo="não verificada", url_recurso="não verificada", metadados_oficiais="", padroes=["dados/ANM/investimento_pesquisa/InvestimentoPesquisaMineralUf.csv"],
-         granularidade="UF × substância × ano × rubrica", formato_declarado="não verificado", frequencia_atualizacao="não verificada",
+         url_catalogo="https://dadosabertos.anm.gov.br/DIPEM/", url_recurso="https://dadosabertos.anm.gov.br/DIPEM/InvestimentoPesquisaMineralUf.csv",
+         metadados_oficiais="https://dadosabertos.anm.gov.br/DIPEM/metadados-dipem.ods", padroes=["dados/ANM/investimento_pesquisa/InvestimentoPesquisaMineralUf.csv"],
+         granularidade="UF × substância × ano × rubrica", formato_declarado="CSV separado por ponto e vírgula; Windows-1252", frequencia_atualizacao="não verificada",
          periodo=lambda: periodo_ano("dados/ANM/investimento_pesquisa/InvestimentoPesquisaMineralUf.csv"), confiabilidade="alta (oficial)",
-         limitacoes="Origem exata e metadados não localizados em dados/.", status_padrao="disponível em dados/, ainda não usada"),
+         limitacoes="Arquivo nacional (todas as UFs) da pasta DIPEM dos dados abertos da ANM; o robô das bases baixa de novo uma vez por mês. "
+                    "Metadados oficiais em metadados-dipem.ods (não copiado para dados/).", status_padrao="disponível em dados/, ainda não usada"),
     dict(source_id="SRC_IMB_GOIAS_EM_DADOS", nome_fonte="IMB — Goiás em Dados (4 consultas: energia elétrica e produção mineral estadual)", orgao="IMB", tipo_fonte="oficial",
          url_catalogo="https://www.imb.go.gov.br/", url_recurso="exportação manual do Goiás em Dados (parâmetros da consulta não registrados)",
          metadados_oficiais="", padroes=["dados/IMB/consulta*.csv"], granularidade="estado × variável × ano",
@@ -556,7 +588,7 @@ FONTES = [
          status_padrao="disponível em dados/, não usada (o pipeline usa a malha 2025)"),
     dict(source_id="SRC_IBGE_POP_UF", nome_fonte="IBGE — Estimativa de população de Goiás (SIDRA, tabela 6579, variável 9324, nível UF)", orgao="IBGE", tipo_fonte="oficial",
          url_catalogo="https://sidra.ibge.gov.br/tabela/6579",
-         url_recurso="https://apisidra.ibge.gov.br/values/t/6579/n3/52/v/9324/p/2025 (consulta conferida em 12/09/2026: mesmo valor do arquivo local)",
+         url_recurso=f"https://apisidra.ibge.gov.br/values/t/6579/n3/52/v/9324/p/{ano_sidra('dados/IBGE/populacao_goias_ultimo_ano.json')} (consulta equivalente ao arquivo local)",
          metadados_oficiais="https://apisidra.ibge.gov.br/desctabapi.aspx?c=6579", padroes=["dados/IBGE/populacao_goias_ultimo_ano.json"],
          granularidade="UF × ano", formato_declarado="JSON da API SIDRA (1ª linha = cabeçalho)", frequencia_atualizacao="anual",
          periodo=lambda: periodo_json_uf("dados/IBGE/populacao_goias_ultimo_ano.json"), confiabilidade="alta (oficial; estimativa)",
@@ -714,7 +746,7 @@ for _aba in NATUREZA_GOV:
                                              "calculado: gerado pelo pipeline; o método está em metodo_estimacao."),
         (_aba, "metodo_estimacao"): "Método quando o valor não é observado; vazio nas linhas observadas.",
         (_aba, "status_validacao"): ("valido, ou os alertas das linhas da 08 que entram na soma (alerta_processo_09c, quantidade_excluida_da_soma_09b, "
-                                     "alerta_producao_repetida), separados por ';'." if _aba in CONSULTAS else
+                                     "alerta_producao_repetida, rom_minerio_associado), separados por ';'." if _aba in CONSULTAS else
                                      "valido, ou os alertas das linhas de CFEM do processo na 08." if _aba == "03_dim_operacoes" else
                                      "valido; alerta_titular_nao_identificado no grupo COM_NAO_IDENTIFICADO (processos sem titular no Cadastro Mineiro)." if _aba == "02_dim_empresas" else
                                      "valido: passou nas checagens automáticas da 14b."),
@@ -744,11 +776,9 @@ except Exception as e:
     nota_cfem_qtd = f"(checagem de unidades não executada: {e})"
 print("CFEM qtd comercializada:", nota_cfem_qtd[:160])
 
-AVISO_CNPJ = ("ATENÇÃO: contado pelo CPF_CNPJ da CFEM, que está corrompido (notação científica) — CNPJs diferentes podem colidir, "
-              "então é um limite inferior aproximado. Recalcular pela ponte do número do processo (pendente).")
 D = {  # campo -> (descrição, unidade/domínio, fonte ou derivação)
     "mineral_id": ("Identificador estável do mineral. Atribuído por ordenação (classe, nome) sobre as 57 categorias oficiais da ANM + subitens justificados; nunca por hash do nome. Para rochas, a categoria depende do tipo de uso declarado (ver 01c).", "MIN_### (3 dígitos)", "Derivado — 01_dim_minerais / crosswalk 01b"),
-    "company_id": ("Identificador estável do titular. PJ: raiz do CNPJ (agrupa matriz e filiais). PF: CPF íntegro ou sha1 do nome normalizado (CPF mascarado por LGPD). COM_NAO_IDENTIFICADO = CFEM de processo ausente do Cadastro Mineiro e do SIGMINE.", "COM_CNPJ_########, COM_CPF_###########, COM_NOME_<8 hex>, COM_NAO_IDENTIFICADO", "Derivado — Cadastro Mineiro (Titular, CPF/CNPJ)"),
+    "company_id": ("Identificador estável do titular. PJ: raiz do CNPJ (agrupa matriz e filiais). PF: CPF íntegro ou sha1 do nome normalizado (CPF mascarado por LGPD). Processo da CFEM ausente do Cadastro Mineiro e do SIGMINE: raiz do CNPJ pagador no CFEM; COM_NAO_IDENTIFICADO = nem isso (CPF mascarado ou CNPJ em notação científica).", "COM_CNPJ_########, COM_CPF_###########, COM_NOME_<8 hex>, COM_NAO_IDENTIFICADO", "Derivado — Cadastro Mineiro (Titular, CPF/CNPJ)"),
     "operation_id": ("Identificador estável do processo minerário, derivado do número canônico do processo ANM.", "OPE_<número>_<ano>", "Derivado — SIGMINE.PROCESSO"),
     "municipality_id": ("Código IBGE do município (7 dígitos). Padrão externo estável.", "52##### (7 dígitos)", "IBGE — malha 2025 (CD_MUN)"),
     "source_ids": ("Fontes de onde vieram os valores da linha. Cada fonte entra se, e somente se, alguma coluna da linha veio dela.", "SRC_* separados por ';' (IDs da aba 07)", "Governança"),
@@ -808,6 +838,11 @@ D = {  # campo -> (descrição, unidade/domínio, fonte ou derivação)
     "production_beneficiada": ("Produção beneficiada, na unidade de production_beneficiada_unit. Só equivale a production_t (basis = beneficiada) quando a unidade é t; não somar entre minerais.", "ver production_beneficiada_unit", "ANM AMB — produção beneficiada"),
     "production_beneficiada_unit": ("Unidade da produção beneficiada.", "", "ANM AMB — produção beneficiada"),
     "valor_venda_beneficiada_brl": ("Valor de venda da produção beneficiada.", "R$ nominais", "ANM AMB — produção beneficiada"),
+    "contido_beneficiada_t": ("Conteúdo mineral (contido) da produção beneficiada, em t, na indicação de contido_indicacao (ex.: Nb2O5, P2O5, Au). Só unidades de massa da fonte "
+                              "(t, kg, g, quilate) convertidas para t; contido com unidade '-' fica fora. É a série a usar quando serie_beneficiada = contido.", "t (de contido)", "ANM AMB — produção beneficiada"),
+    "contido_indicacao": ("Em que o contido está expresso, como na fonte (Indicação Contido do AMB: Nb2O5, P2O5, Au…). Vazio = a fonte não informa.", "", "ANM AMB — produção beneficiada"),
+    "serie_beneficiada": ("Qual medida da produção beneficiada usar como série: 'quantidade' (production_beneficiada) ou 'contido' (contido_beneficiada_t). 'contido' para os minerais "
+                          "em que a quantidade mudou de conceito — hoje só o nióbio, desde 2024 (decisão de 19/11/2026, ERR_005 do repositório de erros). Vazio = sem produção beneficiada.", "", "regra do projeto (regras_series.py)"),
     "cfem_qtd_comercializada_t": ("Quantidade comercializada declarada na CFEM, só unidades de massa convertidas para t (kg, g, quilate), sem as linhas corrompidas ou implausíveis (ver 09b). NÃO é produção. "
                                   "NÃO USAR COMO PROXY DE PRODUÇÃO sem validação mineral a mineral: a CFEM não informa a base (minério bruto, concentrado ou metal), que varia entre substâncias "
                                   "e declarantes, e dezenas de mineral-anos ficam fora da faixa de 0,05–2× da produção do AMB (lista e causas conhecidas na 14b).", "t", "ANM CFEM (QuantidadeComercializada, UnidadeDeMedida)"),
@@ -905,7 +940,8 @@ DA = {  # (aba, campo) -> descrição específica da aba
     ("12_interface_squad1_squad2", "municipality_id"): "Nível operação: município principal do polígono (03); sem poligonal, o município com mais CFEM do processo no ano. Vazio no nível estado.",
     ("12_interface_squad1_squad2", "year"): "Ano (contrato): produção do AMB 2010–2025; abertura por operação só em 2022–2025 (anos com CFEM na base).",
     ("12_interface_squad1_squad2", "production_t"): "Produção em t (contrato): OBSERVADA no nível estado (AMB, massa convertida para t) e ESTIMADA no nível operação (rateio pela CFEM).",
-    ("12_interface_squad1_squad2", "production_basis"): "ROM (produção bruta) ou beneficiada — a mesma base do total rateado. O conteúdo mineral (contido) fica na 08, porque depende da indicação (Au, Nb2O5…).",
+    ("12_interface_squad1_squad2", "production_basis"): "ROM (produção bruta), beneficiada ou conteudo_mineral — a mesma base do total rateado. conteudo_mineral (t de contido) só no lugar da beneficiada dos "
+     "minerais cuja quantidade beneficiada mudou de conceito (hoje o nióbio, em t de Nb2O5; regras_series.py, ERR_005); nos outros, o contido fica só na 08 e na 09.",
     ("12_interface_squad1_squad2", "latitude"): "Latitude do representative_point do polígono do processo (03). Vazia no nível estado e em processos sem poligonal no SIGMINE.",
     ("12_interface_squad1_squad2", "longitude"): "Longitude do representative_point do polígono do processo (03). Vazia no nível estado e em processos sem poligonal no SIGMINE.",
     ("12_interface_squad1_squad2", "source_id"): "Fontes de todos os valores da linha, separadas por ';' (a estimativa combina AMB, CFEM, Cadastro Mineiro, SIGMINE e malha do IBGE).",
@@ -914,7 +950,7 @@ DA = {  # (aba, campo) -> descrição específica da aba
     ("12_interface_squad1_squad2", "processo_anm"): "Processo cuja CFEM define a participação no rateio (formato canônico) — identifica também processos sem poligonal (sem operation_id).",
     ("12_interface_squad1_squad2", "metodo_estimacao"): "Preenchido nas linhas estimadas (nível operação): regra do rateio e suas premissas.",
     ("12_interface_squad1_squad2", "erro_estimativa_intervalo"): "Nível operação: faixa entre o rateio por R$ (production_t) e o rateio pela quantidade em t da CFEM (production_t_rateio_por_t).",
-    ("12_interface_squad1_squad2", "status_validacao"): "Estado: valido ou alerta_producao_repetida (vem da 08). Operação: estimativa_conferida_no_total, ou estimativa_com_alerta_09c quando o processo está na 09c.",
+    ("12_interface_squad1_squad2", "status_validacao"): "Estado: valido, alerta_producao_repetida ou rom_minerio_associado (vem da 08; o associado não é aberto por operação nem entra na cobertura). Operação: estimativa_conferida_no_total, ou estimativa_com_alerta_09c quando o processo está na 09c, ou rom_minerio_associado na parte do ROM de ouro que é o minério de cobre da Chapada (já no ROM de cobre; não somar).",
     ("12_interface_squad1_squad2", "periodo_referencia"): "Ano de referência (AAAA).",
     ("12_interface_squad1_squad2", "observacao"): "Nota da linha: por que não há abertura, subitens somados, processo sem poligonal ou titular não identificado.",
     ("04_dim_projetos", "nome_projeto"): "Nome descritivo gerado (mineral — titular — município): a ANM não publica nome de projeto; o nome anunciado vem de RI, CVM ou SEMAD. CPF dentro do nome do titular sai mascarado (LGPD).",
@@ -1007,7 +1043,9 @@ D.update({
     "erro_estimativa_intervalo": ("Erro ou intervalo de referência da estimativa (obrigatório quando o dado não é observado).", "texto/número", "Método de estimação"),
     "status_validacao": ("Situação da validação do valor. Na 08: valido = entra nas somas; quantidade_excluida_da_soma_09b = quantidade corrompida ou "
                          "implausível, fora da soma (o R$ fica); alerta_processo_09c = processo sinalizado, mantido na soma; alerta_producao_repetida = "
-                         "a mesma tonelagem aparece em outra linha da mesma UF e ano (co-produto, teor ou categoria), mantida na soma — não somar entre essas linhas.", "", "Governança"),
+                         "a mesma tonelagem aparece em outra linha da mesma UF e ano (co-produto, teor ou categoria), mantida na soma — não somar entre essas linhas; rom_minerio_associado = ROM de "
+                         "subproduto (bário, cobalto, prata) que é a massa do minério de outro mineral, sem valor próprio: fica na 09 do mineral, mas "
+                         "não se soma com o ROM de outros minerais e não é aberto por operação na 12 (o subproduto se mede pelo contido e pela beneficiada).", "", "Governança"),
     "responsavel_validacao": ("Quem validou o valor.", "texto", "Governança"),
     "notas": ("Notas de rastreabilidade da linha.", "texto livre", "—"),
     # aba 08 (fato longo, real na v8)
@@ -1035,9 +1073,9 @@ D.update({
     "mineral_nome_original": ("Substância exatamente como escrita na fonte, antes do crosswalk para mineral_id (01b/01c).", "texto", "fonte da linha"),
     # aba 12 (interface Squad 1 → Squad 2, real na v9)
     "nivel_agregacao": ("estado = total observado de Goiás (AMB); operacao = abertura estimada desse total por processo. Não somar os dois níveis.", "", "Derivado"),
-    "participacao_cfem_brl": ("Participação do processo na CFEM recolhida (R$) do mineral no ano em Goiás — a chave do rateio.", "0 a 1", "Derivado — 08 (cfem_recolhido)"),
-    "cfem_brl_operacao": ("CFEM recolhida pelo processo no mineral e ano (numerador da participação).", "R$ nominais", "ANM CFEM (via 08)"),
-    "cfem_brl_mineral_ano": ("CFEM recolhida em Goiás no mineral e ano (denominador da participação).", "R$ nominais", "ANM CFEM (via 08)"),
+    "participacao_cfem_brl": ("Participação do processo na CFEM (R$) do mineral no ano em Goiás — a chave do rateio. Mês de recolhimento atípico (acerto de período: R$ > 3× e t > 10× a mediana do processo, R$/t < metade) entra pela mediana dos outros meses.", "0 a 1", "Derivado — 08 (cfem_recolhido)"),
+    "cfem_brl_operacao": ("CFEM recolhida pelo processo no mineral e ano, como veio da ANM (sem o ajuste do recolhimento atípico; ver observacao).", "R$ nominais", "ANM CFEM (via 08)"),
+    "cfem_brl_mineral_ano": ("CFEM do mineral no ano em Goiás, denominador da participação (com o ajuste do recolhimento atípico).", "R$ nominais", "ANM CFEM (via 08)"),
     "production_t_rateio_por_t": ("Sensibilidade: o mesmo total rateado pela quantidade comercializada em t da CFEM. Distorcida pelos erros de quantidade da CFEM (09b/09c); "
                                   "vazia quando a CFEM do mineral no ano não tem quantidade em t.", "t", "Derivado — 08 (quantidade_comercializada_cfem)"),
     "fato_ids": ("Linhas da 08 somadas no total do AMB (no nível operação, o total que foi rateado).", "FATO_###### separados por ';'", "08_fato_producao_energia"),
@@ -1106,6 +1144,7 @@ D.update({
     "justificativa": ("Por que a substância foi ligada a esse mineral (ou ficou sem categoria).", "texto", "Pente fino da 06"),
 })
 
+DA.update({(_a, _c): _d for _a, _cs in CAMPOS_ERROS.items() for _c, _d in _cs.items()})  # v19: abas 15a–15f
 status_aba = {**{a: "real" for a in ABAS_REAIS + ["07_dim_fontes"]}, **{a: "auditoria" for a in ABAS_AUDITORIA},
               **{a: "maquete (ilustrativa v0)" for a in ABAS_MAQUETE}}
 ordem_abas = sorted(DADOS, key=lambda a: a)
@@ -1383,7 +1422,8 @@ V("08: cada célula numérica das fontes (AMB bruta, AMB beneficiada, CFEM) vira
 
 # (b) conciliação: 09, 10 e 11 são somas de valor_tratado da 08
 _M09 = {"producao_rom": "production_t_rom", "producao_beneficiada": "production_beneficiada_t", "valor_venda_beneficiada": "valor_venda_beneficiada_brl",
-        "cfem_recolhido": "cfem_recolhido_brl", "quantidade_comercializada_cfem": "cfem_qtd_comercializada_t"}
+        "cfem_recolhido": "cfem_recolhido_brl", "quantidade_comercializada_cfem": "cfem_qtd_comercializada_t",
+        "contido_beneficiada": "contido_beneficiada_t"}  # v18
 _i09, _i10, _i11 = defaultdict(float), defaultdict(float), defaultdict(float)
 for r in _F:
     vt, m = r["valor_tratado"], r["metrica"]
@@ -1396,7 +1436,7 @@ for r in _F:
         if r["mineral_id"] not in (None, ""):
             _i11[(r["company_id"], r["mineral_id"], ano)] += vt
     campo = _M09.get(m)
-    if not campo or r["mineral_id"] in (None, "") or (campo == "cfem_qtd_comercializada_t" and r["unidade_padrao"] != "t"):
+    if not campo or r["mineral_id"] in (None, "") or (campo in ("cfem_qtd_comercializada_t", "contido_beneficiada_t") and r["unidade_padrao"] != "t"):
         continue
     # a 09 só tem GO e BR (= soma de todas as UFs); as outras UFs ficam na 08 sem linha própria na 09
     for uf in ({r["uf"]} if r["source_id"] == "SRC_ANM_CFEM" else {r["uf"], "BR"}) & {"GO", "BR"}:
@@ -1424,7 +1464,7 @@ def _campos09(r):
     pb = r.get("production_beneficiada")
     return {"production_t_rom": r.get("production_t_rom"), "production_beneficiada_t": (pb * fb) if (pb is not None and fb) else pb,
             "valor_venda_beneficiada_brl": r.get("valor_venda_beneficiada_brl"), "cfem_recolhido_brl": r.get("cfem_recolhido_brl"),
-            "cfem_qtd_comercializada_t": r.get("cfem_qtd_comercializada_t")}
+            "cfem_qtd_comercializada_t": r.get("cfem_qtd_comercializada_t"), "contido_beneficiada_t": r.get("contido_beneficiada_t")}
 
 
 _d09, _n09 = _confere(_i09, DADOS["09_cons_mineral_ano"][1], lambda r: (r["uf"], r["mineral_id"], int(r["year"])), _campos09)
@@ -1487,14 +1527,25 @@ V("08: mesma tonelagem de produção em linhas diferentes da mesma UF e ano no A
   f"(infla a linha BR da 09) e {_entre:,.0f} t entre minerais. Goiás: {_rep_go}. A fonte não tem linha 100% duplicada — as linhas diferem na substância, na categoria ou no contido/teor; "
   "divergência registrada, não corrigida (guia: 'divergências devem ser registradas, não corrigidas silenciosamente').", _n_rep == 0)
 
+# v19: checagens do repositório de erros (write_repositorio_erros_into_workbook.py) — ocorrência fora de erros_conhecidos.json = ALERTA
+for _c in json.load(open(f"{TMP}/_erros_checagens.json", encoding="utf-8")):
+    V(_c["verificacao"], _c["n"], _c["resultado"], _c["ok"])
+
 # --- aba 12 (interface Squad 1 → Squad 2): estado = 08, operações somam o estado, cobertura e governança por linha ---
 _I = DADOS["12_interface_squad1_squad2"][1]
 _est = [r for r in _I if r["nivel_agregacao"] == "estado"]
 _ops12 = [r for r in _I if r["nivel_agregacao"] == "operacao"]
 _p08 = defaultdict(float)
-for r in _F:
-    if r["uf"] == "GO" and r["metrica"] in ("producao_rom", "producao_beneficiada") and r["valor_tratado"] is not None:
-        _p08[(r["mineral_id"], int(r["year"]), "ROM" if r["metrica"] == "producao_rom" else "beneficiada")] += r["valor_tratado"]
+for r in _F:  # v18: nos minerais de regras_series, a beneficiada da 12 é o contido (production_basis = conteudo_mineral)
+    if r["uf"] != "GO" or r["valor_tratado"] is None:
+        continue
+    _contido = r["mineral_name"] in NOMES_SERIE_CONTIDO
+    if r["metrica"] == "producao_rom":
+        _p08[(r["mineral_id"], int(r["year"]), "ROM")] += r["valor_tratado"]
+    elif r["metrica"] == "producao_beneficiada" and not _contido:
+        _p08[(r["mineral_id"], int(r["year"]), "beneficiada")] += r["valor_tratado"]
+    elif r["metrica"] == "contido_beneficiada" and _contido and r["unidade_padrao"] == "t":
+        _p08[(r["mineral_id"], int(r["year"]), "conteudo_mineral")] += r["valor_tratado"]
 _e12 = {(r["mineral_id"], int(r["year"]), r["production_basis"]): (r["production_t"] or 0.0) for r in _est}
 _d12a = [(k, _e12.get(k), v) for k, v in _p08.items() if k not in _e12 or abs(_e12[k] - v) > 1e-6 * max(1.0, abs(v))]
 _d12a += [(k, v, None) for k, v in _e12.items() if k not in _p08]
@@ -1502,7 +1553,8 @@ _s12, _sh12 = defaultdict(float), defaultdict(float)
 for r in _ops12:
     k = (r["mineral_id"], int(r["year"]), r["production_basis"])
     _s12[k] += r["production_t"] or 0.0
-    _sh12[k] += r["participacao_cfem_brl"] or 0.0
+    # a parte de minério associado (ROM de ouro que é o minério da Chapada) é rateada pela CFEM do hospedeiro: soma 1 à parte
+    _sh12[k + (r["status_validacao"] == "rom_minerio_associado",)] += r["participacao_cfem_brl"] or 0.0
 _d12b = [(k, v, _e12.get(k)) for k, v in _s12.items() if k not in _e12 or abs(v - _e12[k]) > 1e-6 * max(1.0, abs(_e12[k]))]
 _d12b += [(k, "soma das participações", round(v, 9)) for k, v in _sh12.items() if abs(v - 1) > 1e-9]
 V("12: nível estado = produção de GO na 08 (AMB); nível operação soma exatamente o total do estado (rateio conservativo)", len(_d12a) + len(_d12b),
@@ -1780,7 +1832,7 @@ for col in (1, 2):
 leia.cell(row=r9, column=2, value="ATUALIZAÇÃO v9 — 12_interface_squad1_squad2 real (entrega Squad 1 → Squad 2)").font = Font(bold=True, size=12, color=WHITE)
 c9 = leia.cell(row=r9 + 1, column=2, value=(
     f"Campos do Contrato de Dados + production_basis + governança, em dois níveis que NÃO se somam: {len(_est)} linhas de nível estado (produção OBSERVADA de Goiás "
-    f"no AMB, 2010–2025, ROM e beneficiada, igual à 08) e {len(_ops12)} linhas de nível operação (abertura ESTIMADA em 2022–2025, rateada pela participação de cada "
+    f"no AMB, 2010–2025, ROM e beneficiada — no nióbio a beneficiada é o contido em Nb2O5 (conteudo_mineral) —, igual à 08) e {len(_ops12)} linhas de nível operação (abertura ESTIMADA em 2022–2025, rateada pela participação de cada "
     "processo na CFEM em R$ do mineral no ano; soma igual ao total do estado). A ANM não publica produção por operação: o rateio supõe a mesma relação R$/t entre as "
     "operações do mesmo mineral, traz a faixa contra o rateio pela quantidade em t da CFEM e não deve ser usado como produção observada nem como denominador observado "
     "de intensidade operação-específica. Sem abertura: minerais sem CFEM no ano (ex.: areias industriais, feldspato, talco). A 08 ganhou processo_anm, que "
@@ -1837,7 +1889,10 @@ assert not _com_rotulo, f"título ainda com rótulo de versão: {_com_rotulo}"
 # v12 — 00_LEIA-ME reescrito. O topo ainda era o texto do protótipo v0 ("rascunho de formato", placeholders, IDs sequenciais
 # COM_###/OPE_#####). Agora descreve a planilha como ela é; as notas de cada versão ficam embaixo, como histórico, sem reescrita.
 # ---------------------------------------------------------------------------
-DATA_VERSAO = "2026-09-13"
+DATA_VERSAO = "2026-11-21"
+# Quando o robô de atualização (robo/robo_bases.py) refaz a planilha com arquivos novos da ANM, ele passa a data em
+# MINERA_DATA_DADOS: a estrutura continua a da versão atual, os dados são os baixados naquele dia.
+DATA_DADOS = os.environ.get("MINERA_DATA_DADOS")
 _lin = list(wb["00_LEIA-ME"].iter_rows(max_col=2, values_only=True))
 HIST = [(b, _lin[i + 1][1] if i + 1 < len(_lin) else "") for i, (_, b) in enumerate(_lin) if isinstance(b, str) and b.startswith("ATUALIZAÇÃO")]
 assert [h[0].split()[1] for h in HIST] == [f"v{i}" for i in range(1, 12)], [h[0][:24] for h in HIST]
@@ -1904,6 +1959,23 @@ HIST.append(("ATUALIZAÇÃO v17 — IMB (Goiás em Dados) como checagem cruzada 
     "A divergência fica registrada e a base continua usando o AMB. Na 07, a fonte passa a constar como usada só em validação cruzada, e as quatro "
     "consultas foram publicadas em Squad 1/Dados brutos/IMB - Goiás em Dados/. Os valores das abas de dados são os mesmos da v16.")))
 
+HIST.append(("ATUALIZAÇÃO v18 — série do nióbio beneficiado pelo contido (Nb2O5)", (
+    "O AMB mudou o conceito da produção beneficiada do nióbio em 2024: de cerca de 31 mil t de concentrado (≈ 50% Nb2O5) em 2023 para 3,56 Mt em 2024 "
+    "e 3,28 Mt em 2025 (≈ 1,4% Nb2O5). Decisão do grupo (19/11/2026, ERR_005 do repositório de erros): a série comparável do nióbio beneficiado é o "
+    "contido em Nb2O5. A 09 ganhou contido_beneficiada_t, contido_indicacao e serie_beneficiada ('contido' no nióbio, 'quantidade' nos demais), "
+    "conciliados com a 08 como as outras somas. Na 12, as linhas de nióbio beneficiado passam a ter production_basis = conteudo_mineral e production_t "
+    "em t de Nb2O5 (estado e rateio por operação). A 08 não muda: guarda a quantidade e o contido da fonte. A regra fica em regras_series.py. "
+    "Os outros valores das abas de dados são os mesmos da v17.")))
+
+HIST.append(("ATUALIZAÇÃO v19 — repositório de erros dentro da planilha (abas 15a–15f) e checagens na 14b", (
+    "O repositório de erros (etapas 1 e 2 do plano) entrou na planilha como abas geradas pelo pipeline, sem colagem à mão, por uma etapa nova "
+    "(write_repositorio_erros_into_workbook.py, antes da governança), que executa o mesmo gerador de Squad 1/Auditoria e qualidade/repositorio_erros.xlsx: "
+    "15a catálogo ERR_### (fonte, tipo, exemplo, número medido, impacto, regra adotada, checagem, aba e status), 15b e 15c bário × nióbio "
+    "(o ROM de 2023 com a mesma tonelagem fica como alerta, sem correção por inferência — decisão do grupo), 15d contido × quantidade no AMB, "
+    "15e tonelagens repetidas e 15f AMB × CFEM comparado com a alíquota legal. Cada erro com assinatura automática virou uma checagem na 14b: as "
+    "ocorrências de hoje são comparadas com a lista conhecida (erros_conhecidos.json) e uma ocorrência nova acusa ALERTA, para uma base nova repetir "
+    "o mesmo erro e ser pega. Os valores das abas de dados são os mesmos da v18.")))
+
 ABA_DESC = {
     "01_dim_minerais": "dimensão de minerais: as categorias oficiais da ANM mais subitens justificados na 01b",
     "01b_crosswalk_pente_fino": "auditoria: cada grafia de substância nas fontes → mineral_id",
@@ -1928,7 +2000,8 @@ ABA_DESC = {
     "13_mapas_camadas": "catálogo das camadas de mapa em outputs/mapas/ (GeoJSON, GeoPackage e PMTiles), inclusive projetos (04) e ocorrências (06)",
     "13b_auditoria_mapas": "auditoria das chaves espaciais: coordenadas, polígonos e junção com municípios",
     "14_dicionario_dados": "dicionário: cada campo de cada aba, com tipo, % vazio e exemplo calculados dos dados",
-    "14b_validacoes_governanca": "validações automáticas: nomes, IDs, integridade, conciliações e LGPD",
+    "14b_validacoes_governanca": "validações automáticas: nomes, IDs, integridade, conciliações, LGPD e as checagens do repositório de erros",
+    **ABA_DESC_ERROS,
 }
 _faltam = sorted(set(wb.sheetnames) - {"00_LEIA-ME"} - set(ABA_DESC))
 assert not _faltam, f"aba sem descrição no 00_LEIA-ME: {_faltam}"
@@ -1951,7 +2024,7 @@ SECOES = [
         "mineral_id = MIN_### (ordem de classe e nome da 01; criar mineral renumeraria os IDs, por isso só com decisão do grupo) · municipality_id = código IBGE "
         "de 7 dígitos · source_id = SRC_<órgão>_<base> · fato_id = FATO_###### · camada_id = CAM_##.",
         "company_id = COM_CNPJ_<8 primeiros dígitos do CNPJ> (a raiz agrupa matriz e filiais); pessoa física ou titular sem documento = COM_NOME_<sha1 do nome "
-        "normalizado>; CFEM de processo que não está em nenhuma base de título = COM_NAO_IDENTIFICADO.",
+        "normalizado>; CFEM de processo que não está em nenhuma base de título = raiz do CNPJ pagador no CFEM ou, sem CNPJ completo, COM_NAO_IDENTIFICADO.",
         "operation_id = OPE_<número>_<ano> do processo na ANM · project_id = PRJ_<número>_<ano> do processo-âncora do projeto · occurrence_id = OCC_<id da "
         "ocorrência no RECMIN>."]),
     ("Cuidados de uso", [
@@ -2020,7 +2093,8 @@ for _titulo, _texto in HIST:
     _faixa(_r, _titulo, LBLUE, 11, NAVY)
     _paragrafo(_r + 1, str(_texto or ""))
     _r += 3
-_paragrafo(_r, f"Última atualização: {DATA_VERSAO} · {VERSAO} · autor: Eliel (Squad 1 / Estudante 1) com apoio do Claude Code.", 9, "808080")
+_paragrafo(_r, f"Última atualização: {DATA_VERSAO} · {VERSAO} · autor: Eliel (Squad 1 / Estudante 1) com apoio do Claude Code."
+              + (f" Dados das fontes atualizados pelo robô de atualização em {DATA_DADOS} (robo/robo_bases.py)." if DATA_DADOS else ""), 9, "808080")
 
 wb._sheets.sort(key=lambda s: s.title)
 wb.active = 0

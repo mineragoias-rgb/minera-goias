@@ -62,6 +62,21 @@ cards.push(
 {id:'rom_benef',sec:'prod',filters:['ano','min'],render(X,box){const C=X.C,amb=X.amb(),last=lastYear(amb),rows=amb.filter(r=>r[0]===last&&r[2]>0&&r[4]>0).sort((a,b)=>b[2]-a[2]);
  C.table(tableIn(X,box,X.t('pn.refYear',{y:last||'—'})),[{label:X.t('pn.h.min'),get:r=>X.min(r[1])},{label:X.t('pn.h.rom'),get:r=>r[2],num:1,fmt:v=>C.fmt(v,0)},
   {label:X.t('pn.h.benefT'),get:r=>r[4],num:1,fmt:v=>C.fmt(v,2)},{label:X.t('pn.h.romPorT'),get:r=>r[2]/r[4],num:1,fmt:v=>C.fmt(v,v<10?2:0)}],rows,{limit:12})}},
+// Physical beneficiated output by mineral, in tonnes and never summed across minerals. A break is a year more than 10 times above, or
+// below a tenth of, the median of the other producing years (at least 3): a change in how the company reports, flagged and not corrected.
+{id:'benef_t',sec:'prod',wide:true,filters:['ano','min'],render(X,box){const C=X.C,years=X.years(2010,2025),amb=X.amb();
+ const serie=mi=>{const m=new Map();amb.forEach(r=>{if(r[1]===mi)m.set(r[0],(m.get(r[0])||0)+r[4])});return m};
+ const quebras=s=>[...s].filter(([y,v])=>{if(!(v>0))return false;const o=[...s].filter(([z,w])=>z!==y&&w>0).map(x=>x[1]).sort((a,b)=>a-b);
+  if(o.length<3)return false;const h=o.length>>1,med=o.length%2?o[h]:(o[h-1]+o[h])/2;return v>10*med||v<med/10}).map(([y])=>y).sort((a,b)=>a-b);
+ const ton=v=>C.fmt(v,v<100?2:0);
+ if(X.F.min>=0){const s=serie(X.F.min),q=quebras(s);
+  return (q.length?`<p class="small muted">${X.E(X.t('pn.benefT.quebra',{y:q.join(', ')}))}</p>`:'')
+   +C.vbar(years.map(String),[{name:X.min(X.F.min),values:years.map(y=>s.get(y)||0)}],{fmt:v=>ton(v)+' t',axis:v=>C.short(v),partial:new Set(q.map(String)),aria:X.t('pn.c.benef_t')})}
+ const last=lastYear(amb),rows=[...new Set(amb.filter(r=>r[1]>=0).map(r=>r[1]))].map(mi=>{const s=serie(mi),ys=[...s.keys()].filter(y=>s.get(y)>0).sort((a,b)=>a-b);
+  return {mi,s,first:ys[0],q:quebras(s)}}).filter(r=>r.s.get(last)>0).sort((a,b)=>b.s.get(last)-a.s.get(last));
+ C.table(tableIn(X,box,X.t('pn.benefT.tabela',{y:last||'—'})),[{label:X.t('pn.h.min'),get:r=>X.min(r.mi)},{label:X.t('pn.h.desde'),get:r=>r.first,num:1,fmt:v=>String(v)},
+  {label:X.t('pn.h.tPrimeiro'),get:r=>r.s.get(r.first)||0,num:1,fmt:ton},{label:X.t('pn.h.tUltimo'),get:r=>r.s.get(last),num:1,fmt:ton},
+  {label:X.t('pn.h.quebras'),get:r=>r.q.join(', ')||'—'}],rows,{limit:15})}},
 
 {id:'inv_cfem',sec:'pesq',wide:true,filters:['ano','min'],render(X,box){const C=X.C,P=X.P,F=X.F,y0=Math.max(F.y0,2022),y1=Math.min(F.y1,2025);
  if(y0>y1)return notice(X,'pn.invCfemYears');
@@ -81,10 +96,21 @@ cards.push(
 {id:'proj_mun',sec:'proj',filters:['min'],render(X){if(!X.A)return noAtlas(X);const C=X.C,name=X.F.min>=0?X.min(X.F.min):'',nome=new Map(X.A.municipalities.map(m=>[m.code,m.name]));
  const by=X.sumBy(atlasRows(X,'projects').filter(p=>p.classe!=='sinal'&&(!name||p.mineral===name)),p=>String(p.mun),()=>1);
  return C.hbar(X.topRows(by,12,c=>nome.get(c)||X.t('pn.notInformed')),{fmt:v=>C.fmt(v),aria:X.t('pn.c.proj_mun')})}},
-{id:'occ_sub',sec:'proj',filters:['mun'],render(X){if(!X.A)return noAtlas(X);const C=X.C,code=X.F.mun>=0?X.munCode(X.F.mun):'',by=new Map();
- atlasRows(X,'occurrences').filter(o=>o.importancia==='Depósito'&&(!code||String(o.mun)===code))
-  .forEach(o=>String(o.substancias||'').split(';').map(s=>s.trim()).filter(Boolean).forEach(s=>by.set(s,(by.get(s)||0)+1)));
- return C.hbar(X.topRows(by,12,k=>k),{fmt:v=>C.fmt(v),aria:X.t('pn.c.occ_sub')})}},
+{id:'occ_sub',sec:'proj',filters:['mun'],render(X,box){if(!X.A)return noAtlas(X);
+ const C=X.C,code=X.F.mun>=0?X.munCode(X.F.mun):'',IMP=['Depósito','Ocorrência','Indício','Indeterminado'],by=new Map();
+ atlasRows(X,'occurrences').filter(o=>!code||String(o.mun)===code)
+  .forEach(o=>String(o.substancias||'').split(';').map(x=>x.trim()).filter(Boolean).forEach(x=>{
+   const r=by.get(x)||{sub:x,total:0};r[o.importancia]=(r[o.importancia]||0)+1;r.total++;by.set(x,r)}));
+ const rows=[...by.values()].sort((a,b)=>b.total-a.total);
+ C.table(box,[{label:X.t('pn.h.sub'),key:'sub'},...IMP.map(k=>({label:X.t(`pn.imp.${k}`),key:k,num:1,fmt:v=>C.fmt(v||0)})),
+  {label:X.t('pn.h.total'),key:'total',num:1,fmt:v=>C.fmt(v)}],rows,{limit:12})}},
+// A unica serie do bloco removido do Atlas sem equivalente aqui: diz quanto da producao bruta a base
+// consegue atribuir a operacoes com coordenada, que e o quanto se pode confiar nos numeros de producao.
+{id:'cobertura',sec:'prod',filters:[],render(X){if(!X.A)return noAtlas(X);
+ const C=X.C,c=X.A.charts&&X.A.charts.operation_coverage;
+ if(!c)return noAtlas(X);
+ return C.vbar(c.labels.map(String),c.groups.map((g,i)=>({name:X.t(`pn.cov.${g}`),color:C.PALETTE[i%C.PALETTE.length],values:c.values[i]})),
+  {stacked:true,fmt:v=>C.fmt(v,1)+' %',aria:X.t('pn.c.cobertura')})}},
 
 {id:'emp_pareto',sec:'emp',filters:['ano','mes','mun','min'],render(X){const C=X.C,v=[...X.sumBy(X.cfem(['emp']),r=>r[4],r=>r[5]).values()].filter(x=>x>0).sort((a,b)=>b-a),t=v.reduce((s,x)=>s+x,0);
  if(!t)return C.empty();let acc=0;const vals=v.slice(0,Math.min(50,v.length)).map(x=>(acc+=x)/t*100);
@@ -109,6 +135,28 @@ cards.push(
  const list=[...mwh.entries()].filter(([,v])=>v>=1000).map(([ce,v])=>({label:X.ceName(ce),value:(cf.get(P.dims.ce[ce][2])||0)/v})).filter(r=>r.value>0).sort((a,b)=>b.value-a.value).slice(0,15);
  return C.hbar(list,{fmt:v=>C.money(v,2),aria:X.t('pn.c.ee_rs_mwh')})}},
 
+// A unica medida de energia por unidade extraida que existe no acervo: producao vinda dos relatorios
+// das proprias empresas, curada no artefato do Squad 1. Tudo mais em `energy` e razao municipal.
+{id:'coef_emp',sec:'intens',wide:true,filters:[],render(X,box){if(!X.A)return noAtlas(X);
+ const C=X.C,E=X.E,rows=X.A.coef||[];
+ if(!rows.length)return `<p class="empty">${E(X.t('pn.empty'))}</p>`;
+ const BASE={'metal contido':'metal','produto':'produto','capacidade':'capacidade','exportação':'exportacao'};
+ const CONF={'alta':'alta','média':'media','baixa':'baixa'};
+ const cols=[['pn.h.emp',0],['pn.h.operacao',0],['pn.h.ore',0],['pn.h.qtd',1],['pn.h.coef',1],['pn.h.base',0],['pn.h.conf',0],['pn.h.fonte',0]];
+ box.innerHTML=`<p class="small muted">${E(X.t('pn.coefNote'))}</p><div class="table-wrap"><table class="pn-table"><thead><tr>`
+  +cols.map(([k,n])=>`<th${n?' class="num"':''}>${E(X.t(k))}</th>`).join('')+'</tr></thead><tbody>'
+  +rows.map(r=>{const cf=CONF[r.conf]||'baixa';
+   return '<tr>'
+    +`<td>${E(r.empresa)}</td>`
+    +`<td>${E(r.operacao)}<br><span class="small muted">${E(r.detalhe||'')}</span></td>`
+    +`<td>${E(r.produto)}</td>`
+    +`<td class="num">${E(C.fmt(r.qtd,String(r.un).startsWith('kg')?2:0))} ${E(r.un)}</td>`
+    +`<td class="num"><b>${E(C.fmt(r.coef,r.coef<1?4:2))}</b> ${E(r.coef_un)}</td>`
+    +`<td>${E(X.t(`pn.base.${BASE[r.base]||'produto'}`))} · ${E(r.ano)}</td>`
+    +`<td><span class="pill conf-${cf}">${E(X.t(`pn.conf.${cf}`))}</span></td>`
+    +`<td><a href="${E(r.url)}" target="_blank" rel="noopener noreferrer">${E(r.fonte)}</a></td>`
+    +'</tr>'}).join('')
+  +'</tbody></table></div>'}},
 {id:'ee_kwh_t',sec:'intens',filters:['mun'],render(X){if(!X.A)return noAtlas(X);const C=X.C,code=X.F.mun>=0?X.munCode(X.F.mun):'',nome=new Map(X.A.municipalities.map(m=>[m.code,m.name]));
  const list=X.A.energy.filter(e=>e.classe==='comparavel'&&e.kwh_t>0&&(!code||e.cod===code)).map(e=>({label:(nome.get(e.cod)||e.mun)+' · '+e.sub,value:e.kwh_t})).sort((a,b)=>b.value-a.value).slice(0,15);
  return C.hbar(list,{fmt:v=>C.fmt(v,1)+' kWh/t',aria:X.t('pn.c.ee_kwh_t')})}},

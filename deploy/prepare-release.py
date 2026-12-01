@@ -11,9 +11,34 @@ import urllib.request
 
 BASE = Path('/srv/minera-goias')
 REPO = BASE / 'repository'
+# Versões guardadas em releases/: a que está no ar e as mais recentes, até este total. Cada versão é uma cópia inteira do
+# repositório com o próprio venv (centenas de MB) e sai uma por commit no main; sem limpeza, o disco enche e o deploy para.
+# A versão no ar antes desta troca nunca sai: é para ela que o deploy.sh volta se a nova falhar depois da troca.
+MANTER_VERSOES = 3
 
 def run(*args, **kwargs):
     return subprocess.run(args, check=True, **kwargs)
+
+def limpar_versoes(pasta, no_ar, manter):
+    """Apaga as versões antigas de `pasta`, guardando `no_ar` (nome da versão no ar) e as mais recentes até `manter` no total.
+
+    Só toca em diretórios reais com nome de commit (40 caracteres hexadecimais); devolve os nomes apagados."""
+    if not pasta.is_dir():
+        return []
+    versoes = [p for p in pasta.iterdir()
+               if p.is_dir() and not p.is_symlink() and len(p.name) == 40 and all(c in '0123456789abcdef' for c in p.name)]
+    versoes.sort(key=lambda p: p.stat().st_mtime, reverse=True)
+    guardar = {no_ar} if no_ar else set()
+    for p in versoes:
+        if len(guardar) >= manter:
+            break
+        guardar.add(p.name)
+    apagadas = []
+    for p in versoes:
+        if p.name not in guardar:
+            shutil.rmtree(p, ignore_errors=True)
+            apagadas.append(p.name)
+    return apagadas
 
 if not REPO.exists():
     run('git', 'clone', '--no-checkout', '--single-branch', '--branch', 'main',
@@ -26,10 +51,14 @@ current = BASE / 'current'
 if current.is_symlink() and current.resolve() == target:
     print('Already deployed', sha)
     raise SystemExit(0)
+# Limpa antes de criar a nova: guarda a versão no ar e mais uma (com a nova, ficam MANTER_VERSOES).
+for nome in limpar_versoes(BASE / 'releases', current.resolve().name if current.is_symlink() else None, MANTER_VERSOES - 1):
+    print('Removed old release', nome)
 if target.exists():
     shutil.rmtree(target)
 target.mkdir()
 archive = BASE / 'source.tar'
+archive.unlink(missing_ok=True)  # sobra de uma tentativa interrompida (disco cheio, por exemplo)
 run('git', '-C', str(REPO), 'archive', '-o', str(archive), sha)
 with tarfile.open(archive) as tf:
     members = tf.getmembers()
@@ -53,7 +82,7 @@ run(str(venv / 'bin/python'), '-m', 'compileall', '-q', str(backend))
 log = BASE / 'shared' / 'candidate.log'
 with log.open('w') as output:
     proc = subprocess.Popen([str(venv / 'bin/python'), '-m', 'uvicorn', 'main:app',
-                             '--host', '127.0.0.1', '--port', '18142'],
+                             '--host', '127.0.0.1', '--port', '18143'],
                             cwd=backend, stdout=output, stderr=subprocess.STDOUT)
     try:
         for _ in range(45):
@@ -61,7 +90,7 @@ with log.open('w') as output:
                 raise RuntimeError('Candidate API exited; see candidate.log')
             try:
                 for route in ['projetos', 'projecoes', 'fontes']:
-                    with urllib.request.urlopen('http://127.0.0.1:18142/api/' + route, timeout=5) as response:
+                    with urllib.request.urlopen('http://127.0.0.1:18143/api/' + route, timeout=5) as response:
                         if not isinstance(json.load(response), list):
                             raise RuntimeError('Invalid API response')
                 break
