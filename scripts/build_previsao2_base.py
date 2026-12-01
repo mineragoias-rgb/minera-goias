@@ -319,6 +319,37 @@ totais_geral = {c: [dict(ano=v["ano"], vigentes_mwh=v["energia_mwh"], provaveis_
                          novos_mwh=n["energia_mwh"], curados_mwh=n["curados_mwh"], cauda_mwh=n["cauda_mwh"], reposicao_mwh=n["reposicao_mwh"],
                          energia_mwh=round(v["energia_mwh"] + n["energia_mwh"], 1)) for v, n in zip(totais[c], novos["totais"][c])] for c in CENARIOS}
 
+# ------------------------------------------------------------------ sensibilidade: níquel no ritmo da tendência do Squad 2
+# A previsão 1 (Squad 2) projeta o níquel pela taxa composta histórica de 2010–2025 (+3,3% a.a., que inclui a entrada de Barro
+# Alto em 2011). Aqui ela substitui a curva curada do níquel em cada cenário, sobre a base medida; o resto não muda. A reposição
+# é refeita, porque o níquel a mais diminui o que falta para voltar ao nível de 2025.
+sensibilidade_niquel = None
+op_ni = next((o for o in nivel_a if o["id"] == "VIG_NIQUEL_BARRO_ALTO"), None)
+ni_p1 = next((m for m in (prev1 or {}).get("minerais", []) if m["nome"] == "Níquel"), None)
+if op_ni and ni_p1 and op_ni["energia_modelo"] == "proporcional":
+    g = float(ni_p1["crescimento_historico"])
+    t25, b = op_ni["base_2025"]["producao_t"], op_ni["energia_variavel_mwh_t"]
+    serie_s = {}
+    for cen in CENARIOS:
+        e25 = totais[cen][0]["energia_mwh"]
+        pts = []
+        for i, (v, n, p) in enumerate(zip(totais[cen], novos["totais"][cen], op_ni["serie"][cen])):
+            a = v["ano"]
+            t_s = t25 * (1 + g) ** (a - ANO0)
+            delta = (b * com_ganho(cen, a, t25, t_s) - p["energia_mwh"]) if a > ANO0 else 0.0
+            sem_rep = v["energia_mwh"] + n["energia_mwh"] - n["reposicao_mwh"] + delta
+            rep = RP["fator"][cen] * max(0.0, e25 - sem_rep) * eficiencia(cen, a) if a >= RP["inicio"] else 0.0
+            pts.append(dict(ano=a, energia_mwh=round(sem_rep + rep, 1), niquel_mwh=round(p["energia_mwh"] + delta, 1),
+                            niquel_t=round(t_s, 1), diferenca_mwh=round(sem_rep + rep - totais_geral[cen][i]["energia_mwh"], 1)))
+        serie_s[cen] = pts
+    sensibilidade_niquel = dict(
+        taxa_anual=round(g, 6), fonte="public/data/previsao/previsao_v1.json — Níquel, crescimento_historico (" + str(ni_p1.get("janela_tendencia")) + ", "
+        + str(ni_p1.get("metodo_tendencia")) + ")",
+        nota=("Sensibilidade, não cenário oficial: o níquel cresce na taxa da previsão 1 (Squad 2) em vez da curva curada de Barro Alto. "
+              "A taxa vem de 2010–2025 e inclui a entrada de Barro Alto em 2011; de 2015 a 2025 o níquel cresceu 1,3% a.a. e desde 2020 cai. "
+              "Supor esse ritmo até 2040 equivale a supor que entra outra operação de ferroníquel do porte de Barro Alto."),
+        serie=serie_s)
+
 pacote = dict(
     meta=dict(versao="2", built_on=date.today().isoformat(), gerado_por="scripts/build_previsao2_base.py", etapa="projetos vigentes e projetos novos",
               ano_base=ANO0, horizonte=[ANO_I, ANO_F], cenarios=list(CENARIOS),
@@ -330,7 +361,8 @@ pacote = dict(
                     "Não inclui autoprodução (a CMOC gera parte da própria eletricidade).")),
     premissas=dict(cenarios=P["cenarios"], fontes_premissas=P["premissas_fontes"], regras=P["regras"], grupos=G),
     nivel_a=nivel_a, nivel_b=nivel_b, totais=totais, por_mineral=por_mineral, anos=ANOS, conciliacao_2025=conciliacao,
-    comparacao_previsao1=comparacao, novos=novos, totais_geral=totais_geral, por_mineral_geral=por_mineral_geral)
+    comparacao_previsao1=comparacao, novos=novos, totais_geral=totais_geral, por_mineral_geral=por_mineral_geral,
+    sensibilidade_niquel=sensibilidade_niquel)
 SAIDA.parent.mkdir(parents=True, exist_ok=True)
 SAIDA.write_text(json.dumps(pacote, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 

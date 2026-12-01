@@ -179,6 +179,15 @@ class Previsao2Tests(unittest.TestCase):
             self.assertRegex(r['titular_cnpj_raiz'], r'^(\d{8}|PF)$')
             self.assertTrue(0 <= float(r['p_inicio_3_anos']) <= float(r['p_inicio_5_anos']) <= 1, r['processo'])
 
+    def test_sensibilidade_do_niquel(self):
+        sn = self.d['sensibilidade_niquel']
+        self.assertAlmostEqual(sn['taxa_anual'], 0.033, delta=0.01)
+        for cen, pts in sn['serie'].items():
+            self.assertAlmostEqual(pts[0]['energia_mwh'], self.d['totais_geral'][cen][0]['energia_mwh'], delta=1)  # 2025 igual
+            for p, g in zip(pts, self.d['totais_geral'][cen]):
+                self.assertAlmostEqual(p['diferenca_mwh'], p['energia_mwh'] - g['energia_mwh'], delta=1)
+            self.assertGreater(pts[-1]['energia_mwh'], self.d['totais_geral'][cen][-1]['energia_mwh'])
+
     def test_fica_atras_do_login(self):
         self.assertFalse((ROOT / 'public' / 'data' / 'previsao2').exists())
         rota = (ROOT / 'Squad 3' / 'backend' / 'previsao2.py').read_text(encoding='utf-8')

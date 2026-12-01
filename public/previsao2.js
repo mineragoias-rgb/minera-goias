@@ -122,11 +122,16 @@ function graficoTotal(){
  let acc=A.map(()=>0);
  const series=camadas.map(k=>{acc=acc.map((v,i)=>v+valor(k.id,A[i])/1e6);return {nome:k.nome,cor:k.cor.linha,largura:2.5,pontos:A.map((a,i)=>({x:a,y:acc[i]}))}});
  el('p2-totalT').textContent=t('p2.c.empilhadoT',{c:cn});
- const zoom=!el('p2-zero').checked,topo=series[series.length-1].pontos,pico=topo.reduce((x,y)=>y.y>x.y?y:x);
+ const sn=d.sensibilidade_niquel&&el('p2-sens').checked?d.sensibilidade_niquel.serie[cenario]:null;
+ if(sn)series.push({nome:t('p2.c.sensNi',{p:fmt(d.sensibilidade_niquel.taxa_anual*100,1)}),cor:'#6b46c1',tracejado:true,largura:2.5,pontos:sn.map(p=>({x:p.ano,y:p.energia_mwh/1e6}))});
+ const zoom=!el('p2-zero').checked,topo=series[camadas.length-1].pontos,pico=topo.reduce((x,y)=>y.y>x.y?y:x);
  const rot=[topo[0],pico,topo[topo.length-1]].filter((p,k,arr)=>arr.findIndex(q=>q.x===p.x)===k).map(p=>({x:p.x,y:p.y,texto:`${ano(p.x)}: ${fmt(p.y,2)} TWh`}));
  el('p2-total').innerHTML=linhas(w,series,{aria:el('p2-totalT').textContent,fy:v=>fmt(v,zoom?2:1),areas,zoom,rotulos:rot,
-  tipAno:a=>[`${ano(a)} · ${cn}`,...camadas.map(k=>`${k.nome}: ${twh(valor(k.id,a))} TWh`),`${t('p2.c.total')}: ${twh(totalDe(cenario,a).energia_mwh)} TWh`]})
-  +legenda(camadas.map(k=>[k.nome,k.cor.linha]))+(zoom?`<p class="mk-note">${E(t('p2.c.eixoNota'))}</p>`:'')}
+  tipAno:a=>[`${ano(a)} · ${cn}`,...camadas.map(k=>`${k.nome}: ${twh(valor(k.id,a))} TWh`),`${t('p2.c.total')}: ${twh(totalDe(cenario,a).energia_mwh)} TWh`,
+   sn?`${t('p2.c.sensNiCurto')}: ${twh(sn.find(p=>p.ano===a).energia_mwh)} TWh`:null]})
+  +legenda([...camadas.map(k=>[k.nome,k.cor.linha]),...(sn?[[series[series.length-1].nome,'#6b46c1',true]]:[])])
+  +(sn?`<p class="mk-note">${E(t('p2.c.sensNiNota',{a:twh(sn.find(p=>p.ano===2030).energia_mwh),b:twh(sn.find(p=>p.ano===2040).energia_mwh),c:twh(totalDe(cenario,2040).energia_mwh)}))} ${E(d.sensibilidade_niquel.nota)}</p>`:'')
+  +(zoom?`<p class="mk-note">${E(t('p2.c.eixoNota'))}</p>`:'')}
 function segmentos(){return segProjecao()}
 function segProjecao(){
  const A=d.anos;
@@ -345,7 +350,8 @@ async function load(){
   el('p2-quebra').innerHTML=`<option value="mineral">${E(t('p2.f.porMineral'))}</option><option value="operacao">${E(t('p2.f.porOperacao'))}</option>`;
   if(!d.novos)document.querySelector('#p2-tabs [data-p2="novos"]').hidden=true;
   el('p2-cen').onchange=()=>{cenario=el('p2-cen').value;desenhar()};
-  el('p2-zero').onchange=()=>desenhar();el('p2-quebra').onchange=()=>{quebra=el('p2-quebra').value;desenhar()};
+  el('p2-zero').onchange=()=>desenhar();el('p2-sens').onchange=()=>desenhar();
+  if(!d.sensibilidade_niquel)el('p2-sens').closest('div').hidden=true;el('p2-quebra').onchange=()=>{quebra=el('p2-quebra').value;desenhar()};
   el('p2-export').onclick=exportar;
   document.querySelectorAll('#p2-tabs [data-p2]').forEach(b=>b.onclick=()=>mostrarAba(b.dataset.p2));
   el('p2-fontes').textContent=t('p2.fontes',{d:d.meta.built_on});
