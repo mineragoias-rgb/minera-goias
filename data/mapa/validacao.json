@@ -737,8 +737,8 @@
    "simplificacao": {
     "tolerancia_graus": 0.002,
     "vertices_fonte": 1393518,
-    "vertices_simplificados": 173535,
-    "vertices_publicados": 167104,
+    "vertices_simplificados": 173533,
+    "vertices_publicados": 167102,
     "partes": 6394,
     "mantidas_sem_simplificar": 0
    },
@@ -751,7 +751,7 @@
    "nulos": {},
    "nao_convertidos": {},
    "mineral_sem_categoria": {},
-   "bytes": 1202753
+   "bytes": 1202741
   },
   "estruturas": {
    "origem": "p3m",
