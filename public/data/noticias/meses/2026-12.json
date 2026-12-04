@@ -1,7 +1,1161 @@
 {
  "mes": "2026-12",
- "materias": 194,
+ "materias": 277,
  "itens": [
+  {
+   "title": "O Japão planeja investir 300 bilhões de ienes no desenvolvimento de terras raras na costa de ilhas remotas. - Vietnam.vn",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxPTzVnOEttU0NzS01hTUNRcE9MV0JTV1pKT2k1eUZhS2FiOTAyUGlFSmo0ZzNMcThIRFhxRjJpY1NxcWF2Q2lXN0tXM0Y0eWVzWUxuWXVCcGg4Mi1oVFE4Slh2dHNWTVhMRnhDUkxXQTZPbGdPclpDaVhoWS0zVEtQRWUtZW0zSlRTRC1Sam5pQngyWF9FeWVodTdtVQ?oc=5",
+   "published_at": "2026-12-04T04:21:48+00:00",
+   "first_seen": "2026-12-04T04:53:48.632858+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Gold holds weekly advance as crypto selloff revives safe-haven demand",
+   "link": "https://www.investing.com/news/commodities-news/gold-holds-weekly-advance-as-crypto-selloff-revives-safehaven-demand-5065990",
+   "published_at": "2026-12-04T02:32:49+00:00",
+   "first_seen": "2026-12-04T04:53:43.217152+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Investing.com · commodities",
+   "escopo": "internacional",
+   "tema": "geral",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Challenger Gold puts muscle behind Hualilán development",
+   "link": "https://stockhead.com.au/resources/challenger-gold-puts-muscle-behind-hualilan-development/",
+   "published_at": "2026-12-04T00:06:21+00:00",
+   "first_seen": "2026-12-04T04:53:38.753739+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Why BHP is investing in copper smelting as the West retreats",
+   "link": "https://www.mining.com/web/why-bhp-is-investing-in-copper-smelting-as-the-west-retreats/",
+   "published_at": "2026-12-04T00:00:14+00:00",
+   "first_seen": "2026-12-04T04:53:43.467673+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · cobre",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Mining groups push back on Safeguard Mechanism proposal",
+   "link": "https://www.australianmining.com.au/mining-groups-push-back-on-safeguard-mechanism-proposal/",
+   "published_at": "2026-12-03T23:58:12+00:00",
+   "first_seen": "2026-12-04T04:53:43.102232+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Australian Mining",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "David Davis picked to lead Victoria’s mining agenda",
+   "link": "https://www.australianmining.com.au/david-davis-picked-to-lead-victorias-mining-agenda/",
+   "published_at": "2026-12-03T23:34:47+00:00",
+   "first_seen": "2026-12-04T04:53:43.107413+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Australian Mining",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "2026 Wrapped: West Wits Mining",
+   "link": "https://stockhead.com.au/stockhead-tv/2026-wrapped-west-wits-mining/",
+   "published_at": "2026-12-03T23:02:38+00:00",
+   "first_seen": "2026-12-04T04:53:38.768472+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "Pursuit’s maiden Demasía hole backs Rio Grande Sur lithium growth potential",
+   "link": "https://stockhead.com.au/resources/pursuits-maiden-demasia-hole-backs-rio-grande-sur-lithium-growth-potential/",
+   "published_at": "2026-12-03T22:14:27+00:00",
+   "first_seen": "2026-12-04T04:53:38.764410+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "CETEM participa de seminário sobre minerais críticos e terras raras na FIESP - GOV.BR",
+   "link": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxPTWlua09xbnFQbG1zVm9nN25BUHVqdXNOS3Ztemd1MldMOUtPM2ZFZDhXSG5lZ0pCTXdmcG1wWWZSZFFXSUxHbFRfNnpvbGRUZ2pQQWM5MzlTMUhfbTMyZmRNbHByNldrUFZRbnlZTHB6aWQ0cWVmUmxzakV3WHJpdHdaa3lnTFhZREw3VE5waElaWXhaR196MTB0ZFdvMmpjbktibDlLZzBBSFFFa3VXNTFzRExsazkzQ2tkVHh2ZGh6ZEE?oc=5",
+   "published_at": "2026-12-03T21:54:13+00:00",
+   "first_seen": "2026-12-04T04:53:48.605267+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Ionic Rare Earths na conferência de metais preciosos: reciclagem ganha força - Investing.com Brasil - Finanças, Câmbio e Investimentos",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQN3J3MnBQUkdhV2xqOHB3TDlGWGlDOWlQSlVpZXJqVVVDOWw5M0hfVXhTakF2N1dBVnN1dlAzcFBMOE5DWURnd3BRalQxSDVBZi1JMkxGdV9ldnI3Uktqak83OVhtUXl2Y1lWSDJXRkhxVUYwaXhscjZKd19wQTR1d2JHaWwxODFwMF92cGlnbDdwTmo1d3U2WXNEbm1VMXNGVmc4Q0lEbjU0Y0tnUmY5dmNxRVBReUJ3cGFLN3JMT2IxWFhSY3lmMi13?oc=5",
+   "published_at": "2026-12-03T21:50:00+00:00",
+   "first_seen": "2026-12-04T04:53:48.634668+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Mali gold output rises over 12% in third quarter, mines ministry data shows",
+   "link": "https://www.mining.com/web/mali-gold-output-rises-over-12-in-third-quarter-mines-ministry-data-shows/",
+   "published_at": "2026-12-03T21:30:09+00:00",
+   "first_seen": "2026-12-04T04:53:43.600838+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · ouro",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Copper smelters encouraged to deal directly with miners at rare meeting",
+   "link": "https://www.mining.com/web/copper-smelters-encouraged-to-deal-directly-with-miners-at-rare-meeting/",
+   "published_at": "2026-12-03T21:21:45+00:00",
+   "first_seen": "2026-12-04T04:53:43.469631+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · cobre",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "BHP e Lundin aprovam investimento de US$ 8,7 bi em projeto de cobre na Argentina",
+   "link": "https://revistamineracao.com.br/2026/12/03/bhp-e-lundin-aprovam-investimento-de-us-87-bi-em-projeto-de-cobre-na-argentina/",
+   "published_at": "2026-12-03T21:18:12+00:00",
+   "first_seen": "2026-12-04T04:53:09.410238+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Revista Mineração",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Minas Gerais concentra 63,3% dos investimentos em minério de ferro e amplia destaque em terras-raras - Cidades e Minerais",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOa2twQnJFSDlqVE56cUZNMXRZaExIejNJclg2ZGFoemdDZXNoaWtZekxGRFNhQzV0ajVuYk5PbHFGYVhyU1dSTndjVVV5M1BSQkRUX1RIcFRjbTJRckc0UDNabUUwQ0kyOEJMVmRjaHRzSllNb2JqanNBZnJzVGY5Mmh2V2pLTzVCRDZ6ZEJYNHJqcUktQ3FIOUNHbEc0U1djNG9wcWxkR3ZoeUQ4?oc=5",
+   "published_at": "2026-12-03T20:29:00+00:00",
+   "first_seen": "2026-12-04T04:53:48.629569+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ferro",
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Troilus lines up $455M fleet for gold-copper mine",
+   "link": "https://www.northernminer.com/news/troilus-lines-up-455m-fleet-for-gold-copper-mine/1003898600/",
+   "published_at": "2026-12-03T20:25:09+00:00",
+   "first_seen": "2026-12-04T04:53:39.128039+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre",
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Alaska judge upholds US Environmental Protection Agency’s Pebble mine veto",
+   "link": "https://www.mining.com/alaska-judge-upholds-us-environmental-protection-agencys-pebble-mine-veto/",
+   "published_at": "2026-12-03T20:23:56+00:00",
+   "first_seen": "2026-12-04T04:53:38.427981+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "Treasure Hunt – Timmins: The gold rush that built a city and the new treasure beneath its feet",
+   "link": "https://www.northernminer.com/treasure-hunt/treasure-hunt-timmins-the-gold-rush-that-built-a-city-and-the-new-treasure-beneath-its-feet/1003898586/",
+   "published_at": "2026-12-03T20:20:02+00:00",
+   "first_seen": "2026-12-04T04:53:39.130238+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Instituto Nacional de Terras Raras lança novo site e apresenta metodologia para o setor mineral - CBN Recife",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxQT1JiOFBaczdCV2lQSktLQ1dJalo5WnV4MjdXT1JLWThqVnRMN19qT1RrS21mSDJub2pNeTM1TkJseEV0OHMwa09HUjZBRllMVW5yRjJveEJkYTZMN2w1dmZHNFlIb3NtVEMwNE5wWXd5aWhTSEp6WmViSm1EbEJ0XzVvMEdHZFNybExYZHo3MjBIUFpydjJkemdBUDRMbXZNcDhHZnRoV3BSQmhNcTIzWW01WWtpRHBNa2FrX3hDV2Z3cTR5bDBXNWI3Mk5laXNZZElrVmUxRmZSM3kwck9lRVRB?oc=5",
+   "published_at": "2026-12-03T20:16:51+00:00",
+   "first_seen": "2026-12-04T04:53:48.600304+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "IMC lifts Brazil rare earth resource by 76%",
+   "link": "https://www.northernminer.com/news/imc-lifts-brazil-rare-earth-resource-by-76/1003898611/",
+   "published_at": "2026-12-03T20:10:51+00:00",
+   "first_seen": "2026-12-04T04:53:39.134631+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Mackay extends Nevada gold zone with 120-metre hit",
+   "link": "https://www.northernminer.com/news/mackay-extends-nevada-gold-zone-with-120-metre-hit/1003898618/",
+   "published_at": "2026-12-03T20:00:25+00:00",
+   "first_seen": "2026-12-04T04:53:39.138732+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "TERRAS RARAS | Axel REE aumenta capital para A$ 3,25 milhões - Brasil Mineral",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxON3oxTnBSSWo1YnpodVpDZDcwSzZtSkdTWndVU2lhNFAxWlNRM0wwRUdsVG5Za3hESEEybUN4VmJHRUJFb1o5bTBSOG5YQTVnblVPM2RZLW56QU55cVQtVHhHTk1LM3FkOUdsTS1oVklxOEN3TnZnb2U0MnJOU09ZTUtfWklhdHU0?oc=5",
+   "published_at": "2026-12-03T19:57:10+00:00",
+   "first_seen": "2026-12-04T04:53:48.606892+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Brasil pode levar até dez anos para avançar no refino de terras raras, diz especialista",
+   "link": "https://minerabrasil.com.br/brasil-pode-levar-ate-dez-anos-para-avancar-no-refino-de-terras-raras-diz-especialista/2026/12/03/",
+   "published_at": "2026-12-03T19:56:14+00:00",
+   "first_seen": "2026-12-04T04:53:10.448039+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Minera Brasil",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Sponsored London Symposium video: TDG targets deeper gold at Shasta",
+   "link": "https://www.northernminer.com/stock-markets-investing/sponsored-london-symposium-video-tdg-targets-deeper-gold-at-shasta/1003898621/",
+   "published_at": "2026-12-03T19:55:05+00:00",
+   "first_seen": "2026-12-04T04:53:39.140854+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Processing picture gets clearer for SGQ after producing 27pc TREO rare earths feedstock",
+   "link": "https://stockhead.com.au/resources/processing-picture-gets-clearer-for-sgq-after-producing-27pc-treo-rare-earths-feedstock/",
+   "published_at": "2026-12-03T19:55:02+00:00",
+   "first_seen": "2026-12-04T04:53:38.766460+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "St George firma contrato comercial de 20% da produção de terras raras",
+   "link": "https://revistaminerios.com.br/projeto-araxa-contrato-terras-raras/",
+   "published_at": "2026-12-03T19:45:34+00:00",
+   "first_seen": "2026-12-04T04:53:08.613814+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Revista Minérios",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "University research helping ASX juniors solve critical minerals equation",
+   "link": "https://stockhead.com.au/resources/university-research-helping-asx-juniors-solve-critical-minerals-equation/",
+   "published_at": "2026-12-03T19:30:15+00:00",
+   "first_seen": "2026-12-04T04:53:38.739371+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "Q&A: How former OZ and Evolution exec Bob Fulker plans to grow $225m copper upstart Kantra",
+   "link": "https://stockhead.com.au/resources/qa-how-former-oz-and-evolution-exec-bob-fulker-plans-to-grow-225-million-copper-upstart-kantra/",
+   "published_at": "2026-12-03T19:00:09+00:00",
+   "first_seen": "2026-12-04T04:53:38.733090+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "ContiTech’s new IronExtreme conveyor belt cover compound for demanding iron ore applications",
+   "link": "https://im-mining.com/2026/12/03/contitechs-new-ironextreme-conveyor-belt-cover-compound-for-demanding-iron-ore-applications/",
+   "published_at": "2026-12-03T18:37:04+00:00",
+   "first_seen": "2026-12-04T04:53:39.916243+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "International Mining",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ferro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Rejeitos de antiga mina de chumbo guardam terras raras, e pesquisadores conseguem extrair até 95% desses elementos em testes de laboratório",
+   "link": "https://mineracaobrasil.com/rejeitos-de-uma-antiga-mina-de-chumbo-ainda-guardam-terras-raras-e-pesquisadores-conseguem-extrair-ate-95-desses-elementos-em-testes-de-laboratorio-apos-decadas-de-descar-fcmo87/?utm_source=rss&utm_medium=rss&utm_campaign=rejeitos-de-uma-antiga-mina-de-chumbo-ainda-guardam-terras-raras-e-pesquisadores-conseguem-extrair-ate-95-desses-elementos-em-testes-de-laboratorio-apos-decadas-de-descar-fcmo87",
+   "published_at": "2026-12-03T18:26:37+00:00",
+   "first_seen": "2026-12-04T04:53:17.057841+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mineração Brasil",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Entre incentivos bilionários e ações na Justiça, terras raras expõem conflitos fundiários e baixa transparência no Brasil - Brasil Fora da Caverna",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQN1dENjdFZVl0UklsdmtmRExYd3R5WVpVQnBQellsZlU1NUNxc3Mzc1RyanRVV0N6a09WVFZqVDRlNGpJcXd2RDdSbXQ0emIwRGNDTmV2Z1NaOVpkLXBwVXduVWdhVGlIVjZZd3BXT0hUSVJUakxTcmhlSFo5d0VQWVFsRXliaEJDZlV6cDF2SDFzOE5YVHVRQmRFdWZDSWp5US1vRGZGcExKMF9iNUpVbXlwSkkwV21RVURPVF9mUkI5STNQT2FwZlc3ei1RNDZQTkNzeWJfZ25XRkdsRmRXNnZxelE2c2tEX1NyYg?oc=5",
+   "published_at": "2026-12-03T18:00:08+00:00",
+   "first_seen": "2026-12-04T04:53:48.613205+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Troilus lines up $455M fleet for gold-copper mine",
+   "link": "https://www.canadianminingjournal.com/news/troilus-lines-up-455m-fleet-for-gold-copper-mine/",
+   "published_at": "2026-12-03T17:58:14+00:00",
+   "first_seen": "2026-12-04T04:53:40.328599+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Canadian Mining Journal",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre",
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "BG Gold raises $52.4M in IPO, begins TSX trading",
+   "link": "https://www.canadianminingjournal.com/news/bg-gold-raises-52-4m-in-ipo-begins-tsx-trading/",
+   "published_at": "2026-12-03T17:44:07+00:00",
+   "first_seen": "2026-12-04T04:53:40.330750+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Canadian Mining Journal",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Gold price gains as crypto rout shakes faith in digital assets",
+   "link": "https://www.mining.com/gold-price-gains-as-crypto-rout-shakes-faith-in-digital-assets/",
+   "published_at": "2026-12-03T17:23:19+00:00",
+   "first_seen": "2026-12-04T04:53:38.433599+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "IMC lifts Brazil rare earth resource by 76% - The Northern Miner",
+   "link": "https://news.google.com/rss/articles/CBMikwFBVV95cUxQXzBIV3VScS1kdUM0dkdlb05scWdvNkwzMl84cGxoZkVzNDZHbWZxUkhORFhZU1QwSGhSVk9EcEkxQnFobE1OUmRxcWk4RGp5SFF5UllYRFlXSmJxa2ROWTRaTDl3eXNTNjR5OFVWbkNCS3JSczdSbVJDSDFoYkNaYXpzM1JRZERiT3ctZ0RZNXg3bHM?oc=5",
+   "published_at": "2026-12-03T17:21:57+00:00",
+   "first_seen": "2026-12-04T04:53:50.738610+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Southern Copper says Peru’s Los Chancas start hinges on removal of illegal miners",
+   "link": "https://www.mining.com/web/southern-copper-says-perus-los-chancas-start-hinges-on-removal-of-illegal-miners/",
+   "published_at": "2026-12-03T17:15:41+00:00",
+   "first_seen": "2026-12-04T04:53:43.471494+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · cobre",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "CFEM: arrecadação dos royalties da mineração chegou a R$ 1,84 bilhão no segundo trimestre de 2026, aponta ANM - Brasil 61",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPTy1RbWFZMEVHZUMteGlUenZDN0JBSnB5ZHg5WEs4RjdISXBUSGpubVlSdk5pdjViSWRqME5iMzlRX1g3UUIzTFA5bGk4TkFpZTdPeVl0OHhqa1JVQ2dqX1lDRzJsbTFpeGJobzFlR2xlZkRVWTJIeExRWFE1bDBiRUI5Yk1jSkFUMC1BN051LWp0VWt0MTNPZWs2S0t6bUkxRnFrUnpMN2JBdldjMEhmSWhQOXdCMkE4R3pRZUpJOXR2all4M2ZoNE85eEZpOXFTRXNJMkREUErSAd4BQVVfeXFMTnZuSmtVVU9CTjlkSUktaDJaUXNpaGYzbE5PLU9KVzJ2NVpuamZKZ2pJSFVWVjVNcG00UWRYcVZQZElMcjU0eEhvRTZpeXdmMmNVY1NhSVlmdTBlZGxwOXQ5TWtOaFR2ajlzajJfQU1Hek02ZWtMT0R5eWpWQ1pLS25iWU9mZTI1U01NWkRFbUk0VzlyVlVybXBMWDJVVmF6UGZDRHJQRGVnWUJVckZZMEw3YkZwZHFNV0ZKZXhjRkdVOFpBVXAyeEVvc1VkdFZjeVduYWdsaXh1SXhLbUhn?oc=5",
+   "published_at": "2026-12-03T17:00:00+00:00",
+   "first_seen": "2026-12-04T04:53:49.450067+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · CFEM",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Cartier Silver Corp. to Acquire Minera Colchani Securing Colchani Critical Minerals (Lithium-Potassium-Magnesium-Boron) Project in Western Bolivia",
+   "link": "https://resourceworld.com/cartier-silver-corp-to-acquire-minera-colchani-securing-colchani-critical-minerals-lithium-potassium-magnesium-boron-project-in-western-bolivia/?utm_source=rss&utm_medium=rss&utm_campaign=cartier-silver-corp-to-acquire-minera-colchani-securing-colchani-critical-minerals-lithium-potassium-magnesium-boron-project-in-western-bolivia",
+   "published_at": "2026-12-03T16:47:27+00:00",
+   "first_seen": "2026-12-04T04:53:42.135082+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Resource World",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "White Gold Corp. and W2 Critical Minerals Corp. Announces TSXV Conditional Approval of Spin-Out and Record and Distribution Dates for the W2 Shares",
+   "link": "https://resourceworld.com/white-gold-corp-and-w2-critical-minerals-corp-announces-tsxv-conditional-approval-of-spin-out-and-record-and-distribution-dates-for-the-w2-shares/?utm_source=rss&utm_medium=rss&utm_campaign=white-gold-corp-and-w2-critical-minerals-corp-announces-tsxv-conditional-approval-of-spin-out-and-record-and-distribution-dates-for-the-w2-shares",
+   "published_at": "2026-12-03T16:37:36+00:00",
+   "first_seen": "2026-12-04T04:53:42.137319+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Resource World",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Prefeito Paulo Ney apresenta ações da Prefeitura e defende protagonismo de Poços de Caldas em seminário sobre terras raras - Prefeitura de Poços de Caldas",
+   "link": "https://news.google.com/rss/articles/CBMi9wFBVV95cUxNcW5oUW45YXp5TTAxeFRkTDhCVWRpdWZVclZQaFd4aGRmU1VTRzVobWNHOXlmRV9hUk9FZEVRcHhhNVhlb0N0cy0wV3lPSFFJU3p5RlU1Sl9kcmRESGplTWpjUHo1RDhQRmJvRXh3UWlSUWdPc2ZQVlNTcHo0U3B4NzlydDdVdzFoa0pzQnR4bFNnZ0pLUWhWNWFKY1VLNzdtNDA1VUZDNDdrQW9VTkQ0UGFiNHZjaGZjb2J1SjBINFVOV29XZXpXOFhUZThzNlY1OWlIZHpYRXZmczJPX29ZS2tZSnRmU0NfcTJhVTdaakN1aTNsNDMw?oc=5",
+   "published_at": "2026-12-03T16:36:25+00:00",
+   "first_seen": "2026-12-04T04:53:48.608362+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Resourcing Tomorrow: existing mines carry copper supply to 2030",
+   "link": "https://www.mining-technology.com/analysis/resourcing-tomorrow-existing-mines-carry-copper-supply-to-2030/",
+   "published_at": "2026-12-03T16:35:07+00:00",
+   "first_seen": "2026-12-04T04:53:42.279709+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining Technology",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Indonesia discovers rare earth reserves worth over $200 billion, president says",
+   "link": "https://www.mining.com/web/indonesia-discovers-rare-earth-reserves-worth-over-200-billion-president-says/",
+   "published_at": "2026-12-03T15:40:09+00:00",
+   "first_seen": "2026-12-04T04:53:43.966055+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · terras raras",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "MP Materials aposta em cadeia de suprimentos de terras raras no Ocidente - Investing.com Brasil - Finanças, Câmbio e Investimentos",
+   "link": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMEEydlJ0VVJCZ0RENGRfQ2ZGVUJhVHROU1dXSHZ6UmJFelBxamVVRTdwNE1qRVZLMmFmanBHSjVUbXhnOHRtNHAyUmdCaG5lbjVoZzVHS3ROZkpWanFWZXlkNWhhNUNURDlabGVobExZNFhnMlNTRDhtTGtQVTVSQk9QdzJ1dm00YndKQy05ZFJHZTlSbjJKYVpzYmc2OHh6dWZpYnJiWjZYRVAtM3l0a0NFUS1aWS1CXzBFRlBUdUZETUIzaFE?oc=5",
+   "published_at": "2026-12-03T15:36:00+00:00",
+   "first_seen": "2026-12-04T04:53:48.602061+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "IMC Rare Earths (IMC) adds indicated resource at Itarantim - Mugglehead Investment Magazine",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTFBibkNLclZERjRNVU1hV2VQdU9yOHNPWm1Ea3dMU1l4b1NSR3hwVjdQSjQwUmZQRFhZNU1yaUhzUlpjeU0xbGlkREZpOWFGLTNzdExEclRjaTNyY2RHUUtXVU1tZXRkcTRuR20yRzVQSHRWMTdiMFlWR1doNV9meVE?oc=5",
+   "published_at": "2026-12-03T15:27:20+00:00",
+   "first_seen": "2026-12-04T04:53:50.748088+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Fortescue brings battery-electric haulage to Eliwana mine",
+   "link": "https://www.canadianminingjournal.com/news/fortescue-brings-battery-electric-haulage-to-eliwana-mine/",
+   "published_at": "2026-12-03T15:04:29+00:00",
+   "first_seen": "2026-12-04T04:53:40.336868+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Canadian Mining Journal",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "Como investir na corrida global por terras raras via ETF - InvestNews",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQb0NqeC1ZV2dPNG40d2J5YV9OcVM1cTdVelhLbmdTOURnb0FqdGFRc21seE9kUGtkZ1NrYXpSR0xNUXpxQlREcVRnRnRVMzlxdEVFVGpma2VZN2ZzNHlTU0dRUDJyaWhWSHlBV1FlclAtUEpLSWpHeHhEOU9pWFBTOVJvM2JINmR3ck1YSkU1V1NKTWNGUUdJVlRGONIBmwFBVV95cUxQb0NqeC1ZV2dPNG40d2J5YV9OcVM1cTdVelhLbmdTOURnb0FqdGFRc21seE9kUGtkZ1NrYXpSR0xNUXpxQlREcVRnRnRVMzlxdEVFVGpma2VZN2ZzNHlTU0dRUDJyaWhWSHlBV1FlclAtUEpLSWpHeHhEOU9pWFBTOVJvM2JINmR3ck1YSkU1V1NKTWNGUUdJVlRGOA?oc=5",
+   "published_at": "2026-12-03T15:02:17+00:00",
+   "first_seen": "2026-12-04T04:53:48.615128+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "BHP, Lundin approve $8.7bn for Stage 1 of Vicuña copper project",
+   "link": "https://www.mining-technology.com/news/bhp-lundin-8-7bn-stage-1-vicuna-project/",
+   "published_at": "2026-12-03T14:01:43+00:00",
+   "first_seen": "2026-12-04T04:53:42.281930+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining Technology",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Fortescue deploys first battery-electric haul truck at Eliwana mine",
+   "link": "https://www.mining-technology.com/news/fortescue-deploys-first-battery-truck-eliwana-mine/",
+   "published_at": "2026-12-03T14:01:34+00:00",
+   "first_seen": "2026-12-04T04:53:42.284393+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining Technology",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "IMC Rare Earths Files 6-K With Updated Brazil REE Resource Report - Minichart",
+   "link": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxQdXRtWmU1ekdnWXpOWUpFZ3piT2FWM0tHWE9DbzRGQURXWGNEcTkxYXNYQ29uVFduUVZYdFpnY3ZHbkp0MXU2MmlqYmVscjlFcFhRNDF1RVVKM2dSbjhsSUoxNXgwdzRveTVCc0hya0kzd3J2anFDNVYyNHZqejRYM0hBaklPbm9feWlXSVZBNkdzREk1T3R5eGZuWHZVc2I5bHBOWk9hRVh0OTNSNFNFbWdOTkpuNnRnSHhhd1hkWDVwdk5fUlI2RHBRcTF2RmJjM05NMzFBY1A0WXdXaVc1Vw?oc=5",
+   "published_at": "2026-12-03T13:31:00+00:00",
+   "first_seen": "2026-12-04T04:53:50.756267+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "BG Gold trades on TSX after completing $52.4 million IPO",
+   "link": "https://resourceworld.com/bg-gold-trades-on-tsx-after-completing-52-4-million-ipo/?utm_source=rss&utm_medium=rss&utm_campaign=bg-gold-trades-on-tsx-after-completing-52-4-million-ipo",
+   "published_at": "2026-12-03T12:54:21+00:00",
+   "first_seen": "2026-12-04T04:53:42.139802+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Resource World",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Troilus Mining signs LOA with Hitachi Construction Machinery & Wajax for ultraclass mining fleet",
+   "link": "https://im-mining.com/2026/12/03/trolius-mining-signs-loa-with-hitachi-construction-machinery-wajax-for-ultraclass-mining-fleet/",
+   "published_at": "2026-12-03T12:44:54+00:00",
+   "first_seen": "2026-12-04T04:53:39.924939+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "International Mining",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "VanadiumCorp discovers copper-gold targets at Lac Laura, Québec",
+   "link": "https://resourceworld.com/vanadiumcorp-discovers-copper-gold-targets-at-lac-laura-quebec/?utm_source=rss&utm_medium=rss&utm_campaign=vanadiumcorp-discovers-copper-gold-targets-at-lac-laura-quebec",
+   "published_at": "2026-12-03T12:43:31+00:00",
+   "first_seen": "2026-12-04T04:53:42.141518+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Resource World",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre",
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Terras raras de Araxá: Contrato prevê envio de até 6,5 mil toneladas anuais para os EUA; entenda - Paranaíba Mais",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxPTGNWOGh5YXdNTFVvUmUyY1JFbl9Kay1GUGZGNGwybEJxd2lEQUhNb1lNbVRJWWxpQldpRTVuREswRGFCa2RKWkFfWXR2TjZTOWFMVDlwb1VBOGNOM2YwcDQ5RjRsLXpvWTBNVndHMDFRTU5SNEtvTDNRS0VqT3pvUWNxakNoOXVvaVl0N3luZjFycFdwWHhSbWpsRzBLc0d0bk56R0VQdmZDSEZ5YlJMeG5wRzdlM2V2akVCSy02c2dGRmxUNzl4U1Eydm8?oc=5",
+   "published_at": "2026-12-03T12:26:43+00:00",
+   "first_seen": "2026-12-04T04:53:48.623214+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Is USA Rare Earth (USAR) Clear To Advance Its $2.8 Billion Brazil Deal? - Simply Wall St",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxQY1RtMER1bHZLRkFLN1l3ekZ0SjlYS3k4ZDJKanp1QU5JUXVDY3ZhNkF3NVgwcVdCMDMxTjhDZ3RqWHh3dkh1T3JxLXFPX3NDVUJEY0lJUEJVNmtPeEVVck15NUM5czZGa2ZUdlNxUEdLcGxSRG1Kc2ZVYmZXZ3Ftbk9PUGctaTBPdm8td3hoNWVLdUY2Mk5DSjNmdGVaSE1iUWpMNlpZV0JYTWF0T1BGUGZaVnJUbnI0dnk4a2VpdmVBZnhndGxFSFE3LUtvajTSAdQBQVVfeXFMTzB6c0U4bGFxNUVWWkl2QlpsbUV5M1pLMnBEZEM0cU9FTEtmNmRlWnlhcF9kSUREMTdxM25GWXlONUU4QmRFZUx2M0Z3S1hJZEUybS16cldJcTZWdFhWYWNheGY1dGZJUGY1NXV0aHZhMm9GSXVubS1Hdy1kUHZoQ21jcW9NdGdsbFRxSHd6WVBJcVhCX3psQlNObzRmcTVhUE8zRlU5NzZOR1pma19ZcHlSZUgtekt5SlhseW9CTGpxOU1mbklKLVdqanRSa1V3REdWdUw?oc=5",
+   "published_at": "2026-12-03T12:12:32+00:00",
+   "first_seen": "2026-12-04T04:53:50.744837+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Aclara contrata executivos para gerenciar seu projeto de terras raras no Brasil - BNamericas",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOUUhON2lVaWF5dmpsaG94SGtWMFJFS2FjWXhtVkVqOENnaUo4bmRsdG03UGJISzR0akdxbTV2T2JMSjVJQlhNYmhkaUdHY1hOMl96aEstWk5vYXk5QkRubGVkNWNNMUFPUklGMHZBanFFSHd2bVlhTUJjUkZYZExGSXpSLXFndUJTcUx0enMxcXRYRndleVdUNUlRY2xDS2JnOU1fMTFmR2RrMUtlSzFVa0lWa1ZzMm1HaWc?oc=5",
+   "published_at": "2026-12-03T12:11:05+00:00",
+   "first_seen": "2026-12-04T04:53:48.616530+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Possível novo ministro de Minas e Energia no Brasil tende a priorizar Petrobras e terras raras - BNamericas",
+   "link": "https://news.google.com/rss/articles/CBMizAFBVV95cUxQZ1ZxbTVpRE13Tk1vQUdEYjZqV0xha1d3d2Z0M2FDRG43Z3ZnS0VBMmlHTGFRWDRGLWtkeklLX0R3Z1ZoNXlVMUNvTmdHZjlocnBNd1ZJUWx0QjJWQ1FTMWk4bGpHaC1MRTJTMTg5RE1WbWhqTU9QMkgzYXdHd3h4dkRldjlKM0pFQzR6UVZTTEZEb2ctUVA3eUl3dTV0SWhmaE9kUnp0Um9HVHYyVlljWllSUUhibjhrMkdIbjdiYUo1VVpDZkpCeDF0TFA?oc=5",
+   "published_at": "2026-12-03T12:11:05+00:00",
+   "first_seen": "2026-12-04T04:53:48.624954+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Cartier tables progress update on Epic Gold joint venture",
+   "link": "https://resourceworld.com/cartier-tables-progress-update-on-epic-gold-joint-venture/?utm_source=rss&utm_medium=rss&utm_campaign=cartier-tables-progress-update-on-epic-gold-joint-venture",
+   "published_at": "2026-12-03T12:06:58+00:00",
+   "first_seen": "2026-12-04T04:53:42.145490+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Resource World",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Aclara hires executives to manage its rare earth project in Brazil - BNamericas",
+   "link": "https://news.google.com/rss/articles/CBMiowFBVV95cUxPdlp5LVE1bkQ4OTlQU2ZVaUJoMXRlQ2dNbENtUElCcC1rSWFpZUVYdzR5eHAwa2tJY081Mk1fc3MwYlNvMDF5dmIteUNSSkVkNHF6azB3UHREUjBpbTRNbmF1aksxQUI0QjZQcXZDb18xU04zazA4WVF0aUhTdU4tNXNjdHY3WW1Ic0NRTVQtVHVhajhlQkRKYS1LU3ZEOEM0d0o4?oc=5",
+   "published_at": "2026-12-03T12:05:08+00:00",
+   "first_seen": "2026-12-04T04:53:50.737031+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Possible new mines and energy minister in Brazil likely to prioritize Petrobras and rare earths - BNamericas",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxQU3ptZy1Jem9kWmtLcnZWVlZBTTlpZWNYY1hMMlJNUjljSEgxYWQ2amZkZmU0c1JiTTV4MzJXQWo3STFmQUYxS1BGRUROdkVLSHpBVkxHdGpMdmJxMUdmWnppSVFpYlFvUFY0MXI5RWJaVWZmNDA3b25IY1VnUU1Cd0hWNlRHbHlGYUY0MWd3aklJZEFTa0tjWUYzYllsdWllNFg1ZUFhTUVZR0xudU1xUjVJU1V6ZkdZRHpDMUlxbmRVNXlIaHVaRUJ1b2FVazc3dGdN?oc=5",
+   "published_at": "2026-12-03T12:05:08+00:00",
+   "first_seen": "2026-12-04T04:53:50.749599+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "KoBold, Lifezone join forces on Burundi nickel project",
+   "link": "https://www.mining.com/kobold-lifezone-join-forces-on-burundi-nickel-project/",
+   "published_at": "2026-12-03T12:03:00+00:00",
+   "first_seen": "2026-12-04T04:53:38.440709+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "niquel"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Expansão da mineração de terras raras em Myanmar impulsiona caça e tráfico de pandas vermelhos - ANDA - Agência de Notícias de Direitos Animais",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxORDZZcXJILTlkWGQwOEJ2ZmhMTjJDR1ZJMWJDdE9wUkpIeWNMNHJocGN2OGdwaDN1VTd1WW5FbDhwNlRqRVFEbnpRb3g4aUxmMHF4cHVRXzRVOHBQdXB3RkRhNUc5aWRFTDNmSHZNa0I5RGtzdVlMSUJUaUl2UnVXZWxzbzhWcFZFTUFTM053RlFtcEd2SzlJZWNqVVdWbmhnbTRJVUtNaGdNei1mYm5TRjRFVjA?oc=5",
+   "published_at": "2026-12-03T11:41:39+00:00",
+   "first_seen": "2026-12-04T04:53:48.619714+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Lundin, BHP green light US$8.7 billion copper mine",
+   "link": "https://resourceworld.com/lundin-bhp-green-light-us8-7-billion-copper-mine/?utm_source=rss&utm_medium=rss&utm_campaign=lundin-bhp-green-light-us8-7-billion-copper-mine",
+   "published_at": "2026-12-03T11:28:19+00:00",
+   "first_seen": "2026-12-04T04:53:42.147263+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Resource World",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Indonésia descobre reservas de terras raras avaliadas em mais de US$ 200 bilhões - Brasil 247",
+   "link": "https://news.google.com/rss/articles/CBMisgFBVV95cUxNYndzYkY5RnFwZ0FWU0hNdDBZTHZoNUdXMWFJVF9fUnRhQV8yTGlxb2xkQXY0Z2JnQXpLXzRScUJ4alFPYmY0ZTREVzR6cDF6LXRJZzBKTUFhZFRBX1ROQ3NnbGdNTjY2Tnh0emFOdG9YVldOUG1FZkQxOHgtTDd6d0dBMGZsbE0wVGZyaUlWbjh4eTFtc3lLZGNfZFpYbGVPbWJjY090bVhId2FocmNVRFBn?oc=5",
+   "published_at": "2026-12-03T11:13:19+00:00",
+   "first_seen": "2026-12-04T04:53:48.618105+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "United States expands search for rare earths in Brazil - BNamericas",
+   "link": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPNngya1I5aE5Vc3EtelNIWmNaWnFuYUtNNUxPbHp1VEFkejFmbHZLU2pZbDVqcVVfQ3d2X19sREhUSWZkZ3hGM0w2d3d3T2swMWx3MEJlclREX0F2N1JaX000QjQ0UjdLSXM3Mk5LSFRFbFlkcWs2cjFVM0IyRllDMXl2MlMtRFZuN3pTYnZCaXhZcWhIeWVR?oc=5",
+   "published_at": "2026-12-03T11:04:30+00:00",
+   "first_seen": "2026-12-04T04:53:50.743425+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Endeavour Mining discovers gold resource at Kawsara Main in Senegal",
+   "link": "https://www.mining-technology.com/news/endeavour-gold-resource-kawsara-main-senegal/",
+   "published_at": "2026-12-03T10:55:30+00:00",
+   "first_seen": "2026-12-04T04:53:42.286578+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining Technology",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Empresa dos EUA apoiada pelo Pentágono fecha contrato de terras raras em MG - Instituto Humanitas Unisinos - IHU",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNalJDQWQwaTRXYW9wR0MyWURpMUFQN2pmbDRRLVBwMkMzNlRwN2RyYnM1bG51N3VxQ1ZXcFZMYWJJR0FJbkRCVkxRcVJtcjhFMy14TEhiQzI5WFlUQnM5YWdnVlpzYkF3TE9oUzBrbWVpOGdEMERadDliRGNHQmZiTlhubk10UllpSjdEMGJYa1ROVm8wVV9uTHFGaVFweVJGWXI3enpsTklxME9pQ1l3?oc=5",
+   "published_at": "2026-12-03T10:46:56+00:00",
+   "first_seen": "2026-12-04T04:53:48.598490+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Estados Unidos ampliam busca por terras raras no Brasil - BNamericas",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQcnpHRjZYQnlBSEQ1NTlUTVg4OFQ2OThqWW8wVExOVktlUGJkZExqZllCdUZMVzMtb3FyYzlDM0o5TGFGZDY5ZG5yZVFRTUZsUGF4X0NvQWVjMlV2Q3hYSkFsdjUwU0lGQk9MVjBZRUExZ0xCQjR1MnZ0YWZYcFpEaC1tMktFX1dHZ09RaGlPMFZ0SkN6Qk1ucQ?oc=5",
+   "published_at": "2026-12-03T10:08:33+00:00",
+   "first_seen": "2026-12-04T04:53:48.610297+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Terras raras: oportunidade para reflexão sem ufanismo - Estadão MT",
+   "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxQN1c4Z2ZzN2dxRmFsUkF5VC10a3BTV09LbzloeDRsYXVRQ2M2ZHdaSFFTRXZoc2NxaFVKQUZyN0VyZVBsdDZiWXRoU1k1S3ByWGlZdUZZMVBLMm44c2VzQ2U2SWNxTTFxSGQ0T184UEJMWVpuNHpMcnlTRThjWEtEQXdtYWg1UTJOM1ZxTmdVR1BaYzJOVTJUSm1mNVlMNWZjeDlrNGRSMA?oc=5",
+   "published_at": "2026-12-03T09:33:00+00:00",
+   "first_seen": "2026-12-04T04:53:48.603871+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Nas Minas e Energia, Rui Costa terá papel central na política de terras raras - Brasil 247",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQREVsQW84TlpfREhIZFpvdl9OVDRudXJjWkpJa2QwOEtFQWVILTFmS1NsRUtNb2J5cU15OHpYX1FGdXcyQUMxYy11cG5xc2NER01OaWQzaXM0UDAyZ0hYUC1jb3JCZXl0T1I0WjhjMVI3eW1OQVpHVUlUR2FIU05FN2lpcURyb3pUUEcydXJTR0xzV1g5YXhhdTdONlRvOFZsOGVnQzhOQ1NBdl94T1E?oc=5",
+   "published_at": "2026-12-03T08:41:24+00:00",
+   "first_seen": "2026-12-04T04:53:48.631278+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Podcast: Gold bull market will be ‘Pyrrhic victory,’ ft Don Durrett",
+   "link": "https://www.northernminer.com/news/podcast-gold-bull-market-will-be-pyrrhic-victory-ft-don-durrett/1003898511/",
+   "published_at": "2026-12-03T08:03:52+00:00",
+   "first_seen": "2026-12-04T04:53:39.151187+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Minas Gerais lidera investimentos em mineração de ferro e alvarás de pesquisa de terras-raras - Diário do Comércio",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOMWc2WGRWWjFxNUlGLWJ6X1BpZzVLTzg1VjBoLVMzOXQ2NUNveExhT0NxRG5EWDVUQ2xmbU9IbDBzY25YR2ZONndNaEVhQkhMSjRJUXptNEoxVEVnLVh6dXpudzRTMk5WOUl0WTZKSUNHT0lWX2RnelFVLTJxb1phV18tSUVneHJlZUE?oc=5",
+   "published_at": "2026-12-03T08:02:00+00:00",
+   "first_seen": "2026-12-04T04:53:48.621553+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ferro",
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Roy Hill enters second decade of running Pilbara ore mine from Perth",
+   "link": "https://www.mining-technology.com/analysis/roy-hill-enters-second-decade-of-running-pilbara-ore-mine-from-perth/",
+   "published_at": "2026-12-03T08:00:00+00:00",
+   "first_seen": "2026-12-04T04:53:42.293317+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining Technology",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "Mineradora australiana identifica terras raras para ímãs em furos rasos na Bahia - Movimento Econômico",
+   "link": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxQWHFRa29XNFBpRmk3N0cwaWZCZ0dNZWY3T2pBN3FIbmw4NFlYY083c3BySjBPVGtOTGVrak1QZFVpQjc5MDBrZWt4eFdEcld4aU9DX2RrbWxfdDdENmpTTjRpRXdHQUtNUW9feG5wU1ZnTjBtSDViWXNVaGZRczhPMnhld3gzcHpHY2RWQlZ0RjlmWmNNV092YUVsWncyTHpMN1oyMG1URFhMWjYtQVpYZnBSb0c0OVpGdndzSVFRM2ZhUW9SVmI2WXQydlhaS3dOb2c?oc=5",
+   "published_at": "2026-12-03T07:52:00+00:00",
+   "first_seen": "2026-12-04T04:53:48.596799+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "BHP, Lundin Mining commit $8.7 billion towards Stage 1 of Vicuña copper-gold project",
+   "link": "https://im-mining.com/2026/12/03/bhp-lundin-mining-commit-8-7-billion-towards-stage-1-of-vicuna-copper-gold-project/",
+   "published_at": "2026-12-03T05:54:35+00:00",
+   "first_seen": "2026-12-04T04:53:39.936319+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "International Mining",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre",
+    "ouro"
+   ],
+   "brasil": 0
+  },
   {
    "title": "Alligator Energy branches out with uranium hits south and east at Samphire",
    "link": "https://stockhead.com.au/resources/alligator-energy-branches-out-with-uranium-hits-south-and-east-at-samphire/",
@@ -292,6 +1446,20 @@
    "brasil": 0
   },
   {
+   "title": "Sponsored Xplor video: Why mining AI needs geologists",
+   "link": "https://www.canadianminingjournal.com/news/sponsored-xplor-video-why-mining-ai-needs-geologists/",
+   "published_at": "2026-12-02T21:13:59+00:00",
+   "first_seen": "2026-12-04T04:53:40.341036+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Canadian Mining Journal",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
    "title": "Colombia amends regulation to streamline licensing for oil, mining, and energy projects",
    "link": "https://www.mining.com/web/colombia-amends-regulation-to-streamline-licensing-for-oil-mining-and-energy-projects/",
    "published_at": "2026-12-02T21:11:09+00:00",
@@ -568,6 +1736,34 @@
    "brasil": 0
   },
   {
+   "title": "Sponsored London Symposium video: First Mining eyes Springpole financing",
+   "link": "https://www.canadianminingjournal.com/news/sponsored-london-symposium-video-first-mining-eyes-springpole-financing/",
+   "published_at": "2026-12-02T19:27:52+00:00",
+   "first_seen": "2026-12-04T04:53:40.345148+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Canadian Mining Journal",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "Sponsored London Symposium video: Atlantic Canada courts mining capital",
+   "link": "https://www.canadianminingjournal.com/news/sponsored-london-symposium-video-atlantic-canada-courts-mining-capital/",
+   "published_at": "2026-12-02T19:23:25+00:00",
+   "first_seen": "2026-12-04T04:53:40.347343+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Canadian Mining Journal",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
    "title": "Ataque hacker deixou sistemas da ANM indisponíveis",
    "link": "https://minerabrasil.com.br/ataque-hacker-deixou-sistemas-da-anm-indisponiveis/2026/12/02/",
    "published_at": "2026-12-02T19:02:55+00:00",
@@ -607,6 +1803,22 @@
    "setorial": 1,
    "fonte": "Busca · terras raras",
    "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "O Supremo Tribunal Federal (STF) rejeitou uma ação que tentava barrar a venda da mineradora Serra Verde, localizada em Minaçu, no Norte de Goiás, para a empresa norte-americana USA Rare Earth. A negociação é avaliada em aproximadamente R$ 14 - Instagram",
+   "link": "https://news.google.com/rss/articles/CBMiUkFVX3lxTFB2LXZkX0RKeXF4S0Vrdi1CeDViWmlUMHhmal91RWlYeFk3Z1M5dmtuNkpJZVhRaHFraE9ndm9RT0RJS2hmNm9uZTB5WU90SEZBMXc?oc=5",
+   "published_at": "2026-12-02T18:32:47+00:00",
+   "first_seen": "2026-12-04T04:53:47.268444+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Mara Rosa e Serra Verde",
+   "escopo": "regional",
    "tema": "mineracao",
    "substancias": [
     "terras_raras"
@@ -798,6 +2010,22 @@
    "setorial": 1,
    "fonte": "Busca · terras raras",
    "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "STF rejeita ação que tentava barrar venda de mineradora de terras raras em Goiás por R$ 14 bilhões para empresa dos EUA - Portal 6",
+   "link": "https://news.google.com/rss/articles/CBMiygFBVV95cUxQVEFyVURZZ1ZtTFd3NG9CY3FsOFNaT3pWX2JJbWMwaE5TM1o1aURvd0dBeF9HUHNlSzdmNnlJWk9ZeHdlMjdmVVJlUV92c2JUVXlndG5xblpCUWJITWExSFhuV2RqR2tNOFJYUEx6RF9RRHBPRU9jdXR0b3FYTWV6VGZqSEhzQ3dWRnZ4UjJWU2hWTjlYT3JHVHNHTXkzSnhsV1BrZEg1ZldGMGV0cExxVVVLR0xBaW04dVN3QWhGX0ItaU1OeVd6ZDJ3?oc=5",
+   "published_at": "2026-12-02T16:19:53+00:00",
+   "first_seen": "2026-12-04T04:53:47.273202+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Mara Rosa e Serra Verde",
+   "escopo": "regional",
    "tema": "mineracao",
    "substancias": [
     "terras_raras"
@@ -1037,6 +2265,22 @@
    "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxQYlhmMXlyQi0zaVhWdWN6NWtHelNCb0hjcHVJcmVZWnV5UEM5anlsX2hjWDkyMFotTUJ2S1VFOHBXcVh3dmU5TUtaOEJ1SEEyUmFSU0xWd3hlNTh6RV82cjNNVzdLZE9pbHQwTHpOdGhVOF9WRTBLal9QT0tmWV9yYw?oc=5",
    "published_at": "2026-12-02T13:10:05+00:00",
    "first_seen": "2026-12-03T03:16:35.910257+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Terras Raras: de quem será a riqueza que sai do subsolo? - Diário de Uberlândia",
+   "link": "https://news.google.com/rss/articles/CBMiogFBVV95cUxOWnNuUlhWNG9BT3puUmVockFYTHZUUjIydWNyRkY2V0M5QUU2X2M2TGJrRzhBX01sUUtQTkpWTDZDYkRmdGQ5MnhkQnlma3M5cVNOWmVpNjFLRmVmYWhrdE9keUZwYzBFSWlCeFBuNHI0UmUzUUxjRXR2LUpnTUZ2d3h6bFlwY0lsUDcxdXJqNWk0cmU2MGdXZWhNLWFkeWhablE?oc=5",
+   "published_at": "2026-12-02T13:00:00+00:00",
+   "first_seen": "2026-12-04T04:53:48.628077+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,
@@ -1474,6 +2718,22 @@
    "brasil": 0
   },
   {
+   "title": "Busca por terras raras avança em Minas Gerais sob riscos de contaminação - Mongabay Brasil",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxOU3hvNzF4dnM4NjFKVmZvVjJMUG5hR29UY1R6cFR3UzJacXRBbFJpT01Jck1obzgxSk9yM0JDNDFGX1lfTUZhMFpDVm5VSHZBMWNBaV9maGVKYjVWV0VFN3EyNllfOHBfN1RFWWFQVzBSc1RUOXlIODk3Q2tZQVZGeC1QOVNrNGd3RHVNWjJJYXJiRDhPTlN1M2M3VjJ2TVludmZTU3p1MDNDY3FaZkE?oc=5",
+   "published_at": "2026-12-02T07:00:26+00:00",
+   "first_seen": "2026-12-04T04:53:48.611681+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Brasil precisa ditar condições para exploração de terras raras, diz especialista em ecologia política",
    "link": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/brasil-precisa-ditar-condicoes-para-exploracao-de-terras-raras-diz-especialista-em-ecologia-politica.shtml",
    "published_at": "2026-12-02T07:00:00+00:00",
@@ -1739,6 +2999,22 @@
    "setorial": 1,
    "fonte": "Busca · terras raras",
    "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Rare Earths Americas Foothills Yttrium Drilling Results - Rare Earth Exchanges",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxNTk0tYURJNG1mM3pZWnlNbWtuYUN1TUdpRWFVaEZoU1hNMFFoVEtsZUtzZDhTemRNbUF0S3podWhXZ2xpVjFxeElzUVBaVkcyOFU2aXptRVh4VF9JQVFpbW9BTWZFYnNIUE1wUGhOcE9LdS00NFRnNkhtclFoM2I1Sg?oc=5",
+   "published_at": "2026-12-01T22:11:35+00:00",
+   "first_seen": "2026-12-04T04:53:50.754755+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
    "tema": "mineracao",
    "substancias": [
     "terras_raras"
@@ -2317,6 +3593,22 @@
    "brasil": 1
   },
   {
+   "title": "Phoenix Tailings, St George strike rare earths pact linking Brazil mines to US - The Lufkin Daily News",
+   "link": "https://news.google.com/rss/articles/CBMiiAJBVV95cUxPMUF2cGN3OElZVkZaMFN0WElYVnBmVG5jOUVvUHZ0clhaNVZxYkwzRUVYSFZHNldZTW95RDJHczdMemRHcU1TdFV2ZmY3MGhaNkFrQ2EzT0oxdWdiZ3dIeDBieWdSMHlOM1J4RUFKdldTTjVCcVpENkVpakZ1bkJic0tOeWJoclRjREZ0WlNlVXE3R183eElfZnJEcmNqVGMxM1Y5R2ZjcHpRNk9VenRVcWVDVjBrVjBYTUtBVkNOZ0l4QW5tZ2FRUzVDZ1pCaWcxMWI3TlA3d01RNEJLWmRhR0U3RENkdFJER3FVUmxnS2E4WWRjYmxWdE9QTVhobWJpM09sZi1rU2w?oc=5",
+   "published_at": "2026-12-01T15:05:01+00:00",
+   "first_seen": "2026-12-04T04:53:50.746450+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Goldstorm Metals Intersects High-Grade Gold, Silver and Copper in the Final Four Holes at the Crown Property, on Trend with KSM and Treaty Creek Deposits in British Columbia’s Golden Triangle",
    "link": "https://resourceworld.com/goldstorm-metals-intersects-high-grade-gold-silver-and-copper-in-the-final-four-holes-at-the-crown-property-on-trend-with-ksm-and-treaty-creek-deposits-in-british-columbias-golden-triangle/?utm_source=rss&utm_medium=rss&utm_campaign=goldstorm-metals-intersects-high-grade-gold-silver-and-copper-in-the-final-four-holes-at-the-crown-property-on-trend-with-ksm-and-treaty-creek-deposits-in-british-columbias-golden-triangle",
    "published_at": "2026-12-01T15:03:09+00:00",
@@ -2738,6 +4030,22 @@
    "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxOZTYtTTN3RWF5SzNrYlhZeU56VlFxbUgyTmdOaUs0V2g3ZDFna2s1bkNld3RVNmd0ZWhkbVdBNjJwS3ZRMmc4WGhDWXJwc1RENjZkRFVuVy1QV3g1LUt4dlBQZnZKa3FIZ2Jrbi0wV2JPNUN3SFRIbDdNeGVmeFRLSUszZ2lxdS03QlJwS0JVRG1hNU5ZZXV2UUsweXc3X1p0?oc=5",
    "published_at": "2026-12-01T10:47:57+00:00",
    "first_seen": "2026-12-01T22:02:03.598209+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Mineradora mira terras raras do Amazonas para defesa dos EUA - TV Sim Brasil",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPd1pXUHJLYXU5R2tLM2xVUGU1X1dOOWVoNVF3OThjbm5xWkE3QThhREQxSXh0UV9Dd2paOEpYYWh4ODJZaFZUNWQyTHJoamVHbWRmVVJlSFBva1RFTzBfRE1ITnpXUzAyd3dWX1lMRHl6QVEzMWJXVVFZV3JCM3JYd0tYWGxYSS1PZHhVdk5RR2dSZUNLVmZPazl4eHdCQm51ZDBqeTl0ejVsdw?oc=5",
+   "published_at": "2026-12-01T09:45:44+00:00",
+   "first_seen": "2026-12-04T04:53:48.626630+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,
