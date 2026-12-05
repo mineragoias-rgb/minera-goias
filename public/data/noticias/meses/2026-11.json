@@ -1,6 +1,6 @@
 {
  "mes": "2026-11",
- "materias": 2070,
+ "materias": 2074,
  "itens": [
   {
    "title": "From moving rocks to moving ions: Axel REE’s bid to reshape rare earths mining in Brazil - Proactive financial news",
@@ -398,6 +398,22 @@
    "link": "https://revistaminerios.com.br/canadense-adquire-mina-de-ouro-da-bemisa-no-para-por-us-135-milhoes/",
    "published_at": "2026-11-30T18:07:33+00:00",
    "first_seen": "2026-12-01T22:01:13.496319+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Revista Minérios",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Canadense adquire mina de ouro da Bemisa no Pará por US$ 135 milhões",
+   "link": "https://revistaminerios.com.br/aquisicao-de-mina-de-ouro/",
+   "published_at": "2026-11-30T18:07:33+00:00",
+   "first_seen": "2026-12-05T12:45:11.136614+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,
@@ -1005,6 +1021,22 @@
     "cobre"
    ],
    "brasil": 0
+  },
+  {
+   "title": "Australia’s Gina Rinehart Playing A Key Role In Brazilian Rare Earths - Hancock Prospecting",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxQRGx5NnFCc0VPVk9yQ0Jtc3oybTZTSHAya1VwekQwNUJFMm5pLWoxV0k4TGo5TUhkdTU2ZzNOLWN5bUdXd0twdWRzcFJ6VmYtSzdzQUpwX216TnNCU0FDQjBQV2tZTmplTzJQdjczOVpxbFpIRjZBMlZJSTl4NGNmLXREN0MzR1N3RFpnVlBwZ0M5Z2Juem1wRGlyYU9wRkJUaHlCSUFkYUNXTGM?oc=5",
+   "published_at": "2026-11-30T11:17:09+00:00",
+   "first_seen": "2026-12-05T12:45:59.022512+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
   },
   {
    "title": "Futuro da produção de níquel na Bahia é pauta de reunião entre CBPM e MME",
@@ -26011,6 +26043,22 @@
    "brasil": 1
   },
   {
+   "title": "Brazil Looks to China's Rare Earths Playbook as Lula's Reelection Complicates Trump's Plans - The China-Global South Project",
+   "link": "https://news.google.com/rss/articles/CBMiiwFBVV95cUxNVFVNWS1raGhNNmhsQ0dvNThMVThBVS1UOGdJVGpBTmxWbnFqNks5ekU2NjBROXdhdmpzZU5URHN6Z2piMmtQSnNsOUx6NWNXQWZ5R2V5S1ZXbVI1d1c3dTRqQV9rdFYwTGFibXhWdV9BSTlOUGM5bEEwM3l0LW51TUFxU0U3V0JuM1Vj?oc=5",
+   "published_at": "2026-11-06T08:00:00+00:00",
+   "first_seen": "2026-12-05T12:45:59.020438+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Goldman lowers year-end gold price forecast on hawkish Fed shift",
    "link": "https://www.investing.com/news/commodities-news/goldman-lowers-yearend-gold-price-forecast-on-hawkish-fed-shift-5006662",
    "published_at": "2026-11-06T07:44:23+00:00",
@@ -27788,6 +27836,20 @@
    "substancias": [
     "litio"
    ],
+   "brasil": 1
+  },
+  {
+   "title": "Mecânico de Mineração em GO: salário R$ 3.140 (nov/2026) - Portal Salário",
+   "link": "https://news.google.com/rss/articles/CBMifkFVX3lxTE5yNG00UVhEMF9HVEI2ZXlHT1lCeWxicC0wTEd2RnVWQl9DS2stQWtFLUY0Ti1EaWlybk8zeEx1SkR2SXVKcTJ1QkJlcnY1WEVfaVd2ZnB5S3JHTWNVeXhzZ3lGV3kzTzM1YU5XVWtzdjlzM01heS1xVGx4MWlXUQ?oc=5",
+   "published_at": "2026-11-05T08:00:00+00:00",
+   "first_seen": "2026-12-05T12:45:53.730612+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
    "brasil": 1
   },
   {
