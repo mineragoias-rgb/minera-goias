@@ -1,6 +1,6 @@
 {
  "mes": "2026-07",
- "materias": 114,
+ "materias": 115,
  "itens": [
   {
    "title": "ANM aprova novas alterações ao regime de Permissão de Lavra Garimpeira - Demarest",
@@ -600,6 +600,20 @@
    "setorial": 1,
    "fonte": "Busca · lítio no Brasil",
    "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "MPF investiga suposta contaminação na Mina Chapada - broadcast.com.br",
+   "link": "https://news.google.com/rss/articles/CBMigwFBVV95cUxQYk1JclZLQlRNYWVtNjBqRHZ4TmhOd0VpOUxzSjFmVFZyVHNCdUFqSGJHVGZ5NFduWU9fdUM3eENMcXVPc2ItWU9UNGJWWXVvVDdTNG9pckIwbUtUazAyLVQxSUVBclBfeGRpbVhWUVkwYU1EYUNwNmw1Z3RyZkFfMjV3TQ?oc=5",
+   "published_at": "2026-07-23T07:00:00+00:00",
+   "first_seen": "2026-12-06T12:44:17.379654+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
    "tema": "mineracao",
    "substancias": [],
    "brasil": 1
