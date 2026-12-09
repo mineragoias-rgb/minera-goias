@@ -1,6 +1,6 @@
 {
  "mes": "2026-08",
- "materias": 339,
+ "materias": 340,
  "itens": [
   {
    "title": "Lithium miners post big profits as battery storage demand surges",
@@ -692,6 +692,22 @@
    "escopo": "nacional",
    "tema": "mineracao",
    "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Única mineradora de terras raras do Brasil é alvo de aquisição bilionária por empresa dos EUA - Brasil Fora da Caverna",
+   "link": "https://news.google.com/rss/articles/CBMiyAFBVV95cUxNRXBjVlFpYUZCN2Z2S1BrMEJMZVhyNEwtQ0k4OFRBbHNyQS1kM3c1V3NqYThJSzN3NWpHbm1XVTlrX2FNc09XTEJIWkJtamlaQXRwRHNibk5GSy05QXNDUVR6MTR1djF0THpkNDNYTFBZQmVwWVptdlphXzRMMGItUEMyLUJnNU0zTUZ3MFRXVHFOaGl2a3ZpNTNEbmZkeWUydnhTR0s1QjY4T3hXaGFRT0hpYnZ3YWFJOXl1MmJtOW96RmdJMWsweg?oc=5",
+   "published_at": "2026-08-28T07:00:00+00:00",
+   "first_seen": "2026-12-09T17:30:59.039053+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Mara Rosa e Serra Verde",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
    "brasil": 1
   },
   {

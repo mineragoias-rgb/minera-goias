@@ -1,6 +1,6 @@
 {
  "mes": "2026-10",
- "materias": 1836,
+ "materias": 1837,
  "itens": [
   {
    "title": "Moradores de Caetité, na Bahia, veem a mina de ferro da Bamin, a ferrovia Fiol e o Porto Sul a caminho da portuguesa Mota-Engil, mas a troca depende de o TCU aceitar mudar o contrato e de R$ 7 bilhões da Vale",
@@ -7483,6 +7483,22 @@
    "setorial": 1,
    "fonte": "Busca · terras raras",
    "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Goiás é estratégico para a exploração de terras raras; entenda - G1",
+   "link": "https://news.google.com/rss/articles/CBMihwJBVV95cUxQbWQ3aVQtSUFYVEszTkZzQ01QdUxFWF9EbmZ1c1ROZDFVQ1hETVk0R055UklIR1lwcWd1c3V2ZFI5YXdhRVk2MnNZS1NsTC1GNmg4U0xOajZya1ZRWVNaVWFVYnNEckRkYWVlTVZDRlFBaERkeFloaWM2VGdkeUtXVVNvbjNBQjdkYjZBR0VUVjZKbU9nR2Z6VVlhUHlUZGY1dV9SNFYybHNHbVN2RTNkNTVsckY2N0hKVE9GZzdJYnotdUEwZ3NXMGFWRUE5eDBXVFVPektENE9fcUs5cEh4amFVV1R6SnlvS1ROQUhranR6UTV2UGl5US14LU5oaTdCQ0ZIWTdUNA?oc=5",
+   "published_at": "2026-10-23T07:00:00+00:00",
+   "first_seen": "2026-12-09T17:30:56.982250+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
    "tema": "mineracao",
    "substancias": [
     "terras_raras"
