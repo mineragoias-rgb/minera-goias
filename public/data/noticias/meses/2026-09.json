@@ -1,6 +1,6 @@
 {
  "mes": "2026-09",
- "materias": 1223,
+ "materias": 1225,
  "itens": [
   {
    "title": "Copper system larger than previously thought a welcome surprise for AZ9",
@@ -1132,6 +1132,22 @@
    "regiao_termo": null,
    "setorial": 1,
    "fonte": "Busca · ANM, lavra e outorga",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Internações de crianças disparam até 628% em cidades com mina de lítio - Brasil Fora da Caverna",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxQb1FTQzZweVoxMXFLZHUzNXViXzkwM1B5X0lBS3l4YXlOdFlLdHpOM1F0U0JNY04yei1RWDJLZWEwZmljOFU3cnkyWGp1WjBvbFhKOGhCNGpDSXE2dngyU19aYzEtRU1FUGRORXRjbm4zZWlOOERUVHNMdEo4VVR0WVZtaVJpRl82azFXSWdZNm5UWk4zeGx6aUxROUdOTnNnOFpkTVByeG4?oc=5",
+   "published_at": "2026-09-30T07:00:00+00:00",
+   "first_seen": "2026-12-10T19:01:45.564863+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · lítio no Brasil",
    "escopo": "nacional",
    "tema": "mineracao",
    "substancias": [
@@ -12006,6 +12022,22 @@
    "escopo": "nacional",
    "tema": "mineracao",
    "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "China Rare Earth eyes indirect stake in MP Materials - Mining.com",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxNWmE5bUlySDVUajZMUTNjdEhvY3FxTkhCb1YzcklVcnhWNDdRR0MxUGl3U01QQnpxRWxZVHE4ZEx3dUhRcFdOWHVtUG5icVZFNnRnYWxQLUdYNm9IWXVxWklreFcxT05tb1FJR000N2IwOVdqWWJQX19JZ251eXd4eDR3?oc=5",
+   "published_at": "2026-09-18T07:00:00+00:00",
+   "first_seen": "2026-12-10T19:01:49.150885+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Brazil mining (Reuters)",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
    "brasil": 1
   },
   {
