@@ -1,6 +1,6 @@
 {
  "mes": "2026-03",
- "materias": 60,
+ "materias": 61,
  "itens": [
   {
    "title": "Nova guia da CFEM entra em fase de testes com participação do setor mineral — Agência Nacional de Mineração - www.gov.br",
@@ -856,6 +856,20 @@
    "setorial": 1,
    "fonte": "Busca · ANM, lavra e outorga",
    "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Pentagon sought fresh supply of 13 critical minerals day before Iran attack - Mining.com",
+   "link": "https://news.google.com/rss/articles/CBMipgFBVV95cUxQSnFhNjllTUhJTk1YdHZrMXQ1LXBpa1EwZWg2aHZZQ1UwODc0XzdVbGI0U09kRGlfa09xVVBieW5PSGxRd3M1elpOeURiWVBOV1JOOW91QXM5akdmWnRnSW8yUUUwcGpvdndCMEp1S3RqdnpNVHc5LUVTMzNidVM4ekFTQ1VrUXFDY0V2X3ViTFNSQUEtRlN2NEk2TUppQzR2ckdRUVFB?oc=5",
+   "published_at": "2026-03-04T08:00:00+00:00",
+   "first_seen": "2026-12-11T20:16:08.906149+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Brazil mining (Reuters)",
+   "escopo": "internacional",
    "tema": "mineracao",
    "substancias": [],
    "brasil": 1

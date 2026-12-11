@@ -1,6 +1,6 @@
 {
  "mes": "2026-05",
- "materias": 225,
+ "materias": 227,
  "itens": [
   {
    "title": "Brazil is set to cut into China's rare earths dominance - DW.com",
@@ -608,6 +608,22 @@
    "escopo": "regional",
    "tema": "mineracao",
    "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "EU targets tungsten, rare earths stockpile to counter China’s grip - Mining.com",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxPRUs1WEdqeV9XckFuNm9pM0w1TFZpUWl3RmNQOHpTWVNhYmN4TG5YMHZBTnZUN2hVTWt6Um4tMXVKaUpES0RqZXF6ZUhBYXhJcWtOV2JUVVJLaEpnX2lmS2M4QVJlVGtuSkdqSzJkMzNuN1pVTDJ6bm9rb21RN09CLXB5V3J2VjVKUjlsaUpvS0wzdw?oc=5",
+   "published_at": "2026-05-20T07:00:00+00:00",
+   "first_seen": "2026-12-11T20:16:08.911357+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Brazil mining (Reuters)",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
    "brasil": 1
   },
   {
@@ -2189,6 +2205,20 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1af718aac3419bb21e77f1829481dc&url=https%3a%2f%2fwww.msn.com%2fpt-br%2fnoticias%2fbrasil%2fgoverno-de-goi%25C3%25A1s-debate-minera%25C3%25A7%25C3%25A3o-na-chapada-dos-veadeiros-mas-decis%25C3%25A3o-ainda-n%25C3%25A3o-foi-tomada%2far-AA22RZ6u&c=8649397461123352240&mkt=en-us",
    "published_at": "2026-05-10T18:38:00+00:00",
    "first_seen": "2026-12-10T19:01:44.522841+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Governo de Goiás debate mineração na Chapada dos Veadeiros, mas decisão ainda não foi tomada",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1c5a0473194eab93a62d8a222a5c77&url=https%3a%2f%2fwww.msn.com%2fpt-br%2fnoticias%2fbrasil%2fgoverno-de-goi%25C3%25A1s-debate-minera%25C3%25A7%25C3%25A3o-na-chapada-dos-veadeiros-mas-decis%25C3%25A3o-ainda-n%25C3%25A3o-foi-tomada%2far-AA22RZ6u&c=8649397461123352240&mkt=en-us",
+   "published_at": "2026-05-10T18:38:00+00:00",
+   "first_seen": "2026-12-11T20:16:04.918729+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
