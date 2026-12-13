@@ -1,7 +1,193 @@
 {
  "mes": "2026-12",
- "materias": 847,
+ "materias": 861,
  "itens": [
+  {
+   "title": "Gold Reserve alleges US pressure in $1.2 billion suit over Venezuela mining deal",
+   "link": "https://www.mining.com/web/gold-reserve-alleges-us-pressure-in-1-2-billion-suit-over-venezuela-mining-deal/",
+   "published_at": "2026-12-13T17:46:02+00:00",
+   "first_seen": "2026-12-13T18:39:07.173190+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · cobre",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Security fears, then hostage-taking: Barrick’s dashed dream of mining riches in Pakistan",
+   "link": "https://www.mining.com/web/security-fears-then-hostage-taking-barricks-dashed-dream-of-mining-riches-in-pakistan/",
+   "published_at": "2026-12-13T17:20:40+00:00",
+   "first_seen": "2026-12-13T18:39:07.176047+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · cobre",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "MT já extrai cobre e tem 55 alvarás para pesquisar terras raras - JBNEWS",
+   "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOV1JpXzA2ZkpSanRlZVE5MHdMYno5TzJleGdPZzU1enBDTFBsVVdkdWFILXhBb2VyWEZQdWg3WXZYQlJFYzdVOHFXZGNyZThSN3dUX3ZXQ0VyN0FPeXNMSkVrRGM5eU5oemVkZENJSlpFSTJkVzQ2QkJjMVI2amFsdXFSdTNHWE52WllxZHQ0dw?oc=5",
+   "published_at": "2026-12-13T14:33:11+00:00",
+   "first_seen": "2026-12-13T18:39:15.374741+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre",
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Terras raras: mineradora prevê investir R$ 4,17 bilhões na construção de nova planta em Goiás",
+   "link": "https://g1.globo.com/go/goias/noticia/2026/12/13/terras-raras-mineradora-preve-investir-r-417-bilhoes-na-construcao-de-nova-planta-em-goias.ghtml",
+   "published_at": "2026-12-13T13:08:46+00:00",
+   "first_seen": "2026-12-13T18:37:56.111133+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "G1 Goiás",
+   "escopo": "regional",
+   "tema": "geral",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Terras raras: mineradora prevê investir R$ 4,17 bilhões na construção de nova planta em Goiás - G1",
+   "link": "https://news.google.com/rss/articles/CBMi3gFBVV95cUxNbXFxT01TNEdGRFItZWY4SUpZYm42MVV4cjd2LXdkdUNCUFlNVEN6UE1OUnU1NklNb0xXcFRmU1FzZUJITFhfNi1yZmRwUHB6MF9WYU1IWEJCTWVkYlJRZHBmRHZWSTZ2UTg4eHNJN056NnlwUWhXdXdtQnlSdlRveUN0SE4xRE01OEhnOHN1V1hGT05sNVdaVXBWX3d6NHdRN0xMOVNoc1pGUm1tNkFnVXR3YThWOWZtcEJsUTI0Z1Yxa19kZU1wUHZjLThUSWxPWld5QzFFOEJRTU1oYWfSAewBQVVfeXFMT1ZuUmhWdGMyLVIxTnF0dnpPcWJPNWlFQkM1ZzRfUnRvaXZib1BIM2ZJVnZEQ0hNYVAtdUY3WklheVZZQXN1SHJRelY5aEVDYnVJSERLTEw4R3gyZkZyTjNWQTBpRkdySlNNVTBLWTc4RkNVUDhQT0RtdG53ZW5pVERndmdBNHYtRDJ2Uy1TV0FhRkNuYmRKWHh2dWFNaFBrMC0wRkdTOVdYZW1XaXc0Ump4Rko5UFRIek9RLVB4Z2Y2OXJKWndZTllpV3g4Yks1WGpiNmxyMW1IMjJ0SWVGSTJyTHJtY3NZemRLaU0?oc=5",
+   "published_at": "2026-12-13T13:08:46+00:00",
+   "first_seen": "2026-12-13T18:39:12.173017+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Terras raras em 2027: o domínio chinês e o potencial brasileiro - Investing.com Brasil - Finanças, Câmbio e Investimentos",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxOc1BiMXZDRkpUSVI0X2VRcmc5ZmhGN3lBeWh1Q2lCaXh4eDhBU20zYzREYWxDX3V4cl9hWmlEbkR4TENfM2gtVF9jTF9Xd3VmeEg0SE83MjhSM04yZWdReTVaYklGSk9sY0pZcS1SOXdfWHRLaWpwakRYdjNZZ0FzSXhEOERrX2NVc0tteFNzUTlWRllZV2dKcmxIWkYxaE5WbUVBa3hCSTZTdw?oc=5",
+   "published_at": "2026-12-13T12:24:00+00:00",
+   "first_seen": "2026-12-13T18:39:15.372077+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Projeto de lítio em MG conclui engenharia para produzir 146 mil toneladas por ano, com planta já no Brasil e rejeitos sem barragem",
+   "link": "https://mineracaobrasil.com/projeto-de-litio-em-mg-conclui-engenharia-para-produzir-146-mil-toneladas-por-ano-com-planta-ja-no-brasil-e-rejeitos-sem-barragem-fcmo87/?utm_source=rss&utm_medium=rss&utm_campaign=projeto-de-litio-em-mg-conclui-engenharia-para-produzir-146-mil-toneladas-por-ano-com-planta-ja-no-brasil-e-rejeitos-sem-barragem-fcmo87",
+   "published_at": "2026-12-13T09:23:44+00:00",
+   "first_seen": "2026-12-13T18:37:53.512641+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mineração Brasil",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "TCE suspende licenciamento de dois projetos de terras raras em Minas Gerais e exige estudos sobre água e riscos radioativos",
+   "link": "https://mineracaobrasil.com/tce-suspende-licenciamento-de-dois-projetos-de-terras-raras-em-minas-gerais-e-exige-estudos-sobre-agua-e-riscos-radioativos-fcmo87/?utm_source=rss&utm_medium=rss&utm_campaign=tce-suspende-licenciamento-de-dois-projetos-de-terras-raras-em-minas-gerais-e-exige-estudos-sobre-agua-e-riscos-radioativos-fcmo87",
+   "published_at": "2026-12-13T00:06:40+00:00",
+   "first_seen": "2026-12-13T18:37:53.517260+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mineração Brasil",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Do ouro ao nióbio, Goiás registra R$ 27,2 bilhões em intenções de investimentos na mineração",
+   "link": "https://www.jornalopcao.com.br/reportagem-especial/do-ouro-ao-niobio-goias-registra-r-272-bilhoes-em-intencoes-de-investimentos-na-mineracao-904352/",
+   "published_at": "2026-12-13T00:00:07+00:00",
+   "first_seen": "2026-12-13T18:37:56.559161+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Jornal Opção",
+   "escopo": "regional",
+   "tema": "geral",
+   "substancias": [
+    "niobio",
+    "ouro"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Goiás registra 4,5 mil pedidos de mineração e soma R$ 27,2 bilhões em investimentos declarados - Jornal Opção",
+   "link": "https://news.google.com/rss/articles/CBMi4gFBVV95cUxPdnhObXA4XzlrQzBoN25ZLVdaZTRzdzZxUUl2ZklJRDAzR2ZvN2gzNXctSTdNRDVrcGpRdEs5RkRiaWVRalROOEM2S0cyMHNndk1XOEZCMm5EZkcxMGYtSFZfYnNYSlZlVGl2Z3I2Z1lRV0hQUU5CUXNrU3J2Z1g5WWtiUDBFZi11b2l1RDVLcXR5d2dha21EeU1JUzF3eVJ6WlJncVJDajZJTFU5LTRDTFRSY2pWQ09MWDhUXzlfM3YzdTVHRC1zN0ZSYV9iYmVFY3RSTF81NG5ZNW8yb0p3djJn?oc=5",
+   "published_at": "2026-12-13T00:00:00+00:00",
+   "first_seen": "2026-12-13T18:39:12.175353+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "ANM abre tomada de subsídios sobre outorga de Permissão de Lavra Garimpeira, com prazo de 14/12 a 28/01 - atlaspublico.com.br",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxPRDVhYzQ1NkJfQUNiWUREQU1adVZ2NzRiamlwbmhiMEhMZmE4WGRvLVpaQzNfZXNlSEI5amdJcy1pTGYzZ3FWYmF4TkJkb2I0WXUzSEZMZW5WaDVoeTZ4LXd0cko0eXNtYnBUaWw2SHFPT2VNOE1EbE9tV0NRY1hLZGE5TzFiNV9vdjBYVm8weUlqRTlrbGRYd2tJRWt2Wmo4eE11cA?oc=5",
+   "published_at": "2026-12-12T22:07:22+00:00",
+   "first_seen": "2026-12-13T18:39:16.670382+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · ANM, lavra e outorga",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Peruvian Senate votes to end informal mining scheme despite protests",
+   "link": "https://www.investing.com/news/commodities-news/peruvian-senate-votes-to-end-informal-mining-scheme-despite-protests-5083690",
+   "published_at": "2026-12-12T21:18:20+00:00",
+   "first_seen": "2026-12-13T18:39:06.800792+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Investing.com · commodities",
+   "escopo": "internacional",
+   "tema": "geral",
+   "substancias": [],
+   "brasil": 0
+  },
   {
    "title": "Why silver must wait until next summer to outshine gold: strategist",
    "link": "https://www.investing.com/news/commodities-news/why-silver-must-wait-until-next-summer-to-outshine-gold-strategist-5083632",
@@ -4939,6 +5125,22 @@
    "escopo": "nacional",
    "tema": "mineracao",
    "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "GoldHaven Resources Reports Initial Rare Earth Element and Other Critical Mineral Reconnaissance Results in Brazil - Junior Mining Network",
+   "link": "https://news.google.com/rss/articles/CBMipAJBVV95cUxQVXJfSjFUY0MtdzlndFNTUWU0YzQyYzZZZlVveTNoZHFYSTRXRm82RHNYUkFoNEItMkg5WjQxRGEwRjcwbDNzMC1tNEVMOXpiNnRpUS1VTUx5eTl6NktTMklXUzI4MWFVZ1FuYkhVcFdGcnhtbkpNZmtBcjAxWnlBYVZmMTh3b1Jial9NczZkQ2R5eVRvRmdVMk5OQ213ak1KNjBxZTJCOFlYVFdFWHBNalMzenpZb1FVeXprVkZDOW5meUhZX1ZKckVnWlZtUFJxRzE4ODlmZ3A0U1VwRHJrUks5V0pGTGdrR1VCTHZRRzdtY2VWd005UGJQcHBvR09BaUNWT0dEbmpwSlpDMWctcW80ZHo1QnB1ZWpSbVY4TmJQejUt?oc=5",
+   "published_at": "2026-12-08T13:06:55+00:00",
+   "first_seen": "2026-12-13T18:39:17.579570+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
    "brasil": 1
   },
   {
@@ -10888,6 +11090,20 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1d9a62a9834d8bb0506c767832a1a1&url=https%3a%2f%2flatinfinance.com%2fdaily-brief%2f2026%2f12%2f02%2faclara-poaches-csn-mineracao-ceo%2f&c=3887183925162055979&mkt=en-us",
    "published_at": "2026-12-02T15:18:00+00:00",
    "first_seen": "2026-12-12T19:02:58.773948+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Aclara poaches CSN Mineração CEO",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1ee652333b4c4683250ed6eb0ceeea&url=https%3a%2f%2flatinfinance.com%2fdaily-brief%2f2026%2f12%2f02%2faclara-poaches-csn-mineracao-ceo%2f&c=3887183925162055979&mkt=en-us",
+   "published_at": "2026-12-02T15:18:00+00:00",
+   "first_seen": "2026-12-13T18:39:14.835871+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,

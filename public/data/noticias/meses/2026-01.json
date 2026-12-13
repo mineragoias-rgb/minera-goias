@@ -1,6 +1,6 @@
 {
  "mes": "2026-01",
- "materias": 29,
+ "materias": 30,
  "itens": [
   {
    "title": "China’s rare-earth chokehold terrifies the West, but Brazil benefits - The Economist",
@@ -30,6 +30,22 @@
    "escopo": "nacional",
    "tema": "mineracao",
    "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Grupo Mexico targets US expansion on copper boom - Mining.com",
+   "link": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPb0l2ZUNzdDlyMWJvZU5qQS15eEg1WWtob2Z0cUNyZVY1aUJWeEdVaVgwMDZPYVVVcTJUSllqTHR1NVg1TENWNUxiZ3V6VzNhdVhURG9lZkJGcWtsMC1rTTBNMTdrMDBsYmxtWE9veVg2b19zOElMMlNjYUFlMG1wekJR?oc=5",
+   "published_at": "2026-01-28T08:00:00+00:00",
+   "first_seen": "2026-12-13T18:39:18.004551+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Brazil mining (Reuters)",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
    "brasil": 1
   },
   {
