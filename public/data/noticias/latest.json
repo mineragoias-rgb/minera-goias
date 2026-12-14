@@ -23,9 +23,105 @@
   "itumbiara": "Itumbiara",
   "quirinopolis": "Quirinópolis"
  },
- "atualizado_em": "2026-12-13T18:39:19.472683+00:00",
+ "atualizado_em": "2026-12-14T20:14:37.896901+00:00",
  "ultima_execucao": "partial",
  "itens": [
+  {
+   "title": "De ações globais a ouro: ETFs superam 1 milhão de investidores na B3",
+   "link": "https://www.infomoney.com.br/onde-investir/etfs-1-milhao-investidores-b3/",
+   "published_at": "2026-12-14T19:15:00+00:00",
+   "first_seen": "2026-12-14T20:12:30.453697+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "InfoMoney",
+   "escopo": "nacional",
+   "tema": "geral",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "BNDES financia modernização de mina de potássio em Sergipe",
+   "link": "https://www.poder360.com.br/poder-brasil/bndes-financia-modernizacao-de-mina-de-potassio-em-sergipe/",
+   "published_at": "2026-12-14T18:51:54+00:00",
+   "first_seen": "2026-12-14T20:12:30.568018+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Poder360",
+   "escopo": "nacional",
+   "tema": "geral",
+   "substancias": [
+    "potassio"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Rio Tinto planeja investir US$ 4 bilhões em cobre após levantar US$ 12 bilhões em capital",
+   "link": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/negocios/2026/12/rio-tinto-planeja-investir-us-4-bilhoes-em-cobre-apos-levantar-us-12-bilhoes-em-capital.shtml",
+   "published_at": "2026-12-14T14:08:00+00:00",
+   "first_seen": "2026-12-14T20:12:27.804543+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Folha · Mercado",
+   "escopo": "nacional",
+   "tema": "geral",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Perto da Chapada dos Veadeiros e previsão de 2 mil postos de trabalho: veja projeto de mineradora que prevê investir R$ 4,17 bilhões em terras raras",
+   "link": "https://g1.globo.com/go/goias/noticia/2026/12/14/perto-da-chapada-dos-veadeiros-e-previsao-de-2-mil-postos-de-trabalho-veja-projeto-de-mineradora-que-preve-investir-r-417-bilhoes-em-terras-raras.ghtml",
+   "published_at": "2026-12-14T13:28:48+00:00",
+   "first_seen": "2026-12-14T20:11:24.695329+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "G1 Goiás",
+   "escopo": "regional",
+   "tema": "geral",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Escassez de terras raras aumenta importância de encontro entre Xi e Trump",
+   "link": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://c-level.folha.uol.com.br/economia-sustentavel/2026/12/escassez-de-terras-raras-aumenta-importancia-de-encontro-entre-xi-e-trump.shtml",
+   "published_at": "2026-12-14T13:26:00+00:00",
+   "first_seen": "2026-12-14T20:12:27.809552+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Folha · Mercado",
+   "escopo": "nacional",
+   "tema": "geral",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Após acidente com seis mortos, mina de cobre no Chile produz 40 mil toneladas a menos e mantém expansão subterrânea suspensa",
+   "link": "https://mineracaobrasil.com/apos-acidente-com-seis-mortos-mina-de-cobre-no-chile-produz-40-mil-toneladas-a-menos-e-mantem-expansao-subterranea-suspensa-fcmo87/?utm_source=rss&utm_medium=rss&utm_campaign=apos-acidente-com-seis-mortos-mina-de-cobre-no-chile-produz-40-mil-toneladas-a-menos-e-mantem-expansao-subterranea-suspensa-fcmo87",
+   "published_at": "2026-12-14T09:27:17+00:00",
+   "first_seen": "2026-12-14T20:11:22.992092+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mineração Brasil",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 1
+  },
   {
    "title": "MT já extrai cobre e tem 55 alvarás para pesquisar terras raras - JBNEWS",
    "link": "https://news.google.com/rss/articles/CBMijwFBVV95cUxOV1JpXzA2ZkpSanRlZVE5MHdMYno5TzJleGdPZzU1enBDTFBsVVdkdWFILXhBb2VyWEZQdWg3WXZYQlJFYzdVOHFXZGNyZThSN3dUX3ZXQ0VyN0FPeXNMSkVrRGM5eU5oemVkZENJSlpFSTJkVzQ2QkJjMVI2amFsdXFSdTNHWE52WllxZHQ0dw?oc=5",
@@ -2700,140 +2796,50 @@
     "terras_raras"
    ],
    "brasil": 1
-  },
-  {
-   "title": "Globo de Ouro 2027 tem maioria de produções internacionais entre indicados a Melhor Filme – Drama",
-   "link": "https://www.dm.com.br/entretenimento/globo-de-ouro-2027-tem-maioria-de-producoes-internacionais-entre-indicados-a-melhor-filme-drama/",
-   "published_at": "2026-12-08T12:53:43+00:00",
-   "first_seen": "2026-12-08T14:59:43.509521+00:00",
-   "regional": 0,
-   "regiao_termo": null,
-   "setorial": 1,
-   "fonte": "Diário da Manhã",
-   "escopo": "regional",
-   "tema": "geral",
-   "substancias": [
-    "ouro"
-   ],
-   "brasil": 1
-  },
-  {
-   "title": "Venezuela e Reino Unido discutem ouro retido em Londres",
-   "link": "https://redir.folha.com.br/redir/online/mercado/rss091/*https://www1.folha.uol.com.br/mercado/2026/12/venezuela-e-reino-unido-discutem-ouro-retido-em-londres.shtml",
-   "published_at": "2026-12-08T12:23:00+00:00",
-   "first_seen": "2026-12-08T14:59:50.530525+00:00",
-   "regional": 0,
-   "regiao_termo": null,
-   "setorial": 1,
-   "fonte": "Folha · Mercado",
-   "escopo": "nacional",
-   "tema": "geral",
-   "substancias": [
-    "ouro"
-   ],
-   "brasil": 1
-  },
-  {
-   "title": "Mineração responde por 67,4% das exportações do Pará no 3T26",
-   "link": "https://revistamineracao.com.br/2026/12/08/mineracao-responde-por-674-das-exportacoes-do-para-no-3t26/",
-   "published_at": "2026-12-08T11:25:14+00:00",
-   "first_seen": "2026-12-08T14:59:29.386733+00:00",
-   "regional": 0,
-   "regiao_termo": null,
-   "setorial": 1,
-   "fonte": "Revista Mineração",
-   "escopo": "setorial",
-   "tema": "mineracao",
-   "substancias": [],
-   "brasil": 1
-  },
-  {
-   "title": "O petróleo é nosso. E as terras raras? - Jornal do Campus",
-   "link": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNYUtnN3lZOUNFOW9NUGhnNTI5R3AzTTY2RjQxcklVRDMyc3hVYmd1X3JobmhpRXU0T2E1RXFtVkFuMVpUbmliV1lyeG5OeDdYZTFrNjZ3QU4xMTFhdDI0YjcwN3g2Q1dyLXIzQzUtVzJMUFdCLThIVG1pcHN2dGRlUmRpWXBFZ2tnSHRJbUJn?oc=5",
-   "published_at": "2026-12-08T11:00:00+00:00",
-   "first_seen": "2026-12-08T15:00:06.014080+00:00",
-   "regional": 0,
-   "regiao_termo": null,
-   "setorial": 1,
-   "fonte": "Busca · terras raras",
-   "escopo": "nacional",
-   "tema": "mineracao",
-   "substancias": [
-    "terras_raras"
-   ],
-   "brasil": 1
-  },
-  {
-   "title": "A lista de minerais críticos saiu sem o denominador - agência eixos",
-   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxNR3ZxNDVtRzNpVDNIVXl1U3F5LUhmUHZua05PSGNyVjV3RDU1SnNqVWxsX0g5bllfRkVJSE1sU3JkYndBbEM4ek15dHJ0MlZrR1V5YXVLTFQyam40NlhodDNSeTVCZ25NdVA3bHFoUHhrMmNRMnJvNG5DcmktODdMZE0yNmdOeTlFT2c?oc=5",
-   "published_at": "2026-12-08T09:00:00+00:00",
-   "first_seen": "2026-12-08T15:00:06.018378+00:00",
-   "regional": 0,
-   "regiao_termo": null,
-   "setorial": 1,
-   "fonte": "Busca · terras raras",
-   "escopo": "nacional",
-   "tema": "mineracao",
-   "substancias": [],
-   "brasil": 1
-  },
-  {
-   "title": "Preços dos minerais críticos foram 17% mais altos em anos de restrições à exportação, mostra OCDE - Money Times",
-   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxOVkdoYzhyQVVIbnNadjluenpFT3BvbEkweURvTVVMYl85V2FRVkt3SXVMZEZreWpBbHBZOU95VG4zcU1wZVJNaTZEcmlYUVNiSVFrYlByQXphZldrblR3Y0lKdFpTRW9rQWNUd0JkVlhkUnh4a1ZmRTNyUlhkOEh5aVAzWGlWZkdxZlJ4aDZaTHdFU3J5MHFsTDVxcG5US1I0M1VENFNLUjFrbkVITXh2RGdFTkhtRlVLMWhKU2JUak9ZSVl0NEJ4R0ZoYw?oc=5",
-   "published_at": "2026-12-08T08:26:00+00:00",
-   "first_seen": "2026-12-08T15:00:06.020778+00:00",
-   "regional": 0,
-   "regiao_termo": null,
-   "setorial": 1,
-   "fonte": "Busca · terras raras",
-   "escopo": "nacional",
-   "tema": "mineracao",
-   "substancias": [],
-   "brasil": 1
   }
  ],
  "tendencias": [],
- "total": 7366,
- "regionais": 773,
- "setoriais": 7366,
- "regionais_setoriais": 773,
- "fontes_vivas": 57,
+ "total": 7423,
+ "regionais": 776,
+ "setoriais": 7423,
+ "regionais_setoriais": 776,
+ "fontes_vivas": 41,
  "fontes": 63,
  "substancias": {
-  "terras_raras": 2632,
-  "ouro": 1460,
-  "cobre": 732,
-  "litio": 488,
-  "niquel": 136,
-  "uranio": 129,
+  "terras_raras": 2639,
+  "ouro": 1481,
+  "cobre": 743,
+  "litio": 490,
+  "niquel": 139,
+  "uranio": 130,
   "ferro": 119,
+  "fosfato": 40,
   "niobio": 40,
-  "fosfato": 39,
   "argila": 21,
+  "zinco": 19,
   "titanio": 17,
-  "zinco": 17,
-  "potassio": 13,
+  "potassio": 14,
   "grafita": 11,
   "diamante": 7,
   "bauxita": 5,
   "manganes": 4,
   "areia": 4,
-  "brita": 3,
   "amianto": 3,
   "calcario": 3,
+  "brita": 3,
   "estanho": 2,
-  "gemas": 1,
-  "energia_eletrica": 1
+  "energia_eletrica": 1,
+  "gemas": 1
  },
  "meses": [
   {
    "mes": "2026-12",
-   "materias": 861,
-   "novas": 14,
-   "brasileiras": 451,
-   "regionais": 41,
-   "setoriais": 861,
-   "regionais_setoriais": 41
+   "materias": 915,
+   "novas": 54,
+   "brasileiras": 458,
+   "regionais": 42,
+   "setoriais": 915,
+   "regionais_setoriais": 42
   },
   {
    "mes": "2026-11",
@@ -2874,7 +2880,7 @@
   {
    "mes": "2026-07",
    "materias": 116,
-   "novas": 1,
+   "novas": 0,
    "brasileiras": 114,
    "regionais": 16,
    "setoriais": 116,
@@ -2891,20 +2897,20 @@
   },
   {
    "mes": "2026-05",
-   "materias": 230,
+   "materias": 232,
    "novas": 2,
-   "brasileiras": 230,
-   "regionais": 141,
-   "setoriais": 230,
-   "regionais_setoriais": 141
+   "brasileiras": 232,
+   "regionais": 143,
+   "setoriais": 232,
+   "regionais_setoriais": 143
   },
   {
    "mes": "2026-04",
-   "materias": 179,
+   "materias": 180,
    "novas": 1,
-   "brasileiras": 179,
+   "brasileiras": 180,
    "regionais": 54,
-   "setoriais": 179,
+   "setoriais": 180,
    "regionais_setoriais": 54
   },
   {
@@ -2928,7 +2934,7 @@
   {
    "mes": "2026-01",
    "materias": 30,
-   "novas": 1,
+   "novas": 0,
    "brasileiras": 30,
    "regionais": 1,
    "setoriais": 30,
@@ -2944,18 +2950,18 @@
    "regionais_setoriais": 219
   }
  ],
- "descartadas": 28890,
- "descartadas_antigas": 656,
- "brasileiras": 4494,
+ "descartadas": 29181,
+ "descartadas_antigas": 661,
+ "brasileiras": 4504,
  "veiculos": 57,
  "substancias_por_escopo": {
   "goias": {
-   "materias": 773,
-   "com_substancia": 541,
+   "materias": 776,
+   "com_substancia": 542,
    "substancias": {
     "terras_raras": {
-     "materias": 331,
-     "unicas": 196
+     "materias": 332,
+     "unicas": 197
     },
     "ouro": {
      "materias": 197,
@@ -2988,16 +2994,16 @@
    }
   },
   "brasil": {
-   "materias": 4494,
-   "com_substancia": 3273,
+   "materias": 4504,
+   "com_substancia": 3280,
    "substancias": {
     "terras_raras": {
-     "materias": 2477,
-     "unicas": 2049
+     "materias": 2480,
+     "unicas": 2051
     },
     "ouro": {
-     "materias": 349,
-     "unicas": 171
+     "materias": 350,
+     "unicas": 172
     },
     "litio": {
      "materias": 310,
@@ -3008,8 +3014,8 @@
      "unicas": 80
     },
     "cobre": {
-     "materias": 69,
-     "unicas": 67
+     "materias": 71,
+     "unicas": 69
     },
     "niquel": {
      "materias": 58,
@@ -3036,8 +3042,8 @@
      "unicas": 15
     },
     "potassio": {
-     "materias": 7,
-     "unicas": 6
+     "materias": 8,
+     "unicas": 7
     },
     "grafita": {
      "materias": 5,
@@ -3086,32 +3092,32 @@
    }
   },
   "tudo": {
-   "materias": 7366,
-   "com_substancia": 5486,
+   "materias": 7423,
+   "com_substancia": 5530,
    "substancias": {
     "terras_raras": {
-     "materias": 2632,
-     "unicas": 2188
+     "materias": 2639,
+     "unicas": 2194
     },
     "ouro": {
-     "materias": 1460,
-     "unicas": 1194
+     "materias": 1481,
+     "unicas": 1213
     },
     "cobre": {
-     "materias": 732,
-     "unicas": 676
+     "materias": 743,
+     "unicas": 687
     },
     "litio": {
-     "materias": 488,
-     "unicas": 443
+     "materias": 490,
+     "unicas": 445
     },
     "niquel": {
-     "materias": 136,
-     "unicas": 122
+     "materias": 139,
+     "unicas": 124
     },
     "uranio": {
-     "materias": 129,
-     "unicas": 117
+     "materias": 130,
+     "unicas": 118
     },
     "ferro": {
      "materias": 119,
@@ -3122,24 +3128,24 @@
      "unicas": 39
     },
     "fosfato": {
-     "materias": 39,
-     "unicas": 39
+     "materias": 40,
+     "unicas": 40
     },
     "argila": {
      "materias": 21,
      "unicas": 17
     },
+    "zinco": {
+     "materias": 19,
+     "unicas": 18
+    },
     "titanio": {
      "materias": 17,
      "unicas": 15
     },
-    "zinco": {
-     "materias": 17,
-     "unicas": 16
-    },
     "potassio": {
-     "materias": 13,
-     "unicas": 11
+     "materias": 14,
+     "unicas": 12
     },
     "grafita": {
      "materias": 11,
