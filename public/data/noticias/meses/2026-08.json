@@ -1,6 +1,6 @@
 {
  "mes": "2026-08",
- "materias": 343,
+ "materias": 345,
  "itens": [
   {
    "title": "Lithium miners post big profits as battery storage demand surges",
@@ -65,6 +65,22 @@
     "terras_raras"
    ],
    "brasil": 0
+  },
+  {
+   "title": "Acionistas da USA Rare Earth aprovam aumento de capital para comprar Serra Verde, por R$ 14,5 bi",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b21d3a48a5c49f88fb8eae67d7d6e3e&url=https%3a%2f%2foglobo.globo.com%2feconomia%2fnegocios%2fnoticia%2f2026%2f08%2f31%2facionistas-da-usa-rare-earth-aprovam-aumento-de-capital-para-comprar-serra-verde-por-r-145-bi.ghtml&c=17851159918846757079&mkt=en-us",
+   "published_at": "2026-08-31T08:13:00+00:00",
+   "first_seen": "2026-12-15T23:56:21.153933+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
   },
   {
    "title": "Acionistas da USA Rare Earth aprovam capital para comprar Serra Verde por R$ 14,5 bilhões - InvestNews",
@@ -5096,6 +5112,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b1c5a0473194eab93a62d8a222a5c77&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f08%2f05%2flei-de-exploracao-de-terras-raras-em-goias-e-aprovada-em-definitivo-pela-alego-veja-regras.ghtml&c=1076418398509838897&mkt=en-us",
    "published_at": "2026-08-05T03:20:00+00:00",
    "first_seen": "2026-12-11T20:16:04.926908+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Lei de exploração de terras raras em Goiás é aprovada em definitivo pela Alego; veja regras",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b21d3a48a5c49f88fb8eae67d7d6e3e&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f08%2f05%2flei-de-exploracao-de-terras-raras-em-goias-e-aprovada-em-definitivo-pela-alego-veja-regras.ghtml&c=1076418398509838897&mkt=en-us",
+   "published_at": "2026-08-05T03:20:00+00:00",
+   "first_seen": "2026-12-15T23:56:21.140367+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
