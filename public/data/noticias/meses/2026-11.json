@@ -1,6 +1,6 @@
 {
  "mes": "2026-11",
- "materias": 2094,
+ "materias": 2096,
  "itens": [
   {
    "title": "From moving rocks to moving ions: Axel REE’s bid to reshape rare earths mining in Brazil - Proactive financial news",
@@ -722,6 +722,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b21d3a48a5c49f88fb8eae67d7d6e3e&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f11%2f30%2fterras-raras-stf-rejeita-acao-contra-a-venda-de-mineradora-de-goias-a-empresa-dos-estados-unidos.ghtml&c=16277239194215121457&mkt=en-us",
    "published_at": "2026-11-30T13:56:00+00:00",
    "first_seen": "2026-12-15T23:56:21.142674+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Terras raras: STF mantém venda de mineradora de Goiás a empresa dos Estados Unidos",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23bc25506e4789832db0457e567a15&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f11%2f30%2fterras-raras-stf-rejeita-acao-contra-a-venda-de-mineradora-de-goias-a-empresa-dos-estados-unidos.ghtml&c=16277239194215121457&mkt=en-us",
+   "published_at": "2026-11-30T13:56:00+00:00",
+   "first_seen": "2026-12-17T10:40:37.876665+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
@@ -16636,6 +16652,20 @@
    "substancias": [
     "litio"
    ],
+   "brasil": 1
+  },
+  {
+   "title": "HOMENAGEM | Maria José Salum, a engenheira que abriu caminhos na mineração brasileira - Brasil Mineral",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxOSDliRHVidmdfeFJZaHVLX1dLckRyMnFISklYd0NqeGNrcnFWb01tN0FUbzRmRXRFbHpmTWVBMFluU243STV3TkcxSUU4Zmp2NDQ2amk2S1VmZ2dxejNvWE5iWVdmbEdvZFdmcnAtb3pNLXN0akxSNFpBbkVRYlpXckV1ZU5FRVVYRG9BaW9lc1RabXBPM3I1dloyUU41SzRKSFkycWFadDFOZUJ4LWJV?oc=5",
+   "published_at": "2026-11-16T08:00:00+00:00",
+   "first_seen": "2026-12-17T10:40:39.078755+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
    "brasil": 1
   },
   {
