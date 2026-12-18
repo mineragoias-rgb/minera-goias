@@ -1,6 +1,6 @@
 {
  "mes": "2026-09",
- "materias": 1227,
+ "materias": 1230,
  "itens": [
   {
    "title": "Copper system larger than previously thought a welcome surprise for AZ9",
@@ -389,6 +389,22 @@
     "cobre"
    ],
    "brasil": 0
+  },
+  {
+   "title": "Factsheet – Lítio - Observatório da Mineração",
+   "link": "https://news.google.com/rss/articles/CBMiZkFVX3lxTE1OR3FiZzhUZkJZSU9aeFVwM0YzekowektXMG5PMGQycG9EVTVrZnJZX1ZiZlBJVEpfdzVuOWxnbWtTWDhIdE1tcldyeGJHVmtrZVRFX3Q4RVRianVENnNHSlFnVnI3QQ?oc=5",
+   "published_at": "2026-09-30T18:38:14+00:00",
+   "first_seen": "2026-12-18T10:09:04.211720+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 1
   },
   {
    "title": "Governo prepara decreto para definir triagem de negócios com minerais críticos",
@@ -2427,6 +2443,20 @@
    "substancias": [
     "terras_raras"
    ],
+   "brasil": 1
+  },
+  {
+   "title": "Observatório dos Municípios Afetados pela Atividade de Mineração — Agência Nacional de Mineração - www.gov.br",
+   "link": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxON1BwcWdlN0tramdGOU9UWVVGRHpnektHNHMydlZ2QzE4MlJnU0V6TkpjRTlxRmNsS2JTQWttSTlFTkpOdlJ3VHA1b2s2Mzc3TkRqUEJERGRpOHcxZXJjVG9KWkxGaW52MDRUNEEzMC01WVF3bkkzX0VjMHlJZUluRTV0VzlnTU12WHZqQnlMaDNCX3pFYjh1Qmh4WktQUy0ya0dVdm1HbDBGSVpWWFNVd2ZISlFRMWp3cHF1TmRRaTl1bzVmZXhsTTJ6VFF3c3BlSXpQOGp3eGdHQUI5NVVuOXdja0gtS2Iyd3pEVw?oc=5",
+   "published_at": "2026-09-29T04:44:25+00:00",
+   "first_seen": "2026-12-18T10:09:05.422313+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · ANM (site oficial)",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [],
    "brasil": 1
   },
   {
@@ -13276,6 +13306,20 @@
    "substancias": [
     "litio"
    ],
+   "brasil": 1
+  },
+  {
+   "title": "Política de minerais críticos prevê rastreabilidade e agregação de valor - Agência Gov",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxNQVZleEt1WXU3dTBoVjRTS0ZIYl83ZXdnMEpRek13YmtSY3RESm5ZZnRVUG1pYlEta1hURmpjOTRjYnhmNVlCdWNEMU03SlNRVGZ1TW5uOEtCeXREVy0yQ2R6UjY5SUk0V0JqUFNTanJ4bkRnT2hKWWxST1ZHMnVXdDF2ZHRuZE5RRm5kVldfNTk0TXM1bjg2cnBRRzdHbVBOUFY1TDFDMlFGTFIzQ0Y5S1JNSmc4RWJ4dUE?oc=5",
+   "published_at": "2026-09-17T07:00:00+00:00",
+   "first_seen": "2026-12-18T10:09:04.989623+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · ANM, lavra e outorga",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
    "brasil": 1
   },
   {

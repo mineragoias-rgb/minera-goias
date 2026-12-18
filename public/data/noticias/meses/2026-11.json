@@ -1,6 +1,6 @@
 {
  "mes": "2026-11",
- "materias": 2096,
+ "materias": 2098,
  "itens": [
   {
    "title": "From moving rocks to moving ions: Axel REE’s bid to reshape rare earths mining in Brazil - Proactive financial news",
@@ -738,6 +738,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b23bc25506e4789832db0457e567a15&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f11%2f30%2fterras-raras-stf-rejeita-acao-contra-a-venda-de-mineradora-de-goias-a-empresa-dos-estados-unidos.ghtml&c=16277239194215121457&mkt=en-us",
    "published_at": "2026-11-30T13:56:00+00:00",
    "first_seen": "2026-12-17T10:40:37.876665+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Terras raras: STF mantém venda de mineradora de Goiás a empresa dos Estados Unidos",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b25063f54fc475a9dfc98c0e2fe2bf9&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f11%2f30%2fterras-raras-stf-rejeita-acao-contra-a-venda-de-mineradora-de-goias-a-empresa-dos-estados-unidos.ghtml&c=16277239194215121457&mkt=en-us",
+   "published_at": "2026-11-30T13:56:00+00:00",
+   "first_seen": "2026-12-18T10:09:03.192115+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
@@ -15439,6 +15455,20 @@
    "substancias": [
     "niquel"
    ],
+   "brasil": 1
+  },
+  {
+   "title": "STJ nega créditos de PIS/Cofins sobre CFEM paga por fabricante - Migalhas",
+   "link": "https://news.google.com/rss/articles/CBMiqAFBVV95cUxOUmJIb2VoQkttNmRrRnpBYk9tZGhudEhkVk9Hd3FyRmFBRmE1UFZNYktPUFNYQnNnNjFTbHZtME1WdmM5RGhxckVUWEJLclhhTFJ5MF9XQUxrZ2lodTA3TWg5VjdOVC1TNzQ3aUFIcjZKZ2I1VWZqQVVYVjJzTld6M0RpeS1MME5lU0RKclppOVpleXNrSUNGcHBuQVoyS3lGSkpvMnYxOEY?oc=5",
+   "published_at": "2026-11-17T08:00:00+00:00",
+   "first_seen": "2026-12-18T10:09:04.648328+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · CFEM",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
    "brasil": 1
   },
   {
