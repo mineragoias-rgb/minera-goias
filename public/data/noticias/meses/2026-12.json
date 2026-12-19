@@ -1,7 +1,355 @@
 {
  "mes": "2026-12",
- "materias": 1281,
+ "materias": 1305,
  "itens": [
+  {
+   "title": "Ouro vira ponto cego do sistema dos EUA para rastrear dinheiro do terrorismo",
+   "link": "https://www.infomoney.com.br/business/global/barras-de-ouro-sao-o-ponto-cego-do-sistema-de-vigilancia-financeira-global/",
+   "published_at": "2026-12-19T08:00:00+00:00",
+   "first_seen": "2026-12-19T09:46:08.926983+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "InfoMoney",
+   "escopo": "nacional",
+   "tema": "geral",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Previsão do tempo hoje para Ouro Verde de Goiás (GO): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+   "link": "https://g1.globo.com/go/goias/previsao-do-tempo/noticia/2026/12/19/previsao-do-tempo-hoje-para-ouro-verde-de-goias-go-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+   "published_at": "2026-12-19T05:33:14+00:00",
+   "first_seen": "2026-12-19T09:45:54.308169+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "G1 Goiás",
+   "escopo": "regional",
+   "tema": "geral",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Exposição a cianeto em mineradora mobiliza autoridades e interrompe atendimentos em hospital de Mara Rosa",
+   "link": "https://www.jornalopcao.com.br/ultimas-noticias/exposicao-a-cianeto-em-mineradora-mobiliza-autoridades-e-interrompe-atendimentos-em-hospital-de-mara-rosa-906496/",
+   "published_at": "2026-12-18T22:42:03+00:00",
+   "first_seen": "2026-12-19T09:45:54.480349+00:00",
+   "regional": 1,
+   "regiao_termo": "mara rosa",
+   "setorial": 1,
+   "fonte": "Jornal Opção",
+   "escopo": "regional",
+   "tema": "geral",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "US Department of Energy awards UTEP $2.5 million grant to fund master’s in mining",
+   "link": "https://www.mining.com/us-department-of-energy-awards-utep-2-5-million-grant-to-fund-masters-in-mining/",
+   "published_at": "2026-12-18T22:18:35+00:00",
+   "first_seen": "2026-12-19T09:46:09.367421+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "Abu Dhabi royal’s firm eyes ‘untapped potential’ in Venezuela gold mines",
+   "link": "https://www.mining.com/web/abu-dhabi-royals-firm-eyes-untapped-potential-in-venezuela-gold-mines/",
+   "published_at": "2026-12-18T21:28:22+00:00",
+   "first_seen": "2026-12-19T09:46:13.701928+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · ouro",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Sprott, Yellow Cake eye $10B uranium fund tie-up",
+   "link": "https://www.northernminer.com/news/sprott-yellow-cake-eye-10b-uranium-fund/1003903693/",
+   "published_at": "2026-12-18T20:30:35+00:00",
+   "first_seen": "2026-12-19T09:46:10.001377+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "uranio"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "I-80 Gold’s Cove capital cost more than doubles",
+   "link": "https://www.northernminer.com/news/i-80-golds-cove-capital-cost-more-than-doubles/1003903673/",
+   "published_at": "2026-12-18T20:25:39+00:00",
+   "first_seen": "2026-12-19T09:46:10.003505+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Paramount wins Oregon gold permits in state first",
+   "link": "https://www.mining.com/paramount-wins-oregon-gold-permits-in-state-first/",
+   "published_at": "2026-12-18T20:22:00+00:00",
+   "first_seen": "2026-12-19T09:46:09.369362+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Copper Fox puts $913M value on Arizona project",
+   "link": "https://www.northernminer.com/news/copper-fox-puts-913m-value-on-arizona-project/1003903681/",
+   "published_at": "2026-12-18T20:15:04+00:00",
+   "first_seen": "2026-12-19T09:46:10.008067+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "cobre"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Wheaton’s Gold X2 deal opens door to $500M stream",
+   "link": "https://www.northernminer.com/news/wheatons-gold-x2-deal-opens-door-to-500m-stream/1003903678/",
+   "published_at": "2026-12-18T20:10:23+00:00",
+   "first_seen": "2026-12-19T09:46:10.010178+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "I-80 Gold’s Cove capital cost more than doubles",
+   "link": "https://www.mining.com/i-80-golds-cove-capital-cost-more-than-doubles/",
+   "published_at": "2026-12-18T17:47:00+00:00",
+   "first_seen": "2026-12-19T09:46:09.372828+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Sprott, Yellow Cake eye $10 billion uranium fund",
+   "link": "https://www.mining.com/sprott-yellow-cake-eye-10-billion-uranium-fund/",
+   "published_at": "2026-12-18T17:44:05+00:00",
+   "first_seen": "2026-12-19T09:46:09.374547+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "uranio"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Alberta proposes two-year lithium royalty holiday",
+   "link": "https://www.mining.com/alberta-proposes-two-year-lithium-royalty-holiday/",
+   "published_at": "2026-12-18T17:33:14+00:00",
+   "first_seen": "2026-12-19T09:46:09.376092+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Wheaton’s Gold X2 deal opens door to $500 million stream",
+   "link": "https://www.mining.com/wheatons-gold-x2-deal-opens-door-to-500-million-stream/",
+   "published_at": "2026-12-18T17:10:00+00:00",
+   "first_seen": "2026-12-19T09:46:09.377671+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Gold price set for second weekly fall as hawkish Fed keeps investors wary",
+   "link": "https://www.mining.com/web/gold-price-set-for-second-weekly-fall-as-hawkish-fed-keeps-investors-wary/",
+   "published_at": "2026-12-18T16:40:25+00:00",
+   "first_seen": "2026-12-19T09:46:13.704179+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · ouro",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Asia gold demand muted as price volatility, seasonal lull weigh on buying",
+   "link": "https://www.mining.com/web/asia-gold-demand-muted-as-price-volatility-seasonal-lull-weigh-on-buying/",
+   "published_at": "2026-12-18T16:03:14+00:00",
+   "first_seen": "2026-12-19T09:46:13.705937+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com · ouro",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Paramount wins Oregon gold permits in state first",
+   "link": "https://www.northernminer.com/news/paramount-wins-oregon-gold-permits-in-state-first/1003903689/",
+   "published_at": "2026-12-18T15:08:34+00:00",
+   "first_seen": "2026-12-19T09:46:10.014407+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Founders extends Suriname gold discoveries",
+   "link": "https://www.northernminer.com/news/founders-extends-suriname-gold-discoveries/1003903697/",
+   "published_at": "2026-12-18T14:00:08+00:00",
+   "first_seen": "2026-12-19T09:46:10.016531+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Alberta proposes two-year lithium royalty holiday",
+   "link": "https://www.northernminer.com/news/alberta-proposes-two-year-lithium-royalty-holiday/1003903687/",
+   "published_at": "2026-12-18T13:55:39+00:00",
+   "first_seen": "2026-12-19T09:46:10.018555+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Sponsored London Symposium video: Bold Ventures plans winter drilling at Traxxin gold project",
+   "link": "https://www.northernminer.com/stock-markets-investing/sponsored-london-symposium-video-bold-ventures-plans-winter-drilling-at-traxxin-gold-project/1003903707/",
+   "published_at": "2026-12-18T13:30:09+00:00",
+   "first_seen": "2026-12-19T09:46:10.020502+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Barry FitzGerald: Stocking crusade leads to Rumble for its gold … and tungsten",
+   "link": "https://stockhead.com.au/resources/barry-fitzgerald-stocking-crusade-leads-to-rumble-for-its-gold-and-tungsten/",
+   "published_at": "2026-12-18T10:30:42+00:00",
+   "first_seen": "2026-12-19T09:46:09.784550+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Stockhead",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "i-80 Gold study outlines maiden reserves at Cove project in US",
+   "link": "https://www.mining-technology.com/news/i-80-gold-maiden-reserves-cove-project-us/",
+   "published_at": "2026-12-18T09:41:48+00:00",
+   "first_seen": "2026-12-19T09:46:12.492784+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining Technology",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
   {
    "title": "TCE suspendeu projetos de terras raras após TJMG refutar competência da Corte - O Fator",
    "link": "https://news.google.com/rss/articles/CBMi7gFBVV95cUxQN1RCQ21pQ0M0THlHaHU0eUtJSk1IV0VDUzVOTnA3eGtoMnJYU3JzNnRmUXBLVVNySnpLM0lBd2xVbDNEQ1M1SHQ3MGFCeVBtMzlVek1pbWpiLUZzdEc3ZmU0Z1RCNUVtWjJPdGtRdGJLREhyck1OQlQtSlZXdVRmbkVCdGtYLWlFN0ZpY093d0l0d3FIa1hHZ0lNTHdWM2djczQ1OGV0dXRTQUFyUXlXczBMVFlrOWp5NkR0UjFWN282b21VMzhzdnhQY09lanlLTGJ1M0I4cllLSVZWNDVpSEh2aVNpOTZ5ckJMT0J3?oc=5",
@@ -17,6 +365,20 @@
     "terras_raras"
    ],
    "brasil": 1
+  },
+  {
+   "title": "Anglo American keeps Chile mine open as spill strains drinking-water supply",
+   "link": "https://www.mining.com/anglo-american-keeps-chile-mine-open-as-spill-strains-drinking-water-supply/",
+   "published_at": "2026-12-18T08:57:00+00:00",
+   "first_seen": "2026-12-19T09:46:09.382689+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining.com",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
   },
   {
    "title": "Gold heads for second weekly loss as Fed rate hike bets weigh on bullion",
@@ -924,6 +1286,22 @@
     "terras_raras"
    ],
    "brasil": 1
+  },
+  {
+   "title": "Gold X2 Mining signs royalty agreement with Wheaton Precious Metals",
+   "link": "https://resourceworld.com/gold-x2-mining-signs-royalty-agreement-with-wheaton-precious-metals/?utm_source=rss&utm_medium=rss&utm_campaign=gold-x2-mining-signs-royalty-agreement-with-wheaton-precious-metals",
+   "published_at": "2026-12-17T15:05:51+00:00",
+   "first_seen": "2026-12-19T09:46:12.392926+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Resource World",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
   },
   {
    "title": "Aquitaine Metals commences trading on the TSX Venture exchange and announces private placement with Kinross Gold",
