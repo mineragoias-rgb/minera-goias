@@ -1,7 +1,231 @@
 {
  "mes": "2026-12",
- "materias": 1305,
+ "materias": 1362,
  "itens": [
+  {
+   "title": "TERRAS RARAS: O VALOR ESTRATÉGICO DE UMA RIQUEZA - A Gazeta do Amapá",
+   "link": "https://news.google.com/rss/articles/CBMihAFBVV95cUxQV1oxSy1SQzcxTGNHaDVtVnFCenh3bjNBUnBYd2VqRi11M3ZGYmFocEdRTlZGNDQ0a0JWdGtmM1g4RG1Peko4WklwVkx5NHBOcDBaYUFGSDFkVWRKS1p2VWprd19kUGxmd25oc2hhSXZ4RHhWRERmdGRhTDlCdVNCQWU5dng?oc=5",
+   "published_at": "2026-12-20T07:20:20+00:00",
+   "first_seen": "2026-12-20T09:49:03.624771+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Previsão do tempo hoje para Ouro Verde de Goiás (GO): Sol com muitas nuvens; pancadas de chuva à tarde e à noite",
+   "link": "https://g1.globo.com/go/goias/previsao-do-tempo/noticia/2026/12/20/previsao-do-tempo-hoje-para-ouro-verde-de-goias-go-sol-com-muitas-nuvens-pancadas-de-chuva-a-tarde-e-a-noite.ghtml",
+   "published_at": "2026-12-20T05:33:13+00:00",
+   "first_seen": "2026-12-20T09:48:34.160013+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "G1 Goiás",
+   "escopo": "regional",
+   "tema": "geral",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Bahia concentra quase um terço dos alvarás de pesquisa de terras raras do Brasil - Brasil 61",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPb1d4dWJRWjctQnY3TkdTc1Y2R09aRjgxZDVFMWJ6UTNDamRpWnEtMzFfSWs5NGxjNW5QcjRobm5Zc3hRQjRfb0UzUXRSMUIwbmdWNWxxTTFWNzJXR2tkSVNidjVOc1djX0FwdlNJaVIxWDdHeE1sRGNHeUZVM003NEFzeVhMTW5jLXAyYXZQdHREa3NWcG1IRHJzMXRaY3JiMk01S0xoVmhBblRhUDZuZU5yRDTSAboBQVVfeXFMTVJoM0hzTHdoWXI3LTVUMGVIM19YYXRtQ3hkbE1Yd05XRkg1T1pCSmNCVzVPUVQ1WDFEZEZzUThlT1RrVmhOMmhSS2xHcW9FaGVfMENta0pCRUd2cjM5cVllUXJFVFJDR0k3ZkowakhjY29BZ3RieHdWY3ZnYm1CTGRQSVNSaEYzTU5vaVU0VUtVNTVpV0VhY001R2h3dnFxVThPMVVobmVsSC12ekJuOXZMZlA5dEV2VWpR?oc=5",
+   "published_at": "2026-12-20T05:00:00+00:00",
+   "first_seen": "2026-12-20T09:49:03.610553+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Vazamento de cianeto em mineradora de Goiás leva funcionários ao hospital - Jornal do Tocantins",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOUWRzazhLQ1hoN19DMEVIMFgyU04zd0I0YlZHbkRCaHFiMU5VdWdOb0ZWb045S2VsRWZDWFNYMmlsaUJrSXdoUVVSZ3JHZm9Mb1FqdHVVVWJvR2tlYktHbDVVSW1KNkdsMUlvZ0VXSF9EMDZuWnYwQ0dydEJQSVlLUFVzQ3pqZVIxYV8yd0txVXJhS0hsU1Rxbl9tcU9mMVBHMnBvTk1NTEJDd2toTGs3SG0zcTYxM1JTMWZFd2JHSWdfaUdnQ09n?oc=5",
+   "published_at": "2026-12-19T22:25:00+00:00",
+   "first_seen": "2026-12-20T09:49:00.370314+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Vazamento de cianeto mobiliza bombeiros em Goiás e coloca mineradora sob investigação - Cidades e Minerais",
+   "link": "https://news.google.com/rss/articles/CBMipAFBVV95cUxNMS1lTW91YzhsRGY0bHBrazVTLTFhZEZ2YXRxMEdzN0tpX3RTVk9uYzVTREtQWE9WblluYi01dlJXRnUwM19PSVB6ZW5CUnBlUzc1ZC16aWhoNC1UT0dzMm9YcGJYMEpvaFhFZkU0R01id1ZDWG94QW9KV2h5YjVHbFg1STNNZGNia3B3UTY2V2RpVmxmaDlILWllNW9HRUxzVmFHaw?oc=5",
+   "published_at": "2026-12-19T19:33:00+00:00",
+   "first_seen": "2026-12-20T09:49:00.372700+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "MPF cobra suspensão de licenças para mineração no entorno da Chapada dos Veadeiros - GYN Noticias",
+   "link": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxOazI1LWxvZHZ4aTRxMFBMandSdEZyM3l2UXIydTRSeXhKZ0VOWXQ1UFpJU2V0ZkNmVGxqd1g4b1RXWlJ1OFFweFVMblFIZFo0UWtEOEhqd040Q3lwSjB2OUZpajRRMG5mb1E2djZabTJMcHJmbGtOR3lVelVxZlJDNmpwRXpDRWhpcmNWdnlMMVZmc3d1UVhNSUdfa010aFAtTUtjX1FmdFlBMTN5V2d0QUotTHdDSjdOWFJBYUtmVTBxZw?oc=5",
+   "published_at": "2026-12-19T19:05:00+00:00",
+   "first_seen": "2026-12-20T09:49:00.377115+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Goiás investiga vazamento de cianeto em mina da Hochschild - Times Brasil | CNBC",
+   "link": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOUzJ0MzlCSUs4VkxEZXZ3R1dDYUpGbzNTVmJiQ2JhVE1XUldrOTY4Q3czRXg3azAzdFZVY1RRZnRGdV9EWVBlWnF3cVprQXVDcDZZc1lrTjFSMHk5b1RHQ1Fxc2NXTEJfSW1IUWRZbHA5ek5CTFMzWnd6NnNoYm9MMVRpMk5Yb0ZYRzExcVllMWVJV09ldktheA?oc=5",
+   "published_at": "2026-12-19T18:38:00+00:00",
+   "first_seen": "2026-12-20T09:49:00.375041+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Justiça libera retomada de projeto de terras raras suspenso em Minas - CartaCapital",
+   "link": "https://news.google.com/rss/articles/CBMirgFBVV95cUxQZk9aT0k3YzlZRTBWYkJfeXVTSTFleUFMUERKNWxaUUt4RE5xUU5ZSDNGRXg4c0VRdExlaUY0a1ZSUkRydDFFUW5GTmE0X0hnS1hMbzBYTzhGRUh6SUo3R3dCb21XUVZhZ3hWenIzSjVFTEIyU1k2UnVyck9XQnVWNlBuN1NmbkRPejRpeXFCR1F4YWZkaUJZd2hjZTU0Sk5CeEROdi1XYWNJNGd2b2c?oc=5",
+   "published_at": "2026-12-19T17:02:00+00:00",
+   "first_seen": "2026-12-20T09:49:03.601450+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Funcionários são hospitalizados após vazamento de cianeto em mineradora de Goiás - O Popular",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxOVXA0NHFycDB3MkhoSU9hdjJyTHk2TkdxUFBlc3c1Q0JmSnFWeGNBVkJ0elBFeFlQWWdJNmtXb3BGbUN6S1dfcl8tWWRKcTN0Zlc0MXpiNG9jWlNWQUg0ekd1NjdaZTVJa3NzLVJ5S2x3a0ZETE9tMURlTEl0SDhwOGRqV1d2bVBLRkcwSmFaRjQ1Nm13aXp5OTJ0Ykx6akNQaWJ1SUJiX1pzVnhpSXVqM2UwdjRkTUFaTS12WEprOA?oc=5",
+   "published_at": "2026-12-19T16:09:28+00:00",
+   "first_seen": "2026-12-20T09:49:00.379569+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Justiça libera projeto de terras-raras suspenso pelo TCE em Minas - Poder360",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxQUHNlYWhpRV9mQUU4M3RrZUMzUnpFd3psVmJ1YmpxTGFXQVRJclZDbkJIVHZDcm55Wk9fY2pWY28yenV4akFOTHhiTWRWa1hwSUV5aFlHYTJsRzk4THNoakQyaHZXSEZNRjcyM3RuNWdiaXdLT2xjTFhNVE1FX0xHRnVKZGFiVzZ3NzJBUko1RUpXX1JBUXJaSDJ0MVBsa29wb2Rhb0V6b1NTM254?oc=5",
+   "published_at": "2026-12-19T14:44:33+00:00",
+   "first_seen": "2026-12-20T09:49:03.598562+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Funcionários são expostos a cianeto após vazamento em mineradora em Goiás - GYN Noticias",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZUJteDRpNzVpa0cyb3BBbGtIWF9HZ0hYSVBsUllLUDNIY3ZHeDdaUE02SHgxMXQ1dHhlYzlycGx2UUdKTDNkX3gyS09Zd3hMczhVY0pBb0Y5Tm01bEdNMU5BUTkwR1RnTm1yN2x6cHdSZGNWRGgxcWhMRE5aZHU5WUFlTWpoN2NZYWg5UmRsRW1QQnIwNllMM2hTRDhyQnNCRnlqN2lzMDRibVEzMFZpYUNycGthdw?oc=5",
+   "published_at": "2026-12-19T14:31:00+00:00",
+   "first_seen": "2026-12-20T09:49:00.387063+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Vazamento de cianeto na mineradora Hochschild leva funcionários ao hospital e mobiliza investigação em Goiás - Tribuna do Planalto",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOWnVJVG5PQTl6TnV2cXU1cUNYcFpkUnY5eVYwMk0ydmVwdGpDazRuR2tQNUl5VnM2cURIWGZxMEZSc0NpSWM5SEMxTTJmb0hUaHRrMDNIX292eThZQ2txRGRWbEExTXBrUUdSYS1JWThiY3QxOS1TMUROX0s5TEZqc2lBX3hFaXBxWDZjck1wS2JDNmdBbEdTS3FBeXAtcGlxTE01MkF6NmllS2xjT1VtY2cwc3NFQUxQbUtLM3JzYlJjVlhZUWlQbGR5NzJiZXFaaDg3czY1LWJ4UQ?oc=5",
+   "published_at": "2026-12-19T13:57:00+00:00",
+   "first_seen": "2026-12-20T09:49:00.381814+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Inesc mapeia controle estrangeiro em jazidas de terras raras suspensas pelo TCE em Minas - Brasil Inovador",
+   "link": "https://news.google.com/rss/articles/CBMiuwFBVV95cUxQMWNKYVo0d0I2bzZFbXVtTmIyNVdOU3QybGFod1VGazRoc0dXVXFUb0ZNN19Fc1lXaTYwYWQ3ZmhxVlJQN2UwSGlDVEh1RXBtczA3YUdmWGNRNTB1N1JBOGt5blpfSUVNdnNBdnlfLUVvRTlCd19sSGVER1hzcWJRcWZZVENwYzlRVmNueXhSSnZyeUpEaUFaNjd4M2hHQXJPaEVHWW1xdmx4YTVjZHFBcGM0SVpYLUdFTEgw?oc=5",
+   "published_at": "2026-12-19T13:45:06+00:00",
+   "first_seen": "2026-12-20T09:49:03.639474+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Novas reservas de terras raras chinesas intensificam a corrida tecnológica com os EUA - Mídia NINJA",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxPRW1adXlQM1Zkem95b3BIUGlhMG0tU01BMVlIdzlWQWNfUloyR2JDZ3dxYzNKVzVjZHFCMW50X3FyckpoRW9Xc3YwYnUwcmZqbndnR1JQV3h6bW5WcHgxWWpBOEhZQm1pRU5icDFUcVNaN29FSXR6eVNKWGdMeWVrWDNuNFFOVlNjZktWWDhVM1NqWG9yRm9acmp4Zkt2Y0tJQWgyRDdfVGJxcmRRUnB6d18zSFJZYnl1?oc=5",
+   "published_at": "2026-12-19T13:35:22+00:00",
+   "first_seen": "2026-12-20T09:49:03.603628+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "MINERAÇÃO - Arrecadação da CFEM cai 25,4% em 2026 - Folha do Povo Itatiaiuçu",
+   "link": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQRy1FMVUxZnZUQzJDZWIxWnZZOHpvZVVNVXdsV05yWi1oWmstUDhENTFSSzVMYkRnV1k3N0ROYjEwdHc1SDhyNG91YUYtcm1Yb0VjTW5yOUVva0QybHl4ajA4VzdrYUVPV3ZzR05aRWtwOHFJRXhUTkVOZ0hzeFppQmNCSHppcVNm?oc=5",
+   "published_at": "2026-12-19T11:17:59+00:00",
+   "first_seen": "2026-12-20T09:49:04.564463+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · CFEM",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
   {
    "title": "Ouro vira ponto cego do sistema dos EUA para rastrear dinheiro do terrorismo",
    "link": "https://www.infomoney.com.br/business/global/barras-de-ouro-sao-o-ponto-cego-do-sistema-de-vigilancia-financeira-global/",
@@ -32,6 +256,20 @@
    "substancias": [
     "ouro"
    ],
+   "brasil": 1
+  },
+  {
+   "title": "Distribuição da CFEM chega a R$ 1 bilhão em dezembro e contempla 4.960 municípios - Brasil 61",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxQUExiRFdFeTVDd05kNW54WEwwamtVaHhaZG5QVmJIV2RnSnZyekFvNGlZN1FqSzNWQVhxczRrQVlmRDB5a0NIZ1QtV0JHSDFpZzNYc3RfUDA2LWs1QzdISl95ajNVelQ5SG11S2FTaVlQZ3ZPeXR0S3o3bHpnZ3p1bnVGb3FQTmwxSzgwU093dVVfX2RrdVJZOVFPVzBzcUg2b3J4ZUJNZXhlTEZocGdoMlBjS2otZ9IBuwFBVV95cUxOVlZvTEtPZ2xiM1NaZ3h0bFUtNl80b2xCa002WGo1WU1KREo4b2E3cjlTVmdLQjEtdU5EbEpkc0lrb1BuV3BFeHpzWk9MZXotRkFEOXZFanotNHdNMDd1al9zbFRLTHhhc3FWQjdMM3J2WWl3d1V6M250MktfUzV4NjRVdUtnWWxvSmltWEh0TVQzbXl6dmgxS2JwcnFfeDZ2Wkt1RklsNEg1NHFxQ09UV2Z3NVlDR1NRQlFJ?oc=5",
+   "published_at": "2026-12-19T04:00:00+00:00",
+   "first_seen": "2026-12-20T09:49:04.566738+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · CFEM",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
    "brasil": 1
   },
   {
@@ -77,6 +315,99 @@
     "ouro"
    ],
    "brasil": 0
+  },
+  {
+   "title": "Terras raras para quem? Seminário internacional em Minas Gerais debate o futuro da mineração no Brasil - Portal Revista Kdea 360",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxNdEIxRktLTXptLVoxbVdZMG5GdUpCRGZTdDVKazZrRFo2MGFSRXdzU2t5QkJtdXlTVUVkYmJJeTZRa2xsMzVQNkdDR05OdVp6QmFXeTF4SUVuckVYd2dQWE9MSE9aVjNONUJkUkM3Z3JIbjV0TWZ5X3NOZWJGcmxBMHc3NFQ4a2tjdVRvSmpmNUN5cFRZVzhfenR6VDJya2VZaFNOWmlYNUJIeXJTS0x3bmRwT0JXZHgyNVhxWlRaQ05Nb3NCZlhwOHIySUhwMzZ1MVVzWHlSWUk4UQ?oc=5",
+   "published_at": "2026-12-18T20:50:19+00:00",
+   "first_seen": "2026-12-20T09:49:03.657008+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Vazamento de cianeto em mineradora deixa dois trabalhadores feridos em Goiás - noveen.com.br",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxNMHU2aUhKNk5QN1plV3BHTzRydUQ3ZzFiRWZRRzJBdHF2ZWRwUjNzTjBma2QwdlVtdjZyTGE5V2l0NmVNNDZrVHJyUVdPeThOSDVubVI2eW5XTXVDRG5NMUg5SXUyWXhLZW81RlBrQkpKaXFDTlk1bkVDTzdGcnp1LVVjdUtvU2JhZE5FWU5pLUdfVFFpcXE4Q0ZFRW4waW1yem5odjlGRHdFbTVHUXQxZzQ1V2t6Zw?oc=5",
+   "published_at": "2026-12-18T20:44:00+00:00",
+   "first_seen": "2026-12-20T09:49:00.389272+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "TERRAS RARAS | Meteoric Resources tem aval para dar continuidade ao licenciamento de Caldeira - Brasil Mineral",
+   "link": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPYWJ1MzRkbjJGcmZXZy1MYTduLVhtbnl3dUc1TzN3ZnZTcFJDZGUzaUlkclhlcW9vcWNwQWt2M1NwZDBNbmJwUVh3bWlsZnNfZlZSc3MyZ29PZW5IOTdPMUZWN0t2QmoxLUpCaWdkZ3VzbWJDSFpMS2U3UnNVQWkxYmFZZDh0OFMwMEZfVTZJWlJpUVVvR041Tm44Tjl1djFhYm5QM1pwWHVNM3lwTVA0Z0dRZnp2VHM?oc=5",
+   "published_at": "2026-12-18T20:37:19+00:00",
+   "first_seen": "2026-12-20T09:49:03.626880+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "LÍTIO | Sigma Lithium renova frota de equipamentos e anuncia R$ 675 milhões para Vale do Jequitinhonha - Brasil Mineral",
+   "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxNdGloU2hBYVpDRFJScEJXOERtVG93Q1V1dDNSbXFjU3lWTWs5bVlkeDVna1pPTExTQWVZb2QzRFVubUlsaXF0OWxndld5Sm1aa3d0SFdZY0xpd3N1aFAtZDJaZ1JCZ3RXdVBHb1FkUHk1SjFRR25xM1YzaFpUZ21INWNZYnVHOExZbUtSQmM1alNjUEptYjRFcUhta0lELS1rNWw2Tnd4M0ZDNUM4QUExYW5ZZ1p1ZGhabmRHSkw4eXJBOVpISzc2SkQ4NA?oc=5",
+   "published_at": "2026-12-18T20:37:13+00:00",
+   "first_seen": "2026-12-20T09:49:04.122466+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "PESQUISA | Parceria quer ampliar processamento de lítio e terras raras para baterias - Brasil Mineral",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOVkthUW1hanc1RVVHS3hJY3kwZnBqTkc5aGxfXy1JRm1FaHp2bDg2VFNlOG1JTExZTVRSa3F0SzVraDh4MXNUczJIUUVKQWZ5bHV6dlJMaS1ER2Q4NDJ4N0Vrc0ZtNGJyejNxdHpmWkVHRzNaTFM1Q0otc0hzX2tWTGVWTVoxNzZBY25DMHRNZTF3VVBlR0t4T0YzVHpQTHBqS0tlS2FHU0Nvc3BiWmhmTg?oc=5",
+   "published_at": "2026-12-18T20:37:01+00:00",
+   "first_seen": "2026-12-20T09:49:03.622426+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio",
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "MINERAIS CRÍTICOS | Projeto de R$ 10 milhões da Fundepag e do IPEN lidera seleção da Finep - Brasil Mineral",
+   "link": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNeWM3dlczMGk3d25pN21ETnNsOU1YTDNmVHMyRFVlSDNmZkxHN0YyNko4YWRzb0pRcUNkeGJJMUhfZ2JUSDJVeUdPRHJkd2FuZ2Y1akJxTTdUaVZsRHc3WDh6VFQxakx2MFpKLTBKcEpNclNVZ1A3VmxSd3M1MXlvOHpwbG4xYUhtM2ZwYUNwdGFvMEpINFdZVlA3OTJLTjRDR0lzVXZCaVJKb28?oc=5",
+   "published_at": "2026-12-18T20:36:56+00:00",
+   "first_seen": "2026-12-20T09:49:03.641939+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
   },
   {
    "title": "Sprott, Yellow Cake eye $10B uranium fund tie-up",
@@ -159,6 +490,132 @@
    "brasil": 0
   },
   {
+   "title": "Terras raras: possível retaliação brasileira aos EUA acende alerta entre investidores estrangeiros - Capital Digital",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxNZDNuZjAzODMzMjJmYkFzMEtrUFRHbG5KQjhJUjIxdDJ0cERsVW8xMTRLVnNObHR6Ym9iQ1ZWV1haMkpJQkoycnFhaUlvOEtqeTAySXQtT1RUaERuaDJxMnFCR0hxTmM5ZEdlUkIwbmhvOVh3OHF6dlo0YjI4c2pzdm1SbDNqLVV0X0EySTdrZjY4d2w3cmE1cHB5czJ1bkhuRVdYT1ZVQTVNWV9maU52VGpBWjRxMG9QOGtqWFo1THF1TVhTY0Jn?oc=5",
+   "published_at": "2026-12-18T20:00:36+00:00",
+   "first_seen": "2026-12-20T09:49:03.629286+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Sigma Lithium moderniza frota e prepara novo ciclo de expansão no Jequitinhonha",
+   "link": "https://minerabrasil.com.br/sigma-lithium-moderniza-frota-e-prepara-novo-ciclo-de-expansao-no-jequitinhonha/2026/12/18/",
+   "published_at": "2026-12-18T19:41:08+00:00",
+   "first_seen": "2026-12-20T09:48:23.343763+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Minera Brasil",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Magistrado libera análise de licença de terras raras barrada no TCE/MG - Migalhas",
+   "link": "https://news.google.com/rss/articles/CBMiswFBVV95cUxQTHZLNHo2eE9sS3JjRmRiTGJ4SlNnRzhTc3FQcnFvTnRGMHlSb1VyeG1xNHFkSmRIWFNRMGNxZWw1REswLWN2WGFoTlNHX0hkWUdZazcyLXpGVGJRR3ZlNldyN2xIbHFyZ0NBTzlsR3ZfZm03andrYy1SS0tGbmtCVWN5emlmYnZseUJTd0I4ZXhsazlCWnhSdHVuc0lySjhpTGlzWXVBbmdOT1IwUS03dHQ5MA?oc=5",
+   "published_at": "2026-12-18T19:14:21+00:00",
+   "first_seen": "2026-12-20T09:49:03.618020+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Meteoric obtém liminar para retomar análise de licença ambiental de projeto de terras raras em Minas - Diário do Comércio",
+   "link": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOaVFzV19Ubl9UYlhhLTFGaVVHNkxDa01Pa2hKOGRIUDl0S3R5dmFmVkNBNVZZUGMyRF9PWGxvRlBwRjdUdWhSRC1pc1A5SXZqby1Md3l6a1dYdTNwUm5GUi0yMXpMaXN1SkZEd290eHhKVnItcEQzUlNyUjlHeTVjU3B3aE1WVTlSU01LZTJwem0?oc=5",
+   "published_at": "2026-12-18T19:11:00+00:00",
+   "first_seen": "2026-12-20T09:49:03.612815+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Terras raras e os caminhos para um projeto de desenvolvimento nacional - Brasil de Fato",
+   "link": "https://news.google.com/rss/articles/CBMi_wFBVV95cUxOWVFfZm9wdkx5R3plWkctZXBtQjQxbEo3cElmVVdBWVB3WHM3dnRTaWw3ZE1ib0hKZ25WdlBfZmVsVVBFYUNFTkM5RXNzZmZ4RWNqZnV5SjB4TWdWdWF0LUNLMUJDc0djeGN4NVVkbkhvcEJ4WlpjTjFaWW1ESjhyX0FHX1NTdTZUZ3FMbkdqdWdmRGpINTlGOTE3VjdRR0JCMHhJOWtRQ1kyNFZVQ3BkcWR2Ni1heWxudzVhMGRfd0VKNG02UFhyc0xSazFXNFB1RVMxdERsRVBoZ2tYajlwbnpkMEdtbkRfWV95UGxWSGpyTVNMUDdJV3dCRE0xYTQ?oc=5",
+   "published_at": "2026-12-18T19:05:00+00:00",
+   "first_seen": "2026-12-20T09:49:03.605976+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "TJMG libera retomada de licenciamento de mineração de terras raras no Sul de MG - G1",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxOOE11eUpnOVRCbkl5ZFNfZjJSc1pLVUhvNUszY1BZcS10Tm56QkJFUHNmT3lzOUJtS0RHellnZzlNZTNoSzhuUmFYa0tuNHhqSGpGUGI1R0FZYkVqaFhOcHZsQXVTb3dZVFhBeGpmWFZVYnhrRmlsRHJRaVVhbjVIRDNpOG0xZGJQS3Z0TTZjYVUxQy1HanNBTmhpWUhQajVlRlVlaU9Zd0dzdGptTi15dElKVGl1bUJ6clBjVWNfQ0hXMDQ4TmFEREt3Z3cweEx4Qm5KS0RnWVTSAecBQVVfeXFMUFB0VGRUMHdaNGdpLXFudVhnZ0hSWEY2NHVoMUpiRkczMTdrTktjSmg2Ukw0ZTFLemF2UmZ0c2lHRGZWRl92VU5OVTdudElReTJwZG5fUzM3akFqQVV3aEF1SG11TG91VS1DTlhyd0J1NVZ3NTJXNEtCZ05tZFM0eExBZlFDemJzV1o3OFJQZldqWlhMOThtQkZSMDBKV19YOENWVW9xTm9SVW8zMUtrWmRyV3UyWU5vYzlwZTdtX05PUnI3dUo1Z2ltR1FTc3NTQ0xCQ2k0Q0lhOUR6VzlaXzF4Zy1BbWVZ?oc=5",
+   "published_at": "2026-12-18T18:40:55+00:00",
+   "first_seen": "2026-12-20T09:49:03.620260+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Minerais Críticos: o novo modelo de governança",
+   "link": "https://minerabrasil.com.br/minerais-criticos-o-novo-modelo-de-governanca/2026/12/18/",
+   "published_at": "2026-12-18T18:29:39+00:00",
+   "first_seen": "2026-12-20T09:48:23.347177+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Minera Brasil",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Justiça concede liminar para Meteoric retomar licenciamento de terras raras - CNN Brasil",
+   "link": "https://news.google.com/rss/articles/CBMisAFBVV95cUxNVUxaaWJNeEZDWkhHdmROU29LYks4SThrVWUzVWlnUFdoWVJjeFdHY2J1RmFUbDhFcHp2Z2VFM3JvNGlFOHp1eGpVVnpHTmJTTWVCTXJUMDVfX09qdHdMb3dfR256eHF0RmpVMGIxbnFxdmV3d3RJMV9HZjNEV0JWQ21GSXR6emY3amFhVXdRVkR2anhHY3lQUTdjZ3JlcHdpZE1jcVlLSEozYkF1clZhMg?oc=5",
+   "published_at": "2026-12-18T18:08:19+00:00",
+   "first_seen": "2026-12-20T09:49:03.615627+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "I-80 Gold’s Cove capital cost more than doubles",
    "link": "https://www.mining.com/i-80-golds-cove-capital-cost-more-than-doubles/",
    "published_at": "2026-12-18T17:47:00+00:00",
@@ -239,6 +696,38 @@
    "brasil": 0
   },
   {
+   "title": "Justiça concede liminar a mineradora de terras raras e retoma licenciamento ambiental suspenso pelo TCE - O Fator",
+   "link": "https://news.google.com/rss/articles/CBMi0wFBVV95cUxOOEZObDB4a253OUVvdlNSOTUxbXpqZmIyVVVRU2xucWxsQWJkTXZWaVFrdXlYWDJzN2czc1ZhcEsyLWdwOXYwY1NPZnFKZUdmQmhYYWdTY0p3TmNWb25YZDJUckt2OS0tcllpdXRrYm1uLU9Ld2JZUlN0cUpXYUxtV2xPd1R5dGxaWG1UQXBieUFQUFkxTkhhM3FsRGxTTmZCQURnWjY4dXFYdnNUYnh5QXk0OTdjZWRaZnlFNW5BTVJLcnNramNZZG1vNlpDMjVwbGlj?oc=5",
+   "published_at": "2026-12-18T16:33:00+00:00",
+   "first_seen": "2026-12-20T09:49:03.608161+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Mineradoras vão à Justiça para retomar licenciamento de terras raras no Sul de Minas - Jornal Gazeta de Varginha",
+   "link": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxOaHlDaTZPTy1kYWxHWHZxZFduYXAwYl94bGo4NGpBaU9hMjBzNWhnYXRTbS1wWk1hejhIWFFWaER4VzQ2U0N0SlFVbGpQSlJnRDM5ZDV5NEkxeHNSWHQ5MjA1QTA5a3Z2Q09KWC1ldTN2ZnNrOUpSRk5FZmtWVjdqTVAzWFY3ZGRsUWgwZktQNllEWC1nOWZPckUtMHFSQXV1Wk9KTDNZVjUzeVJRb3lUSVg3a21aZndsYlczY2U1ZUJMb0NCVnpBb2hyOG9kZ2tqUGhLdVZtaw?oc=5",
+   "published_at": "2026-12-18T16:30:34+00:00",
+   "first_seen": "2026-12-20T09:49:03.649556+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Asia gold demand muted as price volatility, seasonal lull weigh on buying",
    "link": "https://www.mining.com/web/asia-gold-demand-muted-as-price-volatility-seasonal-lull-weigh-on-buying/",
    "published_at": "2026-12-18T16:03:14+00:00",
@@ -255,6 +744,20 @@
    "brasil": 0
   },
   {
+   "title": "Mineradora tem vazamento de cianeto e funcionários são levados a hospital após risco de contaminação, diz delegado - G1",
+   "link": "https://news.google.com/rss/articles/CBMi_AFBVV95cUxPc054ZTVWYmk3YWQtTVNDVERIbHl5VkFQVXN2c19QNTFIWjdMSkU2dlk3b0VOeUVaWUNHREhmYVFUdk1VVnlnNGpQaF90NDBjc2NWNWhiV1NhTkJVcWtwRDJOc1RRM0thZFJtZDR3elR5Uko3SmRpcFBpTEREWlhLLTZScXMzM1NHeDNNdVNYeWhCcDhXNlRUd3JQOUZSQmdvejF3UVJMMkQ4TF9QZWZ2SG9ReEwyVUlSRUJKX3hfT0dPeWNVX2Fxc1F5dmpjaEdyNzg0di12RF9CdnA5cHB6bkc5YVd1NDdER0s1MU5SVC1oanJCWUNmUEpvb0bSAYsCQVVfeXFMTmFOR283ZkxyUVZVektvVTB0aVg3ZU00OWFrQzNGUW9pQVFubmhPMGJoTGEyMndBTEcwMTVwYnQ3MGlNaFkteWNqOGxjVy1xcHpQQzdVdE94TXFsTC1iXzNNWmhZX2NlcTJ0UGJ1QWlfZnZiRnhHWmxFR0h6XzU4eWQ3RlVUUlNYRlFHVjVRbElSbXB2eWo0WURtOFZFUXBkWXRsaWROVnFYTW9fc3g2TVQwUW1NUllfS2txa1ljUjgycVZyZDFnUDhEMVN1cTRydTFCa0ZEY0Ryb2wyOGtKZ2wzUGxnd0NaVElqWGx6cWN1Rko1bkQxUjA3RG1tVzQ5YTYtamYtZ3IydzBZ?oc=5",
+   "published_at": "2026-12-18T15:51:19+00:00",
+   "first_seen": "2026-12-20T09:49:00.384328+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
    "title": "Paramount wins Oregon gold permits in state first",
    "link": "https://www.northernminer.com/news/paramount-wins-oregon-gold-permits-in-state-first/1003903689/",
    "published_at": "2026-12-18T15:08:34+00:00",
@@ -269,6 +772,37 @@
     "ouro"
    ],
    "brasil": 0
+  },
+  {
+   "title": "CETEM firma parcerias com ABDI e ABIQUIM para estudos sobre as cadeias produtivas de lítio e terras raras - Governo Federal",
+   "link": "https://news.google.com/rss/articles/CBMi6gFBVV95cUxPM0xyeGJLWS02THVOaGZwR256NXlteS1TQ05yNGZXY1JyMnZ6UFRWUUtyS0Vybmk0OVFBenU3ODlrWER0djZwVnRzTW9EYWlHdDRSbktGcGZySEZ1SFVfZ3ViaGFwbmFLTl9vdnRzLVV5Q0dmTUJVVDhqblRJSHNQUGUtSmJORzhJU05UZXM1dTF0alE3elhpRGdfZDV2cExOODFyaWRobTJpYXl2dlVTc1FRTzlUTVFlOTZaaVNyYWFOSnFQRV93WmJBamkwWUpBQ1ZsR3I4Z3hmYXFBdklxLVp5V1Vrd05ET2c?oc=5",
+   "published_at": "2026-12-18T14:30:00+00:00",
+   "first_seen": "2026-12-20T09:49:03.634545+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio",
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Alerta aos empreendedores de barragens de mineração sobre chuvas intensas em diferentes regiões - www.gov.br",
+   "link": "https://news.google.com/rss/articles/CBMi2gFBVV95cUxOcTZiWFhWTEhyZzFlMlp2OGpCcjNDdXk5VzlzZ0cyRUlFVlh5NkJQSC1sWWtyUmw5ZVd1bEpBcmxvQXhNclZvZURfTmt3ckhhN3l3dVV0U0lVRW5wM2ZHMkFTb1l4b1N0cUVDSk82bkhaeFFXV3JNWWlodnp5WFZkSkxHa1Azcmcya2tfTHdTVDdnS0Yza3gyN1NpSEhlcXFtZjd1VnVEekZoQzBvdGt2RTZSTDZrZE9vMWdscG5DcE50NU5FWTJHZ0J5VVp6cW04N2t4UlNvdlBMdw?oc=5",
+   "published_at": "2026-12-18T14:08:23+00:00",
+   "first_seen": "2026-12-20T09:49:05.369094+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · ANM (site oficial)",
+   "escopo": "setorial",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
   },
   {
    "title": "Founders extends Suriname gold discoveries",
@@ -311,6 +845,154 @@
    "regiao_termo": null,
    "setorial": 1,
    "fonte": "The Northern Miner",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 0
+  },
+  {
+   "title": "Municípios e estados afetados recebem R$ 651,4 milhões em CFEM - Cidades e Minerais",
+   "link": "https://news.google.com/rss/articles/CBMigAFBVV95cUxOYmdkQ2RkcXV3aDVrRGhDcjRWTWpOQjF4VjB0UmRDVi05ZlE5bGR3QWdkMDB5aTZNcjhZRnNoSnc2S1ZXSWpxbjA0V2ZreUZBc2d2ZUhOeU5xZjM2NDV4RW4zbG0xcDFweXNZTXZvUDRFMkVOUk1oTERoOHlidWJrTA?oc=5",
+   "published_at": "2026-12-18T13:29:00+00:00",
+   "first_seen": "2026-12-20T09:49:04.569298+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · CFEM",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Municípios recebem recursos da Cfem após ANM analisar recursos; confira as orientações da CNM - AMA - Associação dos Municípios Alagoanos",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxOZEF2d3YtLUFDekQtRUhlM0pYbzZRTHkxMjZTNmViSjVWSEVYeThBd1pjaUZjQzJZU004aXVvc3JfRUlwc0VBeHZRQ1lOU3dPbWxvUGtVZG04SkhjU0FHZnlZYUQyN3MyQ1ZhYVBqZEdHdElyS0dLM0trcFFsMG0xcldRd3dETEVRRlhIcmpMMHI0OXV2bGVlc0hyRUR5Rk1WVnNxaXh4ZVNXTEQ1dHRWeWc0WXRGZw?oc=5",
+   "published_at": "2026-12-18T13:28:38+00:00",
+   "first_seen": "2026-12-20T09:49:04.561514+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · CFEM",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "What Could Brazil Export Curbs Mean For USA Rare Earth (USAR)? - Webull",
+   "link": "https://news.google.com/rss/articles/CBMiWEFVX3lxTE9VbDl3aWttR0JxQ1FvU2FZeE5rNTV0SWtLdHpoaGRhajl0ektIWi11UjRiaFhldjF3NnJTdDc3UUlxcXNJeVZ2a1ZXU2lSdGE0N3c5ZHpiRG4?oc=5",
+   "published_at": "2026-12-18T12:56:11+00:00",
+   "first_seen": "2026-12-20T09:49:05.918870+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Da jazida à indústria: por que Minas Gerais está no radar das terras raras? - Gazeta da Semana",
+   "link": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOOVRna0YtelBVNDB6X2ZYcXpqWlAwZEJxVWgxLTVsb3p2SUZROXU3QlNad3R6SDFfTTJRNmNCX3BYNW1WRzBIVmdJa0dsbElDS1lsc2dQWjBQeUNFMWhYWFNIMG5QY3phQkp5dTV5MU9aUHl3OUJlOC0wa1hWVDdDUjMxbkxsdVdSQWtOenBpT0JWaC1VZi1TX29ta0FTb0tycE85eTgwV1hnSXdwNk93RUpqOUFZMWFkcmc?oc=5",
+   "published_at": "2026-12-18T12:52:28+00:00",
+   "first_seen": "2026-12-20T09:49:03.659713+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Municípios e estados afetados recebem R$ 651,4 milhões em CFEM — Agência Nacional de Mineração - www.gov.br",
+   "link": "https://news.google.com/rss/articles/CBMirAFBVV95cUxNZUhmNUd0dEFrdXJKUGNxd296MHFrNWc4RG9VNTNic1cyMTUxUkYxNHphZHoxQlhWamZOMXRtMzlwLUNXWGw4NUwtMUZuekJsMElSUDVLZGgxNXdIWGV2dVNaaF9jdEktaHVtX0pIZG4xRW0tYkMza0QwWWJvVF9ZQ1BDMmYtWXlfNzE0TDlPbVBhQXFZOGhHb095bXhiRm1Zc090UExOSVNaUGZH?oc=5",
+   "published_at": "2026-12-18T12:28:47+00:00",
+   "first_seen": "2026-12-20T09:49:04.559637+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · CFEM",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Implats to buy Sibanye-Stillwater’s 50% stake in Mimosa mine",
+   "link": "https://www.mining-technology.com/news/implats-to-buy-sibanye-stillwaters-50-stake-mimosa/",
+   "published_at": "2026-12-18T12:21:13+00:00",
+   "first_seen": "2026-12-20T09:48:56.570295+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Mining Technology",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "ANM abre caminho para Minas, Goiás e São Paulo usarem R$ 21 bi da Cfem contra dívidas com a União - Estadão Blue Studio",
+   "link": "https://news.google.com/rss/articles/CBMihgJBVV95cUxQSHA1TGctT0JaZjhtVzJUd0tQcHBiRXRJSkFVUTN2OUZDdC1VTGwtZ21VZExBdnlZTXF5dEdvLUM2WElFekdUWHJDdGY0eWtMWjJxLU5vMmhIcGRMN2hMdV9HY2t0X1A2VUttbVZIb3c0ZjZrM09yVV9OSDBxZ1FqMHE3c3lwYmtxZS1aWXFHQXZHVV9hQ0pTclRCbWMxRjA0U3JWLVdqRmhZUDBEejJXMmhSaW1IMC0wRVBMaG91NWExS2pUQWh4eDVXSXE0c05QT0R6NGpXVjd0bzVkYjZWTEZtUlZRN1o1eHl1MWQwZVBkd0FtOFg1dWhGd0ZUcHJhRUI2dmJB?oc=5",
+   "published_at": "2026-12-18T12:15:50+00:00",
+   "first_seen": "2026-12-20T09:49:04.571775+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · CFEM",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Ipen obtém R$ 10 milhões para projeto de terras raras - Editora Brasil Energia",
+   "link": "https://news.google.com/rss/articles/CBMirwFBVV95cUxNN1kyREZoTVMtZ080bWxOZXFEcEJLY1lla1RfVzNNQUxwUURwMm1iX1NtcXk1cktPeDNIRTRHdk5xVWtLZVhlbG9DX2pJRUE2dU1YQXlnSG54VW5WbE00VWN4Z0l6STA1bl9RUExORDc4aGxBdUI5VzBBUnM2eVlnYmJhellxWFZuc1JBYmpsZkFRWExSSFRHU054QVRvM3JTYjE3OER1R3RGU3UwUWZB?oc=5",
+   "published_at": "2026-12-18T11:37:56+00:00",
+   "first_seen": "2026-12-20T09:49:03.637239+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Hitachi Construction Machinery boosts autonomous mining acquiring physical AI company DeepX",
+   "link": "https://im-mining.com/2026/12/18/hitachi-construction-machinery-boosts-autonomous-mining-acquiring-physical-ai-company-deepx/",
+   "published_at": "2026-12-18T11:22:37+00:00",
+   "first_seen": "2026-12-20T09:48:54.242169+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "International Mining",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
+   "title": "Minerals 260 enlists Zenith Energy to provide hybrid power at Bullabulling gold project",
+   "link": "https://im-mining.com/2026/12/18/minerals-260-enlists-zenith-energy-to-provide-hybrid-power-at-bullabulling-gold-project/",
+   "published_at": "2026-12-18T11:17:36+00:00",
+   "first_seen": "2026-12-20T09:48:54.246357+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "International Mining",
    "escopo": "internacional",
    "tema": "mineracao",
    "substancias": [
@@ -464,6 +1146,22 @@
    "link": "https://news.google.com/rss/articles/CBMipwFBVV95cUxNOVA4TDNnTjZaak5qOC1EYTFnV0dsT1AyTEk1ZXVKMUFzZmtNWkZZOHBjMHIzV2l1UW5tRFA3Y01ZTF94ZkhMQkJMNDlRRW5sLTBKY3RnUU5keTh3SUdPMnVySFZ2dmNRMFE2aEFpOEhQQUFQLVNVOWdWSXdzNmJrM3lNU3laa0JfNjNGWF9qODFOV2F2UEdjeFhiUG45dm5UOFhEb2hUNA?oc=5",
    "published_at": "2026-12-18T06:18:39+00:00",
    "first_seen": "2026-12-18T10:09:06.011800+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Enova Mining Identifies Rare Earth Mineralization at Brazil Project - www.marketscreener.com",
+   "link": "https://news.google.com/rss/articles/CBMivAFBVV95cUxQWGpDQjQ0R21mYU9yZk55YTZ2M2gxQmp5Y0M2X2ZYYUNRUkhzV2VEVTl1X2d3NWs1eU10UnFTRzRYaVFvT0pSSDZKeGFNTWJrV3NFQ2lZTXBvTTdhNDFOdkdqVHh4Unk3Y0hGZnFQU210V3pHT3lUdmpfbVJHOVI4bHFFN29IRU9rT21vM1kwX2lCT3U1WlNCbGc0RVNtOVJaMnRnaGVRbV9McVRYNjVYTTJQd0hTMHdLRE96Zw?oc=5",
+   "published_at": "2026-12-18T06:15:33+00:00",
+   "first_seen": "2026-12-20T09:49:05.922454+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,
@@ -633,6 +1331,22 @@
    "brasil": 0
   },
   {
+   "title": "Brazil is weighing limits on rare-earth exports to the US in response to Trump’s tariffs. - Pluang",
+   "link": "https://news.google.com/rss/articles/CBMimwFBVV95cUxQcjRud0o5Z29FN01RUGhYQVplSkFoLS1HR1kyUXp2dVVTTmxxYmZxcFNYbVROWDhkTEZJZXBrSnY2dFF6dW5ySFpmMkdNWkh0RHdQMm41alNCRDhKdVI0Q0FOMnZxU1ktNDNweFZnVVE3bER5N0hwYldBb1dEb1E1a204eVo4bHpJdnVCOW1KcDNGcXRGU0dMRUJ5cw?oc=5",
+   "published_at": "2026-12-18T00:07:10+00:00",
+   "first_seen": "2026-12-20T09:49:05.932197+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Energy Transition Minerals sizes up Penouta plant for tin-tantalum-niobium restart",
    "link": "https://stockhead.com.au/resources/energy-transition-minerals-sizes-up-penouta-plant-for-tin-tantalum-niobium-restart/",
    "published_at": "2026-12-17T23:51:22+00:00",
@@ -653,6 +1367,22 @@
    "link": "https://news.google.com/rss/articles/CBMiywFBVV95cUxPY21jVjVJYjVQbDJYYWp5WmJMV215YlVYbGZSS2RscXFNTDg0OFRndWV4akFfaFJ6TjlLcjloQUE2N0lDekFNd25URmNOQTFpZUppTll1YlJTTFZGb013RktqQW1kR1RZZHdPcUk5U3ZkZEFhT1NvSmh4RmhNdy00cXpwMG80OXI4QWptcjExRGttRzVVRC0tSmZJWFVxSWtWN3k2Zkx2X2FLSTJsejZna3NZWGs3OEJtemM1ak9NN2ZiaklmZmdnQ0xSbw?oc=5",
    "published_at": "2026-12-17T23:20:53+00:00",
    "first_seen": "2026-12-18T10:09:03.700789+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "BAHIA CONCENTRA 32,2% DOS ALVARÁS DE PESQUISA DE TERRAS RARAS EMITIDOS NO BRASIL - Bahia Econômica",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxPc3pIUUY1d2FWR1FWS2VVaS04VEQ0SVFnejVjLWQxMHhubFg4cTFqSDAxUEhHZXVvaGVuQzdWSjVXSDlSVkQ3aGg2ZHN0S2lvbExoZm9UaHBlRTdnQ2Y1UG5oS1JVTUtnNmtIdWlzb0JjSkxrcUIwb00wVmNjMjRxdEprMk9Bb081RUs2OVpOS3Y3RW14X0FaUTBiWVRFemg1MHFMNlhKOWprdHdlY3dRWHBfTlJ4bS04LVl1RTNQaGJ1WVlhV2w4?oc=5",
+   "published_at": "2026-12-17T23:20:53+00:00",
+   "first_seen": "2026-12-20T09:49:03.645153+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,
@@ -3049,6 +3779,22 @@
    "brasil": 1
   },
   {
+   "title": "Mineradora de lítio com projeto em Salinas participa de encontro com o Papa Leão XIV no Vaticano - Jornal Classivale",
+   "link": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxQaWY2Zy03cUMxWDZHTmhZakRGeXNHN0xQNWVYejQ4WkJxSGl5b1ViM1ZKLUVWMWZDMm9tRDlBQk5wbXJ4Q1pnVXNVTVMwLVZNN1JEN1YxTVN4NWpXWlhOS0M2OHEyelo2Tk5WZ2hTZ0plOTlvZjNNaDBqamRmYzk2M0Q4OFRCRjFlbHNsQjlQM2lISHppdXZUZ2x2a3JEc3BvWmlqei1Wamhjcmt6N29JNW9XbUZrY1dTa01VZC1QUTN1RS1VTXBJYmdVeGVwalNmZDczQlg3OVU?oc=5",
+   "published_at": "2026-12-16T13:01:00+00:00",
+   "first_seen": "2026-12-20T09:49:04.125565+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Mariana lidera repasses de royalties da mineração em Minas Gerais com R$ 14,7 milhões - Jornal Voz Ativa",
    "link": "https://news.google.com/rss/articles/CBMinwFBVV95cUxNTFh1WG1YNHRneW04MnJZd2JYY2ZSNUVtdVJfc2JhQU1ONXZua3d5R2F3UFlzTDZ1cmhTbF80MUpSRHZOZTFfR1dYTjE5SUVTXzVNeno1YlY2T0JPTy1BTzFxZmNjd1NGX09DOTVWMk9SR004X05xWEhkd0JlRFM2bV9TZW84cm9CUlpOak9UZ1k3c3BGS3R5c0JkY3pOa2s?oc=5",
    "published_at": "2026-12-16T12:56:48+00:00",
@@ -3617,6 +4363,22 @@
    "brasil": 1
   },
   {
+   "title": "Lula quer expertise da China para processar terras raras e minerais críticos - Band",
+   "link": "https://news.google.com/rss/articles/CBMitAFBVV95cUxPeDQ5RlM1Z1lWcWhVal9lX1JOdXBDWEEzb3c2NTYtMno3QTA1UzdnSXJDbV9ranJuaU1WUDdKSW1zUU4zSlVIZVdiQm16UVFtaDZqai1fS2FMMkc1ckVoWWRjcE1lR3BNcm9mTWNCSUp2YVRGMldHeVZ0Um9zNXcyS0V3YnBVNmVlTnNzdmR1OEVCMk5McDFlWXZHektFci0yU1U3WS1Va1pEYURjaWR0VnhzdGo?oc=5",
+   "published_at": "2026-12-16T01:17:00+00:00",
+   "first_seen": "2026-12-20T09:49:03.652164+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Carnavale Resources spots double discoveries in Kookynie gold drilling",
    "link": "https://stockhead.com.au/resources/carnavale-resources-spots-double-discoveries-in-kookynie-gold-drilling/",
    "published_at": "2026-12-16T01:09:22+00:00",
@@ -3631,6 +4393,22 @@
     "ouro"
    ],
    "brasil": 0
+  },
+  {
+   "title": "Xi and Lula call for deeper critical minerals cooperation as leaders of countries with largest rare earth reserves - 联合早报",
+   "link": "https://news.google.com/rss/articles/CBMi1gFBVV95cUxPYzZ3S2wzMnB5MlJ4SWp4M1U3RktPdHMzbHBuUzNVYlBBbkNNTlB1WGJBYVVsX1FrX3lYM3pXWGhuR3JOWmp0a2xreWRGSVA0d0x4WUllMU9oWmFlaGVsMzJ0SjUxX0pBdGhXdnNLd3JIWmEzX3RGOGFNdjFFSTItVUIyRUdvR1cxRUthb2ZyWE91b3dxNEo0cUlkZEQ3Zkx4NW9MZ1pkX0l3dGkwUDlJTHdIZEx4cUFuemI3XzdqeF9fSW55SUVHdTBPR0VhNkFTWDNIRXdB?oc=5",
+   "published_at": "2026-12-16T01:08:07+00:00",
+   "first_seen": "2026-12-20T09:49:05.934669+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
   },
   {
    "title": "Hot Chili flexes more copper-gold from surface at La Verde",
@@ -4420,6 +5198,22 @@
     "uranio"
    ],
    "brasil": 0
+  },
+  {
+   "title": "A Índia pode desafiar domínio da China na indústria de terras raras? - iG Último Segundo",
+   "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOVXpqMUhoVWNVcy1GT2t5blpHYnVqLUQ1TWhGZDlmYnpOYW94MmQ1WDJDQlZnN01zbnlVVERzb3R0cHpHSjhlSG0xRFFMQTdBY1ktR3BwT1VBZ09EcHJhSWl1MWRFYzFRbmtxWnY0WXQ2aGVoY0psTmd6TjBBNnJ4SmhoMlZvYXdhRndCQ1l2cG9xQXp5djlROG4xa1lJWC1yTV9iVlFERjZJMmRXVkJlRjc2bHR2T0dnbURCQzRBYWZsa2lObzFR0gHMAUFVX3lxTE1VQUZaVy1EX1RESjhVNFdBQTFxMkhqWG9IU01yaFA3bHphMmdZcWFSOWhBa2Z4UXJMalNSZWJkaldBNEltTkdKZEZjbzd2OV9PSlItZlZsZTlwbjNKRmRaNlA3ZVBFVTdDU1VTbDl6eDltYVNPU1RDZFJXdFkybnRlRnpvZmtRajZQY3c3cF9DX1JaeUVjZzgzd3VTZzl4TFFmNjAyZ1MzN011ZlA3Q1hLUFFEakpkSkwwTXhBUS1neU1veGZ0dVlRU2xaZw?oc=5",
+   "published_at": "2026-12-15T15:42:00+00:00",
+   "first_seen": "2026-12-20T09:49:03.654679+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · terras raras",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
   },
   {
    "title": "A Índia pode desafiar O domínio da China na indústria de terras raras? - DW.com",
@@ -8559,6 +9353,20 @@
    "brasil": 0
   },
   {
+   "title": "Ecuador: National Court of Justice Upholds Acquittal of Three Environmental Defenders in Curipamba-El Domo Mining Case in Las Naves",
+   "link": "https://miningwatch.ca/blog/2026/12/10/ecuador-national-court-justice-upholds-acquittal-three-environmental-defenders",
+   "published_at": "2026-12-10T19:24:27+00:00",
+   "first_seen": "2026-12-20T09:48:57.120083+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "MiningWatch Canada",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 0
+  },
+  {
    "title": "Sponsored London Symposium video: Dundee tackles arsenic in copper concentrates",
    "link": "https://www.canadianminingjournal.com/news/sponsored-london-symposium-video-dundee-tackles-arsenic-in-copper-concentrates/",
    "published_at": "2026-12-10T19:03:07+00:00",
@@ -9566,6 +10374,22 @@
    "tema": "mineracao",
    "substancias": [],
    "brasil": 0
+  },
+  {
+   "title": "Garimpo ilegal em Goiás usava cianeto e mercúrio para extrair ouro; veja vídeo - Mais Goiás",
+   "link": "https://news.google.com/rss/articles/CBMitgFBVV95cUxPUi1PclNGSUZWdzBhT0loUlJ5ZFEzNWZoYjh4aF85LXdmd28tRkdKS25ZbEJ3SDM1THRZNGdCdUFpM3V3VnhCbnI1Z05Nd2N4Qlc3NnQ5XzdURVM4dDA4SGF2NjlBT3IyeEk0amNLRG1TeFAwdjVtdHZuOVpnV2lKX0wyMVdTbWpVSHgzQlhvTGZaVFJ3Y0xwVk5VQzg2OFNYTWNiNHR4dDB4azE4TTFUSE9JZ3lfUQ?oc=5",
+   "published_at": "2026-12-09T21:48:49+00:00",
+   "first_seen": "2026-12-20T09:49:00.391696+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "ouro"
+   ],
+   "brasil": 1
   },
   {
    "title": "Brazil warns EU of retaliation if Anglo-MMG nickel deal is blocked, sources say",
@@ -15378,6 +16202,22 @@
    "brasil": 1
   },
   {
+   "title": "Sigma Lithium planeja retomar projeto de expansão no Brasil em 2027 - BNamericas",
+   "link": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxPM1BhXy1GN1ZONEQtSjhhelVMWmxsZks0T3RjNkJ4UDlGV0FjSm5QQXFIeEpScTBRTU4yM05kd0VZTjMwVVVVbEwyd0hScFJTYXVkMWdXd2JDcEtIWlZ3WHhjanlWWGFCenJfY3ljRUd0TGpVRTByQm5uaWRXQ1A4eDRWUGxxMkpWa2NHRzI1dk1wZFpiLTJ4WWZXMjRWRmlDVFduWEMtaTJ0Zw?oc=5",
+   "published_at": "2026-12-04T08:00:00+00:00",
+   "first_seen": "2026-12-20T09:49:04.128293+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Barry FitzGerald: A bargain buy for the Christmas stocking in battered gold sector",
    "link": "https://stockhead.com.au/resources/barry-fitzgerald-a-bargain-buy-for-the-christmas-stocking-in-battered-gold-sector/",
    "published_at": "2026-12-04T07:40:48+00:00",
@@ -18579,6 +19419,22 @@
    "brasil": 1
   },
   {
+   "title": "USA Rare Earth-Serra Verde: Digging for sovereignty - Leaders League",
+   "link": "https://news.google.com/rss/articles/CBMikgFBVV95cUxNSXNEeEpGZUFaMnlCTTU1MkxIbjRxZHFqNEEwR3c4OTZCR2ZGR01oSXQ2Q3hLbkhZQnpYT1k0OUFGWXY2SVMxbDlMVV8zLUlYWGUxdUlSMjBCY0R5cjdqNm9uSE11WG9WNENnYUpBVHlMN1dVTlhsM0hnX3ZYNE15OWFGakNtWFN6aVNJODd1VWRvZw?oc=5",
+   "published_at": "2026-12-02T08:00:00+00:00",
+   "first_seen": "2026-12-20T09:49:05.925577+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Endeavour Mining awards A$500 million contract to AUMS at Sabodala in Senegal",
    "link": "https://im-mining.com/2026/12/02/endeavour-mining-awards-a500-million-contract-to-aums-at-sabodala-in-senegal/",
    "published_at": "2026-12-02T07:58:55+00:00",
@@ -20081,6 +20937,22 @@
    "setorial": 1,
    "fonte": "Busca · Mara Rosa e Serra Verde",
    "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Phoenix Tailings, St George strike rare earths pact linking Brazil mines to US By Reuters - Investing.com",
+   "link": "https://news.google.com/rss/articles/CBMizwFBVV95cUxOaS1xcDA0Z1hlYWVqTjBScUQ3ei1Pd01ZMXNRZEpRR20yRGJSNFlfRzZyMTUtenVGZDViY3pNOHRfekhyejJWdjNUUjNIb1NvZlBtN2F1WWhCUnR0b18waTJjNXBYMmNYZFhvakozeC1oMEVjQ0NEUWhMbTh1NWxLU296Tk92MTk2RkhQV211T2tJamRsSnM2M0VMWG16dnQ0RF9manNTRk94aGF5YWVKOEhvTUhDOHBmbzNUcFN0ZHRTdmh6Q083M19OSldjYlk?oc=5",
+   "published_at": "2026-12-01T08:00:00+00:00",
+   "first_seen": "2026-12-20T09:49:05.929756+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
    "tema": "mineracao",
    "substancias": [
     "terras_raras"
