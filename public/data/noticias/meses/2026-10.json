@@ -1,6 +1,6 @@
 {
  "mes": "2026-10",
- "materias": 1841,
+ "materias": 1843,
  "itens": [
   {
    "title": "Moradores de Caetité, na Bahia, veem a mina de ferro da Bamin, a ferrovia Fiol e o Porto Sul a caminho da portuguesa Mota-Engil, mas a troca depende de o TCU aceitar mudar o contrato e de R$ 7 bilhões da Vale",
@@ -4652,6 +4652,22 @@
    "brasil": 0
   },
   {
+   "title": "LÍTIO | Sigma Lithium produz 7,1 mil toneladas de concentrado em Grota do Cirilo após retomada - Brasil Mineral",
+   "link": "https://news.google.com/rss/articles/CBMiwAFBVV95cUxQcEx6Y1ctRUE3dlEzRzMwSFdBTHNkcnBWN2pHeUptVnJjcXFMUmNjMlB3eUQxZUt3TmNudFNxVXZwaXNUTnc4bzJiTGlKbFFlQjRxR19wVGZaU0FOWVRoSlZ2UnVfLUJScnk5ZVYwWndmZlJYWGZaZTVUWVBSZVBfOVFVNkR0eW9BQ2hpR0lsbWpBRS1iQUdlTmhuc2lrNUFkQkFueTFGZE9keXJGZGVpYW9OYzNLV2RWR1VxSHhtOFk?oc=5",
+   "published_at": "2026-10-27T07:00:00+00:00",
+   "first_seen": "2026-12-21T11:21:43.972476+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Lynas Rare Earths (ASX:LYC): How FY26 Rare Earth Production and a Brazil Deal Shape Its Expansion - Kalkine",
    "link": "https://news.google.com/rss/articles/CBMixwFBVV95cUxOdzlSUTVLaHFWZVhCSHpHVW91QmMyZVVlRE5WTHhkNTBTVG1sWjcyWlZIT29Nd2xiUGNNeFNSS0dUQnRHUDhZRDc1X0tVdV9yTWpjd0RDVEpJa1JkaEN4dUw3Q2NDWFRhdDY0bE52cEdTdHNWYWxWTTVBdlhoVjZ1N0dsZVBTZXFJMjVORVlZNjlFM3JsSERwbHg2TDB6RVVxNjQzaklmREZhQzNHaGZ5VzdVNU16MWIyLVdtWFl0VXlnVnJUdUJr?oc=5",
    "published_at": "2026-10-27T06:13:00+00:00",
@@ -7399,6 +7415,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b27a48e3fdb4905906a39fb21d19c1d&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f10%2f23%2fterras-raras-ganham-espaco-no-debate-eleitoral-entenda-por-que-goias-e-estrategico-para-a-exploracao-do-minerio-no-brasil.ghtml&c=15381077857399090773&mkt=en-us",
    "published_at": "2026-10-23T10:18:00+00:00",
    "first_seen": "2026-12-20T09:49:03.149784+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Terras raras ganham espaço no debate eleitoral; entenda por que Goiás é estratégico para a exploração do minério no Brasil",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b290bc64a4244a3b75c9219b0268938&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f10%2f23%2fterras-raras-ganham-espaco-no-debate-eleitoral-entenda-por-que-goias-e-estrategico-para-a-exploracao-do-minerio-no-brasil.ghtml&c=15381077857399090773&mkt=en-us",
+   "published_at": "2026-10-23T10:18:00+00:00",
+   "first_seen": "2026-12-21T11:21:43.069959+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,

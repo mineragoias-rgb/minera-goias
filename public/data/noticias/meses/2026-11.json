@@ -1,6 +1,6 @@
 {
  "mes": "2026-11",
- "materias": 2100,
+ "materias": 2102,
  "itens": [
   {
    "title": "From moving rocks to moving ions: Axel REE’s bid to reshape rare earths mining in Brazil - Proactive financial news",
@@ -1196,6 +1196,22 @@
    "substancias": [
     "terras_raras",
     "titanio"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Europa adia decisão sobre venda de ativos de níquel de US$500mi da Anglo American à chinesa MMG no Brasil - BNamericas",
+   "link": "https://news.google.com/rss/articles/CBMi2wFBVV95cUxPZzZZUDJpQVQyOGVEU18wUFdOQmc4dUp4WDJrNlJhazhRWE9OeHlCZXpJVnVMRDhtTHRpTkhJX2JtdEJHaElyV1huMlRULXliREJHZEhwY0tkU0ZpQnpzOV9RdktYdzB3SkhIOHowU0toSUlqT1E5MmFaTEpOSDNodXpGOVFrZ0FscS0zdkI5WGFwYzBuNGxYYlZKZFRBSHZBS082bUphaUxtOUJqcWJoV05UMUJMLVdWSE5CTXVRUGlYd3VRQ0xqakF2YmRIRnN5emd0d19va21QQ3c?oc=5",
+   "published_at": "2026-11-30T08:00:00+00:00",
+   "first_seen": "2026-12-21T11:21:41.065704+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · níquel e nióbio em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "niquel"
    ],
    "brasil": 1
   },
@@ -20423,6 +20439,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b27a48e3fdb4905906a39fb21d19c1d&url=https%3a%2f%2fultimosegundo.ig.com.br%2feleicoes%2festado%2fgo%2f2026-11-12%2fmineradora-serra-verde-inicia-entrega-de-terras-raras-aos-eua.html&c=10548367203295724343&mkt=en-us",
    "published_at": "2026-11-12T07:29:00+00:00",
    "first_seen": "2026-12-20T09:49:03.154890+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Mineradora Serra Verde inicia entrega de terras raras aos EUA",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b290bc64a4244a3b75c9219b0268938&url=https%3a%2f%2fultimosegundo.ig.com.br%2feleicoes%2festado%2fgo%2f2026-11-12%2fmineradora-serra-verde-inicia-entrega-de-terras-raras-aos-eua.html&c=10548367203295724343&mkt=en-us",
+   "published_at": "2026-11-12T07:29:00+00:00",
+   "first_seen": "2026-12-21T11:21:43.071694+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
