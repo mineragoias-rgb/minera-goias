@@ -1,6 +1,6 @@
 {
  "mes": "2026-04",
- "materias": 193,
+ "materias": 197,
  "itens": [
   {
    "title": "ANM nega recurso de Abdalla; direito minerário fica com LHG, dos irmãos Batista - Agência iNFRA",
@@ -556,6 +556,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6aaed54effa44ed8a7cd8677eb9fc691&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f04%2f25%2fmina-de-terras-raras-vendida-a-empresa-dos-eua-por-us-28-bilhoes-em-goias-o-que-muda-na-pratica.ghtml&c=4323988344574078595&mkt=pt-br",
    "published_at": "2026-04-24T21:59:00+00:00",
    "first_seen": "2026-09-19T18:32:47.551294+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Mina de terras raras vendida a empresa dos EUA por US$ 2,8 bilhões em Goiás: o que muda na prática?",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2baa3c648a4b7887d210a6a497e8a2&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f04%2f25%2fmina-de-terras-raras-vendida-a-empresa-dos-eua-por-us-28-bilhoes-em-goias-o-que-muda-na-pratica.ghtml&c=4323988344574078595&mkt=en-us",
+   "published_at": "2026-04-24T21:59:00+00:00",
+   "first_seen": "2026-12-23T11:02:20.783394+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
@@ -1368,10 +1384,40 @@
    "brasil": 1
   },
   {
+   "title": "Serra Verde: entenda tudo sobre a venda da mineradora brasileira de terras raras para os EUA",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2baa3c648a4b7887d210a6a497e8a2&url=https%3a%2f%2fwww.msn.com%2fpt-br%2fnoticias%2fbrasil%2fserra-verde-entenda-tudo-sobre-a-venda-da-mineradora-brasileira-de-terras-raras-para-os-eua%2far-AA21F62j&c=8930522291100895173&mkt=en-us",
+   "published_at": "2026-04-24T12:57:00+00:00",
+   "first_seen": "2026-12-23T11:02:20.776944+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
    "title": "Caiado acusa Lula de \"vender o Brasil\" depois de facilitar entrega de mineradora para os EUA",
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b290bc64a4244a3b75c9219b0268938&url=https%3a%2f%2fwww.msn.com%2fpt-br%2fnoticias%2fbrasil%2fcaiado-acusa-lula-de-vender-o-brasil-depois-de-facilitar-entrega-de-mineradora-para-os-eua%2far-AA21Fnhh&c=86018891778937815&mkt=en-us",
    "published_at": "2026-04-24T12:46:00+00:00",
    "first_seen": "2026-12-21T11:21:43.064628+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Caiado acusa Lula de \"vender o Brasil\" depois de facilitar entrega de mineradora para os EUA",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2baa3c648a4b7887d210a6a497e8a2&url=https%3a%2f%2fwww.msn.com%2fpt-br%2fnoticias%2fbrasil%2fcaiado-acusa-lula-de-vender-o-brasil-depois-de-facilitar-entrega-de-mineradora-para-os-eua%2far-AA21Fnhh&c=86018891778937815&mkt=en-us",
+   "published_at": "2026-04-24T12:46:00+00:00",
+   "first_seen": "2026-12-23T11:02:20.787197+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
@@ -1572,6 +1618,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b290bc64a4244a3b75c9219b0268938&url=https%3a%2f%2ftribunahoje.com%2fnoticias%2fpolitica%2f2026%2f04%2f24%2f183352-deputados-do-psol-pedem-a-pgr-anulacao-de-venda-de-terras-raras-em-goias&c=7340897051136479187&mkt=en-us",
    "published_at": "2026-04-23T17:00:00+00:00",
    "first_seen": "2026-12-21T11:21:43.063084+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Deputados do PSOL pedem à PGR anulação de venda de terras raras em Goiás",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2baa3c648a4b7887d210a6a497e8a2&url=https%3a%2f%2ftribunahoje.com%2fnoticias%2fpolitica%2f2026%2f04%2f24%2f183352-deputados-do-psol-pedem-a-pgr-anulacao-de-venda-de-terras-raras-em-goias&c=7340897051136479187&mkt=en-us",
+   "published_at": "2026-04-23T17:00:00+00:00",
+   "first_seen": "2026-12-23T11:02:20.791343+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
