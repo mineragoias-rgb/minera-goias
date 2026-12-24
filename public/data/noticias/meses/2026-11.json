@@ -1,6 +1,6 @@
 {
  "mes": "2026-11",
- "materias": 2107,
+ "materias": 2109,
  "itens": [
   {
    "title": "From moving rocks to moving ions: Axel REE’s bid to reshape rare earths mining in Brazil - Proactive financial news",
@@ -4113,6 +4113,22 @@
    "link": "https://news.google.com/rss/articles/CBMiXEFVX3lxTFBxbnh1VFdMaTQzMUMxVjJuT0V1M3QyS1JTTklSaGpLbTgteXlKZVVveDZZVGItTkJBb0tFUllKY00xS3RyaE5IMGRiS0hMeEF4cnBtV3haRDNpVWFh?oc=5",
    "published_at": "2026-11-26T08:00:00+00:00",
    "first_seen": "2026-12-20T09:49:04.133911+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "AMG tenta adiar análise do Copam sobre ampliação de mina de lítio no Campo das Vertentes - O Fator",
+   "link": "https://news.google.com/rss/articles/CBMivwFBVV95cUxNZHQ2eG1hOHZvdklyX2lwdjBpSEFqRXJRamx2dzVYVEJIR2hINW52MHFraXM2Y3pJREM0NXpOcHlRRkJCdnY3OHp3eFVFVGotdjl4bnhoNzZPN1h6SkR3WEZ3TTBRSGlfZVJYcFdFdXFMQWw4R3lVVGdmLTVmRV9lcjFUcDF0VjF1b0pxaW5CejQ3Y2VUQVRucFJGUEp6bXF4RDk1UVh4YlBpRm1OeTBINnp2dllfTjNFcm14ZmxCYw?oc=5",
+   "published_at": "2026-11-26T08:00:00+00:00",
+   "first_seen": "2026-12-24T11:01:54.958307+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,
@@ -19208,6 +19224,22 @@
    "tema": "mineracao",
    "substancias": [
     "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "LÍTIO | Sigma Lithium fatura US$ 22,3 milhões no trimestre e gera US$ 24,2 milhões de caixa - Brasil Mineral",
+   "link": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxNSVZmWkl6V3pSbGJjdWd2cVVkYWFIQ0x0SER3UktQaUFWTTcxbTdjUXk1R18yZHhqVXN5VGlkR3kxSFA1MnZJRXI4RTJqa2l0TUxiaFluX3VqamhfeWx5RENzN2Uxb2JaZ0paT0plV0FJMW91Q1hZdkd3clNHN2ktenlVaDZoQ0tBWG12Mk1mN002VUZmQW1aNC1nUURHTmhQNmk2SkxjWFZodjZOY3hQcHJzcjZaMmNj?oc=5",
+   "published_at": "2026-11-13T08:00:00+00:00",
+   "first_seen": "2026-12-24T11:01:54.956118+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · lítio no Brasil",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [
+    "litio"
    ],
    "brasil": 1
   },
