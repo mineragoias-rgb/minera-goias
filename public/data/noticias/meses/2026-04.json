@@ -1,6 +1,6 @@
 {
  "mes": "2026-04",
- "materias": 201,
+ "materias": 203,
  "itens": [
   {
    "title": "ANM nega recurso de Abdalla; direito minerário fica com LHG, dos irmãos Batista - Agência iNFRA",
@@ -572,6 +572,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2baa3c648a4b7887d210a6a497e8a2&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f04%2f25%2fmina-de-terras-raras-vendida-a-empresa-dos-eua-por-us-28-bilhoes-em-goias-o-que-muda-na-pratica.ghtml&c=4323988344574078595&mkt=en-us",
    "published_at": "2026-04-24T21:59:00+00:00",
    "first_seen": "2026-12-23T11:02:20.783394+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Mina de terras raras vendida a empresa dos EUA por US$ 2,8 bilhões em Goiás: o que muda na prática?",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30ecebd20a472bb18f92aa312a632d&url=https%3a%2f%2fg1.globo.com%2fgo%2fgoias%2fnoticia%2f2026%2f04%2f25%2fmina-de-terras-raras-vendida-a-empresa-dos-eua-por-us-28-bilhoes-em-goias-o-que-muda-na-pratica.ghtml&c=4323988344574078595&mkt=en-us",
+   "published_at": "2026-04-24T21:59:00+00:00",
+   "first_seen": "2026-12-27T10:48:11.860068+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
@@ -1420,6 +1436,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b2e4faa048b4c3ab031e022c605747e&url=https%3a%2f%2fwww.msn.com%2fpt-br%2fnoticias%2fbrasil%2fserra-verde-entenda-tudo-sobre-a-venda-da-mineradora-brasileira-de-terras-raras-para-os-eua%2far-AA21F62j&c=8930522291100895173&mkt=en-us",
    "published_at": "2026-04-24T12:57:00+00:00",
    "first_seen": "2026-12-25T11:12:42.984007+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Serra Verde: entenda tudo sobre a venda da mineradora brasileira de terras raras para os EUA",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b30ecebd20a472bb18f92aa312a632d&url=https%3a%2f%2fwww.msn.com%2fpt-br%2fnoticias%2fbrasil%2fserra-verde-entenda-tudo-sobre-a-venda-da-mineradora-brasileira-de-terras-raras-para-os-eua%2far-AA21F62j&c=8930522291100895173&mkt=en-us",
+   "published_at": "2026-04-24T12:57:00+00:00",
+   "first_seen": "2026-12-27T10:48:11.854699+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,

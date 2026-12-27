@@ -1,6 +1,6 @@
 {
  "mes": "2026-03",
- "materias": 62,
+ "materias": 63,
  "itens": [
   {
    "title": "Nova guia da CFEM entra em fase de testes com participação do setor mineral — Agência Nacional de Mineração - www.gov.br",
@@ -86,6 +86,22 @@
    "escopo": "regional",
    "tema": "mineracao",
    "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Vale extends exhaustion date of Itabira iron ore complex - Mining.com",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxNbkUwQ0REaVBRdlJ5ODlRVW1zY1VSTFJ3VnNuaG1BQVhrblVlU1FaNmVUd0FyZnpBQmFxNktEa2pscWU0MG5TaWtBWERwdWdmLVowTkNNMWM4LVBpYjJtQlkxZFZQNmhZZHp1U3Q3YlVYVEN0QVpHbDlOSGUxM3hISi03T0lvQTRxRXJLQlJwWFEwNGNjT2ZvajJEbFNkUQ?oc=5",
+   "published_at": "2026-03-27T07:00:00+00:00",
+   "first_seen": "2026-12-27T10:48:14.735157+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Brazil mining (Reuters)",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "ferro"
+   ],
    "brasil": 1
   },
   {
