@@ -1,6 +1,6 @@
 {
  "mes": "2026-07",
- "materias": 119,
+ "materias": 120,
  "itens": [
   {
    "title": "ANM aprova novas alterações ao regime de Permissão de Lavra Garimpeira - Demarest",
@@ -1458,6 +1458,20 @@
    "setorial": 1,
    "fonte": "Busca · CFEM",
    "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Mineradora CMOC terá que pagar R$ 11 milhões após contaminação ambiental em Catalão - Blog do Badiinho",
+   "link": "https://news.google.com/rss/articles/CBMidEFVX3lxTE9jQWwwVVZBV2pHcl94VzJPRV91UkNrUE1NM0FnVUdEMF9FOVBNemZSeDZIblVidnpkYllLZFIxNm5yTThNU1hUa2w1S0Y2bjhJSzBaNmtqNWZMVjRZdk0zak9MdHo5NDF6VkcxS1V5RFRvbHhB0gF6QVVfeXFMTVAwVjRIRVR0Vng1Y05rdjUxT05lU3p3UTl1MWt6NDRnandFcXMyeE1DelE1MVctMTR5eHloN0NsSlVYSVpZRTZvRFJnZnlickNPODNFVFRJSnBjRmVHZHV2cUtZM1N1Q2Y1M3NaU1BhbHA5V1pnaHpnMEE?oc=5",
+   "published_at": "2026-07-09T07:00:00+00:00",
+   "first_seen": "2026-12-30T11:25:21.455636+00:00",
+   "regional": 1,
+   "regiao_termo": "catalao",
+   "setorial": 1,
+   "fonte": "Busca · Catalão e Ouvidor",
+   "escopo": "regional",
    "tema": "mineracao",
    "substancias": [],
    "brasil": 1

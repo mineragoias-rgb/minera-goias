@@ -1,6 +1,6 @@
 {
  "mes": "2026-04",
- "materias": 205,
+ "materias": 207,
  "itens": [
   {
    "title": "ANM nega recurso de Abdalla; direito minerário fica com LHG, dos irmãos Batista - Agência iNFRA",
@@ -1484,6 +1484,22 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b339e2659264123be3f939149ae2360&url=https%3a%2f%2fwww.msn.com%2fpt-br%2fnoticias%2fbrasil%2fserra-verde-entenda-tudo-sobre-a-venda-da-mineradora-brasileira-de-terras-raras-para-os-eua%2far-AA21F62j&c=8930522291100895173&mkt=en-us",
    "published_at": "2026-04-24T12:57:00+00:00",
    "first_seen": "2026-12-29T11:48:54.278595+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Serra Verde: entenda tudo sobre a venda da mineradora brasileira de terras raras para os EUA",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b34ea22ca914537a1e010a700501aa0&url=https%3a%2f%2fwww.msn.com%2fpt-br%2fnoticias%2fbrasil%2fserra-verde-entenda-tudo-sobre-a-venda-da-mineradora-brasileira-de-terras-raras-para-os-eua%2far-AA21F62j&c=8930522291100895173&mkt=en-us",
+   "published_at": "2026-04-24T12:57:00+00:00",
+   "first_seen": "2026-12-30T11:25:22.662209+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,
@@ -3216,6 +3232,20 @@
    "fonte": "Busca · ANM (site oficial)",
    "escopo": "setorial",
    "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "A Revolução Brasileira em Energia e Mineração — Ministério de Minas e Energia - www.gov.br",
+   "link": "https://news.google.com/rss/articles/CBMif0FVX3lxTE9QVGdVTHliX3N3M2lwb09xNGJ0M1k4blVmSUJ3UzkxZVYyUk9kT2xpVFZVZzkzcDNqZFNMcmhfRDBROEJTTXJlUWg3blBHbzNRWTdUcVR5d01Nd2MwZGIyNFd5dlhjd08wU2ZJSnZSdDhpeFkwN2JZamFGOFBrOXM?oc=5",
+   "published_at": "2026-04-02T07:00:00+00:00",
+   "first_seen": "2026-12-30T11:25:26.827323+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · MME (site oficial)",
+   "escopo": "setorial",
+   "tema": "energia",
    "substancias": [],
    "brasil": 1
   }
