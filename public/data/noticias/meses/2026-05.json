@@ -1,6 +1,6 @@
 {
  "mes": "2026-05",
- "materias": 263,
+ "materias": 264,
  "itens": [
   {
    "title": "Brazil is set to cut into China's rare earths dominance - DW.com",
@@ -1701,6 +1701,20 @@
    "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b34ea22ca914537a1e010a700501aa0&url=https%3a%2f%2fwww.infomoney.com.br%2fpolitica%2fgoverno-de-goias-tenta-liberar-mineracao-na-chapada-dos-veadeiros%2f&c=560866868118972002&mkt=en-us",
    "published_at": "2026-05-11T06:30:00+00:00",
    "first_seen": "2026-12-30T11:25:22.670754+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · Bing · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "Governo de Goiás tenta liberar mineração na Chapada dos Veadeiros",
+   "link": "http://www.bing.com/news/apiclick.aspx?ref=FexRss&aid=&tid=6b36402ef5ad4f559980435b4c8796e6&url=https%3a%2f%2fwww.infomoney.com.br%2fpolitica%2fgoverno-de-goias-tenta-liberar-mineracao-na-chapada-dos-veadeiros%2f&c=560866868118972002&mkt=en-us",
+   "published_at": "2026-05-11T06:30:00+00:00",
+   "first_seen": "2026-12-31T11:44:47.066319+00:00",
    "regional": 1,
    "regiao_termo": "goias",
    "setorial": 1,
