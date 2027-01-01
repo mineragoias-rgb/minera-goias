@@ -27,7 +27,7 @@ No painel, a aba **Metodologia** (`public/metodologia.js`) resume este documento
 | Fonte | Uma linha é… | Volume | Período |
 |---|---|---|---|
 | CCEE — parcelas de carga | Uma parcela de carga de um agente, em um mês, município e ramo | 8.820 (2024) · 13.680 (2025) · 8.245 (2026) | abr/2024–jul/2026 |
-| CFEM — arrecadação | Um recolhimento por processo, substância, município e mês | 38.854 | 2022–2026 |
+| CFEM — arrecadação | Uma linha publicada por processo, substância, município e mês, sem identificador único de recolhimento | 38.854 | 2022–2026 |
 | Cadastro mineiro (shapefile) | Um polígono de um processo minerário | 17.428 polígonos em 16.656 processos | Data de extração não informada |
 | Rodadas de disponibilidade | Uma área oferecida em uma rodada | 31.841 no Brasil · **3.632 em Goiás** | Rodadas 1 a 8 |
 | Dicionário de substâncias | Uma substância da ANM | 862 | Sem data declarada |
@@ -218,11 +218,13 @@ Declarar isto é parte da metodologia.
 
 ---
 
-## 6. Divergência aberta
+## 6. Período e qualidade da CFEM
 
-**Período da CFEM de 2026.** O arquivo `CFEM_Arrecadacao_2022_2026_GO.csv` contém registros nos meses 1 a **8** de 2026. O artefato recebido rotulava o mesmo conjunto — 9.569 registros — como "janeiro a julho". Desde 13/09/2026 o atlas é gerado da base consolidada, que usa o `Mês` do arquivo (2026-01 a 2026-08) e a maior `DataCriacao` (04/08/2026): 2026 aparece como parcial, "jan.–início de ago.".
+**Período confirmado.** O dicionário oficial da ANM define `Ano` e `Mês` da tabela de arrecadação como o ano e o mês em que a CFEM foi recolhida; `QuantidadeComercializada` é informada na unidade da substância e `ValorRecolhido` em reais. Fonte: [Dicionário de Dados CFEM da ANM](https://app.anm.gov.br/dadosabertos/arrecadacao/Dicion%C3%A1rio%20de%20Dados%20-%20CFEM.pdf). Logo, os 9.569 registros de 2026 no snapshot cobrem meses de recolhimento 1–8, não competências de produção. A menção antiga a dúvida sobre competência foi resolvida; `DataCriacao` não deve ser usada para substituir o período do recolhimento.
 
-Hipótese a verificar: o campo `Mês` pode ser o mês do recolhimento, e não o da competência, o que deslocaria o rótulo em um mês. A pendência continua aberta até alguém confirmar na ANM se o `Mês` é de competência ou de recolhimento. Quem for verificar: comparar `Mês` com `DataCriacao` em uma amostra e confrontar com a documentação da CFEM.
+**Repetições exatas pendentes de validação.** Na cópia local do arquivo `CFEM_Arrecadacao_2022_2026_GO.csv` (SHA-256 `BC86B23E7347ADCF03609E889B237984BA952C7799CCAE3850E11D7A8E3DB339`), a auditoria encontrou 38.854 linhas, 31.904 linhas distintas e 6.950 linhas excedentes em 479 grupos que são idênticos em todos os campos (17,89%). Em 2026 há 5.599 excedentes, todos nos meses de recolhimento 1–3. Exemplo: processo 860243, ARGILA, 140,4 t e R$ 11,84, com a mesma `DataCriacao` 05/02/2026 09:59, aparece 80 vezes. O arquivo não traz ID de recolhimento para distinguir duplicação de transações legítimas idênticas. **Os totais publicados atualmente incluem todas as linhas; não deduplicar nem corrigir até confirmar a regra da ANM.** O total de R$ 867.578.398,91 reconcilia com o arquivo bruto, mas essa conciliação não prova unicidade das linhas.
+
+Para reproduzir a verificação, na cópia de trabalho que contém os CSVs-fonte locais, executar `node scripts/audit_production_cfem.mjs`. O script é somente de leitura; os arquivos de origem não estão versionados no `main`.
 
 ---
 

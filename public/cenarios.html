@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="robots" content="noindex">
+  <title>Cenários e simulador | Minera Goiás</title>
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/cenarios.css">
+</head>
+<body class="app-body">
+  <header class="app-header"><a class="brand" href="/"><span class="mark" aria-hidden="true"><i></i><i></i><i></i></span><span>minera goiás<small>Plataforma de dados</small></span></a><a class="link-button" href="/painel.html">← Voltar ao painel</a></header>
+  <main class="scenario-page">
+    <div class="page-heading"><div><div class="eyebrow">MOTOR ECONÔMICO-ENERGÉTICO · SQUAD 2</div><h1>Cenários e simulador</h1><p>Compare projeções de demanda energética e teste como as premissas alteram os resultados.</p></div><span class="tag">DEMONSTRAÇÃO DO MOTOR</span></div>
+    <div class="notice"><b>Dados demonstrativos.</b> Esta tela reproduz a estrutura de parâmetros do pacote demo do Squad 2. Os resultados não representam valores reais até a conexão com o motor validado.</div>
+    <div class="scenario-layout">
+      <article class="panel"><div class="eyebrow">PARÂMETROS</div><h3>Monte o seu cenário</h3>
+        <div class="field"><label for="kind">Cenário-base</label><select id="kind"><option value="conservador">Conservador</option><option value="referencia" selected>Referência</option><option value="expansao">Expansão</option></select></div>
+        <div class="range-field"><div><label for="utilization">Utilização da capacidade</label><output id="utilization-value">80%</output></div><input id="utilization" type="range" min="50" max="100" value="80"></div>
+        <div class="range-field"><div><label for="efficiency">Ganho de eficiência energética</label><output id="efficiency-value">0%</output></div><input id="efficiency" type="range" min="0" max="25" value="0"></div>
+        <button class="btn outline" id="reset" type="button">Restaurar cenário-base</button>
+        <p class="small muted">Os dois controles mostram como a interface chamará os parâmetros do motor na integração.</p>
+      </article>
+      <article class="panel"><div class="chart-head"><div><div class="eyebrow">PROJEÇÃO 2027—2040</div><h3>Demanda energética estimada</h3></div><span class="pill" id="status">REFERÊNCIA</span></div><div id="chart" class="scenario-chart"></div><details><summary>Ver valores em tabela</summary><div class="table-wrap" id="table"></div></details><p class="source-line">Estrutura de parâmetros: <code>SRC_DEMO_001</code>. Substituir pelos resultados e fontes reais do Squad 2 na integração.</p></article>
+    </div>
+    <div class="scenario-metrics"><article class="panel metric tone-a"><span>Demanda em 2040</span><strong id="result-2040">—</strong><small>Resultado do recorte atual</small></article><article class="panel metric tone-b"><span>Variação versus referência</span><strong id="result-variation">—</strong><small>Comparação com o cenário-base</small></article><article class="panel metric tone-c"><span>Premissas alteradas</span><strong>2</strong><small>Utilização e eficiência energética</small></article></div>
+  </main>
+  <script src="/cenarios.js"></script>
+</body>
+</html>
