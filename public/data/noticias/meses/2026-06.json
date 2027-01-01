@@ -1,6 +1,6 @@
 {
  "mes": "2026-06",
- "materias": 86,
+ "materias": 87,
  "itens": [
   {
    "title": "Atlas Lithium vai ampliar produção de lítio em Minas Gerais | Café com ESG, 30/06 - XP Investimentos",
@@ -1018,6 +1018,22 @@
    "escopo": "regional",
    "tema": "mineracao",
    "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "TERRAS RARAS | Goiás cria marco regulatório estadual visando transformação - Brasil Mineral",
+   "link": "https://news.google.com/rss/articles/CBMingFBVV95cUxOTE1YckRhOEhzN19FaTBTbHNlaU10dkJZNVRfU1d6S2ZvV2xlQ2xGYUNtYWJBWllVaFdwMjBKaEZNVjFQVk1oWjQ0VlBfOFI0QW9pcDRJZ3ZSNk9OdGxzRTcwSTdzLXdKU3JRUUhBejZkR0ZONmpSMl9RQ1pRVGFyZFZmekN3bm9RMXhlS0RlTm9mVVgwU282bTV2d1NQQQ?oc=5",
+   "published_at": "2026-06-09T07:00:00+00:00",
+   "first_seen": "2027-01-01T11:56:56.293383+00:00",
+   "regional": 1,
+   "regiao_termo": "goias",
+   "setorial": 1,
+   "fonte": "Busca · mineração em Goiás",
+   "escopo": "regional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
+   ],
    "brasil": 1
   },
   {
