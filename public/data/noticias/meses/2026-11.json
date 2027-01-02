@@ -1,6 +1,6 @@
 {
  "mes": "2026-11",
- "materias": 2148,
+ "materias": 2150,
  "itens": [
   {
    "title": "From moving rocks to moving ions: Axel REE’s bid to reshape rare earths mining in Brazil - Proactive financial news",
@@ -4175,6 +4175,20 @@
    "link": "https://news.google.com/rss/articles/CBMihwFBVV95cUxQZzVFUTY5VlBqYjFNUVNoakVIZ013ZkhnM3dGMXRiSUJ3VmI3dWdIS3hlVGRfYWl4UlN5OUY3UkZ1M09qSDMwLTFzcms4MkJGTHlSODlzOVpiOXhVZkpHa3dDa05qV0RiUXJXZGxlZVNfZVc4VFp6VUozVHJ2ejU1STVhNlRBYlk?oc=5",
    "published_at": "2026-11-26T08:00:00+00:00",
    "first_seen": "2026-12-29T11:48:55.566548+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · CFEM",
+   "escopo": "nacional",
+   "tema": "mineracao",
+   "substancias": [],
+   "brasil": 1
+  },
+  {
+   "title": "ANM nega recurso da LHG Mining contra cobrança de 4,5 mi em royalties - Agência iNFRA",
+   "link": "https://news.google.com/rss/articles/CBMioAFBVV95cUxPbHktMDhwZmxndXBuMW1JZmNQNnBTU1NfWThrc0VXaVg5Y3ZxU1hoY3ZLSGhlcVM0TDhnQjNoMHluVXJKVVR3WHVkM29ybjRfOHUyUFJhWVhTRDBxY2VpRlUzRG9ZQlhabFFISkl6Sk93QzJSdFM0eExXZklDMG5CbU5Bb1NfY0ozRXFWWjRXODRDVlBmdFhwMHAtaVpxakhj?oc=5",
+   "published_at": "2026-11-26T08:00:00+00:00",
+   "first_seen": "2027-01-02T11:00:19.748047+00:00",
    "regional": 0,
    "regiao_termo": null,
    "setorial": 1,
@@ -14524,6 +14538,22 @@
    "tema": "mineracao",
    "substancias": [
     "niquel"
+   ],
+   "brasil": 1
+  },
+  {
+   "title": "Brazilian Rare Earths Makes Major High-Grade Discovery at Pelé - Yahoo Finance Singapore",
+   "link": "https://news.google.com/rss/articles/CBMiigFBVV95cUxOZU9KTjBtNFZQaTRPR1pzLXhQa2ZfX2lma1BlMVhxWEt1Q25vaW8zLWZNZi1LWmFjYm1haGZQZ0NtRlhZN1N2YTZrRlZCeDFWcGFSVmk1b0RjdEpzVDgxTjdHOUlqR0ZjdmdpVHhjN00wT0pvSHdCcy1JSHcwRFFKWEsyOVlMRUpmN3c?oc=5",
+   "published_at": "2026-11-18T08:00:00+00:00",
+   "first_seen": "2027-01-02T11:00:20.985538+00:00",
+   "regional": 0,
+   "regiao_termo": null,
+   "setorial": 1,
+   "fonte": "Busca · rare earth Brazil",
+   "escopo": "internacional",
+   "tema": "mineracao",
+   "substancias": [
+    "terras_raras"
    ],
    "brasil": 1
   },
